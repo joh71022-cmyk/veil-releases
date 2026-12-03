@@ -39,7 +39,7 @@
   .brand svg { width: 28px; transition: transform .4s var(--ease); }
   .brand:hover svg { transform: rotate(-8deg) scale(1.08); }
   nav .links { display: flex; align-items: center; gap: 26px; }
-  nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; position: relative; transition: color .2s; }
+  nav .links a { white-space: nowrap; color: var(--muted); text-decoration: none; font-size: 15px; position: relative; transition: color .2s; }
   nav .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--text); transform: scaleX(0); transition: transform .3s var(--ease); }
   nav .links a:hover, nav .links a.here { color: var(--text); } nav .links a:hover::after, nav .links a.here::after { transform: scaleX(1); }
   nav .links .small { border: 1px solid var(--line2); color: var(--text); padding: 6px 14px; border-radius: 9px; }
@@ -267,7 +267,7 @@
   .rel .rb li b { color: var(--text); font-weight: 600; }
   .rel .rb a { color: var(--safe); font-size: 14px; }
   @media (max-width: 700px) { .rel { grid-template-columns: 1fr; gap: 10px; } }
-  @media (max-width: 1000px) { nav .links a.opt { display: none; } }
+  @media (max-width: 1000px) { .go-grid { grid-template-columns: repeat(2, 1fr); } footer .wrap { grid-template-columns: 1fr 1fr; } }
 
   /* Comparison */
   .cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--raised); }
@@ -359,9 +359,21 @@
   .final { text-align: center; border: 1px solid var(--line); border-radius: 22px; padding: 70px 24px; background: var(--raised); margin-top: 100px; }
   .final p { color: var(--muted); margin: 0 0 30px; }
 
-  footer { border-top: 1px solid var(--line); margin-top: 96px; }
-  footer .wrap { padding: 30px 24px 50px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  footer a { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 96px; background: var(--raised); }
+  footer .wrap { padding: 44px 24px 52px; color: var(--muted); font-size: 14px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 30px; }
+  footer a { color: var(--muted); text-decoration: none; display: block; padding: 4px 0; transition: color .2s; }
+  footer a:hover { color: var(--text); }
+  .fcol h4 { margin: 0 0 8px; font: 600 12px var(--num); letter-spacing: 1.4px; text-transform: uppercase; color: var(--text); }
+  .fbrand b { display: block; font: 600 22px var(--num); color: var(--text); margin-bottom: 6px; }
+  main { min-height: 72vh; }
+  section.first { padding-top: 56px; }
+  .view-in { animation: viewin .45s var(--ease); }
+  @keyframes viewin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .go-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+  a.go { display: flex; flex-direction: column; text-decoration: none; }
+  a.go p { flex: 1; }
+  a.go span { color: var(--safe); font-size: 14px; margin-top: 14px; }
+  a.go:hover span { text-decoration: underline; }
 
   /* "Almost there" overlay after a download starts */
   #after { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: rgba(10,11,13,.82); backdrop-filter: blur(6px); padding: 20px; }
@@ -410,12 +422,15 @@
     #after ol { grid-template-columns: 1fr; }
   }
   @media (max-width: 820px) {
+    html { scroll-padding-top: 112px; }
+    nav .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; }
+    nav .links { width: 100%; overflow-x: auto; white-space: nowrap; gap: 20px; padding: 6px 0 10px; scrollbar-width: none; }
     .panel.on { grid-template-columns: 1fr; gap: 26px; }
     .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 26px; }
     .panel { padding: 24px; }
   }
   @media (max-width: 640px) {
-    nav .links a:not(.small) { display: none; }
+    .go-grid, footer .wrap { grid-template-columns: 1fr; }
     .hero { padding: 34px 0 16px; }
     .stage { padding: 0 12px; margin-top: 36px; }
     section { padding-top: 76px; }
@@ -442,11 +457,11 @@
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Veil home"><svg viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" fill="#1b1b1b" stroke="#e9e5dd" stroke-width="14"/></svg>Veil</a>
-  <div class="links"><a href="#tour">Tour</a><a href="#style">Customise</a><a class="opt" href="#compare">Compare</a><a class="opt" href="#proof">Proof</a><a class="opt" href="#new">What's new</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="small" href="#install">Download</a></div>
+  <div class="links"><a href="#top">Home</a><a href="#tour">Tour</a><a href="#style">Customise</a><a href="#compare">Compare</a><a href="#new">What's new</a><a href="#faq">FAQ</a><a class="small" href="#install">Download</a></div>
 </div></nav>
 
 <main id="top">
-  <header class="hero wrap">
+  <header class="hero wrap" data-view="home">
     <svg class="mark" viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" stroke="#e9e5dd" stroke-width="9"/></svg>
     <h1><span class="w">Browse</span> <span class="w">unseen.</span></h1>
     <p class="rot">A browser built to be <span class="word" id="word" aria-live="off">private</span></p>
@@ -457,18 +472,18 @@
     </div>
   </header>
 
-  <div class="stage">
+  <div class="stage" data-view="home">
     <div class="frame" id="frame"><img src="shot-page.webp" width="1360" height="860" alt="Veil showing a Wikipedia article, with tabs, the address bar, the ad blocker shield and memory use in the toolbar." fetchpriority="high"></div>
   </div>
 
-  <div class="wrap strip">
+  <div class="wrap strip" data-view="home">
     <span><svg class="i"><use href="#i-yes"/></svg>No account</span>
     <span><svg class="i"><use href="#i-yes"/></svg>No analytics</span>
     <span><svg class="i"><use href="#i-yes"/></svg>Every file checksummed</span>
     <span><svg class="i"><use href="#i-yes"/></svg>5 platforms</span>
   </div>
 
-  <section id="tour"><div class="wrap">
+  <section id="tour" data-view="tour" class="first"><div class="wrap">
     <p class="eyebrow reveal">Take the tour</p>
     <h2 class="reveal">See it before you install it.</h2>
     <p class="sub reveal">Real screenshots of Veil on Windows. Nothing mocked up.</p>
@@ -494,7 +509,7 @@
     </div>
   </div></section>
 
-  <section id="features"><div class="wrap">
+  <section id="features" data-view="home"><div class="wrap">
     <p class="eyebrow reveal">Why Veil</p>
     <h2 class="reveal">Private by default.<br>Fast on any PC.</h2>
     <p class="sub reveal">Everything you need from a browser, and nothing that watches you.</p>
@@ -516,7 +531,18 @@
     </div>
   </div></section>
 
-  <section id="style"><div class="wrap">
+  <section id="explore" data-view="home"><div class="wrap">
+    <p class="eyebrow reveal">Explore</p>
+    <h2 class="reveal">Everything in its place.</h2>
+    <div class="go-grid">
+      <a class="card go reveal" href="#tour"><h3>Tour</h3><p>Real screenshots of Veil, one feature at a time.</p><span>Take the tour</span></a>
+      <a class="card go reveal" href="#style"><h3>Customise</h3><p>Try the themes, fonts and layouts live, and learn the shortcuts.</p><span>Make it yours</span></a>
+      <a class="card go reveal" href="#compare"><h3>Compare</h3><p>How Veil stacks up against Chrome, Edge, Firefox and Brave.</p><span>See the table</span></a>
+      <a class="card go reveal" href="#install"><h3>Download</h3><p>Windows, Mac, Linux, Android and iPhone, with checksums.</p><span>Get Veil</span></a>
+    </div>
+  </div></section>
+
+  <section id="style" data-view="customise" class="first"><div class="wrap">
     <p class="eyebrow reveal">Make it yours</p>
     <h2 class="reveal">Your browser, your look.</h2>
     <p class="sub reveal">Every switch here is a real setting in Veil. Pick a theme or press Surprise me, and click the tabs in the preview.</p>
@@ -598,7 +624,7 @@
     </div>
   </div></section>
 
-  <section id="keys"><div class="wrap">
+  <section id="keys" data-view="customise"><div class="wrap">
     <p class="eyebrow reveal">Shortcuts</p>
     <h2 class="reveal">Quick from the keyboard.</h2>
     <p class="sub reveal">The ones you'll use most. Settings › Shortcuts lists them all.</p>
@@ -614,7 +640,7 @@
     </div>
   </div></section>
 
-  <section id="compare"><div class="wrap">
+  <section id="compare" data-view="compare" class="first"><div class="wrap">
     <p class="eyebrow reveal">Compare</p>
     <h2 class="reveal">How Veil stacks up.</h2>
     <p class="sub reveal">Out of the box, on a desktop, with default settings. No add-ons.</p>
@@ -636,40 +662,7 @@
     <p class="fine reveal">Based on each browser's default desktop settings as published by its maker, December 2026. Browsers change; if a row is out of date, tell us on GitHub. Chrome, Firefox, Brave and DuckDuckGo are trademarks of their owners.</p>
   </div></section>
 
-  <section id="proof"><div class="wrap">
-    <p class="eyebrow reveal">Proof</p>
-    <h2 class="reveal">Don't take our word for it.</h2>
-    <p class="sub reveal">Every claim above comes from a screenshot or a check you can repeat yourself. Click a picture to see it full size.</p>
-    <div class="proof">
-      <div class="pcard reveal"><div class="pic"><img src="shot-tor.webp" alt="The Tor Project's checker inside a Veil Tor tab says: Congratulations. This browser is configured to use Tor." loading="lazy"></div>
-        <div class="txt"><h3>Tor, confirmed by Tor</h3><p>Open a Tor tab and visit check.torproject.org. The Tor Project's own page says you're on Tor, with an IP address that isn't yours.</p></div></div>
-      <div class="pcard reveal"><div class="pic bar"><img src="shot-toolbar.webp" alt="Veil's toolbar: the shield shows 9 blocked, memory shows 379 MB." loading="lazy"></div>
-        <div class="txt"><h3>Blocking you can count</h3><p>The shield in the toolbar shows how many ads and trackers it stopped on each page. Click it to allow a site you trust.</p></div></div>
-      <div class="pcard reveal"><div class="pic"><img src="shot-settings.webp" alt="Veil's live performance readout: RAM, CPU, tabs and sleeping tabs." loading="lazy"></div>
-        <div class="txt"><h3>Memory you can watch</h3><p>Settings shows Veil's live RAM, CPU and sleeping tabs. Nothing hidden behind a "Task Manager".</p></div></div>
-    </div>
-
-    <div class="verify">
-      <div class="box reveal">
-        <h3>Scan it on VirusTotal</h3>
-        <p>VirusTotal checks a file with about 70 antivirus engines. Use the <b>VirusTotal</b> button next to any file below; it opens the report for that exact file. If it says "Item not found", nobody has scanned that version yet:</p>
-        <ol><li>Download the file from this page.</li><li>Go to <a href="https://www.virustotal.com/gui/home/upload">virustotal.com</a> and drop the file in.</li><li>The report opens. Compare its SHA-256 with the one listed here.</li></ol>
-        <p>New programs from small developers aren't signed with a paid certificate yet, so one or two engines may mark them as "unknown" or "generic". Engines that recognise Tor sometimes label it "riskware", because Tor hides traffic. That is what Tor tabs are for.</p>
-      </div>
-      <div class="box reveal">
-        <h3>Check the file is the one we published</h3>
-        <p>Every file below has a SHA-256 checksum from GitHub. If your download's checksum matches, the file wasn't changed on the way to you.</p>
-        <ol>
-          <li><b>Windows</b> (PowerShell): <code id="h-win">Get-FileHash .\Veil-Setup.exe</code><button class="copy" data-copy="h-win">Copy</button></li>
-          <li><b>Mac / Linux</b> (Terminal): <code id="h-unix">shasum -a 256 Veil*</code><button class="copy" data-copy="h-unix">Copy</button></li>
-          <li>Compare the result with the list below.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="hashes reveal" id="hashes" style="margin-top:16px"><div class="empty">Loading checksums from GitHub…</div></div>
-  </div></section>
-
-  <section id="new"><div class="wrap">
+  <section id="new" data-view="news" class="first"><div class="wrap">
     <p class="eyebrow reveal">What's new</p>
     <h2 class="reveal">Better with every update.</h2>
     <p class="sub reveal">Straight from the release notes on GitHub. Veil tells you when a new version is out.</p>
@@ -677,7 +670,7 @@
     <p class="fine"><a href="https://github.com/joh71022-cmyk/veil-releases/releases">Every release on GitHub</a></p>
   </div></section>
 
-  <section id="install"><div class="wrap">
+  <section id="install" data-view="download" class="first"><div class="wrap">
     <p class="eyebrow reveal">Install</p>
     <h2 class="reveal">Get Veil on every device.</h2>
     <p class="sub reveal">Pick your device and follow the steps. Your device is selected for you.</p>
@@ -757,7 +750,40 @@
     </div>
   </div></section>
 
-  <section id="faq"><div class="wrap">
+  <section id="proof" data-view="download"><div class="wrap">
+    <p class="eyebrow reveal">Proof</p>
+    <h2 class="reveal">Don't take our word for it.</h2>
+    <p class="sub reveal">Every claim above comes from a screenshot or a check you can repeat yourself. Click a picture to see it full size.</p>
+    <div class="proof">
+      <div class="pcard reveal"><div class="pic"><img src="shot-tor.webp" alt="The Tor Project's checker inside a Veil Tor tab says: Congratulations. This browser is configured to use Tor." loading="lazy"></div>
+        <div class="txt"><h3>Tor, confirmed by Tor</h3><p>Open a Tor tab and visit check.torproject.org. The Tor Project's own page says you're on Tor, with an IP address that isn't yours.</p></div></div>
+      <div class="pcard reveal"><div class="pic bar"><img src="shot-toolbar.webp" alt="Veil's toolbar: the shield shows 9 blocked, memory shows 379 MB." loading="lazy"></div>
+        <div class="txt"><h3>Blocking you can count</h3><p>The shield in the toolbar shows how many ads and trackers it stopped on each page. Click it to allow a site you trust.</p></div></div>
+      <div class="pcard reveal"><div class="pic"><img src="shot-settings.webp" alt="Veil's live performance readout: RAM, CPU, tabs and sleeping tabs." loading="lazy"></div>
+        <div class="txt"><h3>Memory you can watch</h3><p>Settings shows Veil's live RAM, CPU and sleeping tabs. Nothing hidden behind a "Task Manager".</p></div></div>
+    </div>
+
+    <div class="verify">
+      <div class="box reveal">
+        <h3>Scan it on VirusTotal</h3>
+        <p>VirusTotal checks a file with about 70 antivirus engines. Use the <b>VirusTotal</b> button next to any file below; it opens the report for that exact file. If it says "Item not found", nobody has scanned that version yet:</p>
+        <ol><li>Download the file from this page.</li><li>Go to <a href="https://www.virustotal.com/gui/home/upload">virustotal.com</a> and drop the file in.</li><li>The report opens. Compare its SHA-256 with the one listed here.</li></ol>
+        <p>New programs from small developers aren't signed with a paid certificate yet, so one or two engines may mark them as "unknown" or "generic". Engines that recognise Tor sometimes label it "riskware", because Tor hides traffic. That is what Tor tabs are for.</p>
+      </div>
+      <div class="box reveal">
+        <h3>Check the file is the one we published</h3>
+        <p>Every file below has a SHA-256 checksum from GitHub. If your download's checksum matches, the file wasn't changed on the way to you.</p>
+        <ol>
+          <li><b>Windows</b> (PowerShell): <code id="h-win">Get-FileHash .\Veil-Setup.exe</code><button class="copy" data-copy="h-win">Copy</button></li>
+          <li><b>Mac / Linux</b> (Terminal): <code id="h-unix">shasum -a 256 Veil*</code><button class="copy" data-copy="h-unix">Copy</button></li>
+          <li>Compare the result with the list below.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="hashes reveal" id="hashes" style="margin-top:16px"><div class="empty">Loading checksums from GitHub…</div></div>
+  </div></section>
+
+  <section id="faq" data-view="faq" class="first"><div class="wrap">
     <p class="eyebrow reveal">Questions</p>
     <h2 class="reveal">Good to know.</h2>
     <div class="faq">
@@ -781,7 +807,12 @@
   </div></div>
 </main>
 
-<footer><div class="wrap"><span>Veil · Browse unseen.</span><span><a href="#new">What's new</a> · <a href="#proof">Checksums</a> · <a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></span></div></footer>
+<footer><div class="wrap">
+  <div class="fcol fbrand"><b>Veil</b><span>Browse unseen. Private, light, yours.</span></div>
+  <div class="fcol"><h4>Veil</h4><a href="#top">Home</a><a href="#tour">Tour</a><a href="#style">Customise</a><a href="#compare">Compare</a></div>
+  <div class="fcol"><h4>Get it</h4><a href="#install">Download</a><a href="#proof">Checksums</a><a href="#new">What's new</a><a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></div>
+  <div class="fcol"><h4>Help</h4><a href="#faq">FAQ</a><a href="#keys">Shortcuts</a><a href="https://github.com/joh71022-cmyk/veil-releases">GitHub</a></div>
+</div></footer>
 
 <div id="after" role="dialog" aria-modal="true" aria-labelledby="afterTitle">
   <div class="card2">
@@ -1073,13 +1104,11 @@ lb.onclick = () => { lb.classList.remove('show'); lb.setAttribute('aria-hidden',
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAfter(); lb.click(); } });
 
 // ---------- Scroll: progress line, nav, hero tilt, active nav link ----------
-const frame = $('#frame'), sects = ['tour', 'style', 'compare', 'proof', 'new', 'install', 'faq'].map((id) => $('#' + id));
+const frame = $('#frame');
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   $('#progress').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
   $('#nav').classList.toggle('solid', y > 10);
-  const cur = sects.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop();
-  $$('nav .links a:not(.small)').forEach((a) => a.classList.toggle('here', !!cur && a.getAttribute('href') === '#' + cur.id));
   if (still) return;
   const r = frame.getBoundingClientRect(), t = Math.min(1, Math.max(0, 1 - (r.top - 80) / (innerHeight * 0.7)));
   frame.style.setProperty('--rx', (18 * (1 - t)).toFixed(2) + 'deg');
@@ -1104,6 +1133,7 @@ pending.forEach((el) => { const sibs = [...el.parentElement.children].filter((c)
 function reveal() {
   for (let k = pending.length - 1; k >= 0; k--) {
     const el = pending[k];
+    if (el.closest("[hidden]")) continue;
     if (el.getBoundingClientRect().top > innerHeight * 0.92) continue;
     pending.splice(k, 1);
     el.classList.add('in'); $$('.count', el).forEach(countUp);
@@ -1111,6 +1141,25 @@ function reveal() {
   }
 }
 addEventListener('scroll', reveal, { passive: true }); addEventListener('load', reveal); reveal();
+
+// ---------- Pages: one view at a time, chosen by the address hash ----------
+const VIEW = { top: 'home', features: 'home', explore: 'home', tour: 'tour', style: 'customise', keys: 'customise', compare: 'compare', install: 'download', proof: 'download', new: 'news', faq: 'faq' };
+const TITLE = { home: 'Browse unseen', tour: 'Tour', customise: 'Customise', compare: 'Compare', download: 'Download', news: "What's new", faq: 'FAQ' };
+const views = $$('[data-view]'), mainEl = $('#top');
+let curView = '';
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)) || 'top', v = VIEW[id] || 'home';
+  const changed = v !== curView; curView = v;
+  views.forEach((el) => { el.hidden = el.dataset.view !== v; });
+  if (changed) { mainEl.classList.remove('view-in'); void mainEl.offsetWidth; mainEl.classList.add('view-in'); }
+  document.title = v === 'home' ? 'Veil: Browse unseen' : 'Veil: ' + TITLE[v];
+  $$('nav .links a:not(.small)').forEach((a) => a.classList.toggle('here', VIEW[a.getAttribute('href').slice(1)] === v));
+  scaleMock();
+  const t = VIEW[id] ? document.getElementById(id) : null, first = views.find((el) => el.dataset.view === v && el.classList.contains('first')) || views.find((el) => el.dataset.view === v);
+  if (t && t !== first && t !== mainEl) t.scrollIntoView({ behavior: 'instant', block: 'start' }); else scrollTo({ top: 0, behavior: 'instant' });
+  onScroll(); reveal();
+}
+addEventListener('hashchange', route); route();
 </script>
 </body>
 </html>
