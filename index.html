@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veil — Browse unseen</title>
-<meta name="description" content="Veil is a private, lightweight browser. Blocks ads and trackers, opens Tor tabs, uses little memory. Windows, Mac, Linux, Android and iPhone.">
+<meta name="description" content="Veil is a private, lightweight browser. Blocks ads and trackers, opens Tor tabs, uses little memory, and looks the way you want. Windows, Mac, Linux, Android and iPhone.">
 <meta property="og:title" content="Veil — Browse unseen">
 <meta property="og:description" content="A private browser that blocks ads and trackers, opens Tor tabs in one click, and stays light on memory.">
 <meta property="og:image" content="https://joh71022-cmyk.github.io/veil-releases/og.jpg">
@@ -109,7 +109,7 @@
   .stat b small { font-size: 22px; color: var(--muted); margin-left: 4px; }
   .stat span { color: var(--muted); font-size: 15px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .card { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: transform .35s var(--ease), border-color .3s, background .3s; }
   .card:hover { transform: translateY(-5px); border-color: var(--line2); background: var(--hover); }
   .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line2); margin-bottom: 18px; color: var(--safe); transition: transform .4s var(--ease); }
@@ -117,6 +117,157 @@
   .card.tor .ic { color: var(--tor); }
   .card h3 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Playground: a live preview drawn with Veil's own theme colours and options */
+  [hidden] { display: none !important; }
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+  .pcol { position: sticky; top: 88px; }
+  .fit { position: relative; }
+  .pnote { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+  .mock { --mb: #15171a; --mr: #1d2024; --mh: #24282d; --ml: #2b2f35; --mt: #e9e5dd; --mm: #8e939a; --ma: #86b8a9; --mf: var(--ui); --tw: 160px; --dim: .45; --site: #2f5d50;
+    position: absolute; left: 0; top: 0; width: 760px; transform-origin: 0 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line2);
+    background: var(--mb); color: var(--mt); font: 12px/1.4 var(--mf); box-shadow: 0 30px 70px rgba(0,0,0,.45); user-select: none; }
+  .mock, .mock * { transition: background-color .35s, color .35s, border-color .35s, fill .35s, stroke .35s, width .35s var(--ease); }
+  .mock svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .m-strip { display: flex; align-items: flex-end; gap: 2px; height: 40px; padding: 0 8px 0 12px; background: var(--mb); }
+  .mock.paged.onsite .m-strip { background: color-mix(in srgb, var(--mb) 80%, var(--site)); }
+  .m-brand { width: 18px; height: 20px; margin: 0 10px 10px 0; flex: none; stroke-width: 26 !important; }
+  .m-brand path, .m-logo path { fill: var(--mb); stroke: var(--mt); }
+  .m-tab { display: flex; align-items: center; gap: 7px; width: var(--tw); height: 30px; padding: 0 9px; border-radius: 9px 9px 0 0; color: var(--mm); white-space: nowrap; position: relative; cursor: pointer; flex: none; }
+  .m-tab span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .m-tab:hover { color: var(--mt); }
+  .m-tab.on { background: var(--mr); color: var(--mt); }
+  .m-tab.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px; background: var(--mm); opacity: .6; }
+  .mock.paged.onsite .m-tab.on::after { background: var(--site); opacity: 1; }
+  .m-x { width: 12px; height: 12px; color: var(--mm); flex: none; }
+  .m-ic { width: 14px; height: 14px; flex: none; border-radius: 3px; display: grid; place-items: center; font: 700 9px/1 var(--ui); font-style: normal; }
+  .m-ic.o { width: 11px; height: 11px; border: 1.5px solid var(--mm); border-radius: 50%; }
+  .m-ic.f { background: var(--site); color: #fff; }
+  .m-plus { width: 16px; height: 16px; margin: 0 6px 7px; color: var(--mm); flex: none; }
+  .m-torbtn { margin-bottom: 6px; padding: 3px 9px; border: 1px solid var(--ml); border-radius: 6px; color: var(--mm); font-size: 11px; flex: none; }
+  .m-fill { flex: 1; }
+  .m-win { width: 84px; height: 24px; margin-bottom: 8px; color: var(--mm); stroke-width: 1.4 !important; flex: none; }
+  .m-bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; background: var(--mr); }
+  .m-i { width: 16px; height: 16px; color: var(--mm); flex: none; }
+  .m-i.dim { opacity: .45; }
+  .m-addr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 10px; border: 1px solid var(--ml); border-radius: 8px; background: var(--mb); color: var(--mm); }
+  .m-addr > i { width: 7px; height: 7px; border-radius: 2px; background: var(--mm); flex: none; }
+  .m-url { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-url.typed { color: var(--mt); }
+  .m-shield { display: flex; align-items: center; gap: 4px; color: var(--ma); font-weight: 600; font-size: 11px; }
+  .m-shield svg { width: 16px; height: 16px; }
+  .m-mem { color: var(--mm); font-size: 11px; white-space: nowrap; }
+  .m-marks { display: flex; align-items: center; gap: 16px; height: 26px; padding: 0 14px; background: var(--mr); border-bottom: 1px solid var(--ml); color: var(--mm); font-size: 11px; }
+  .m-marks span, .m-tiles span { display: flex; align-items: center; gap: 6px; }
+  .m-marks i { width: 12px; height: 12px; display: grid; place-items: center; border-radius: 3px; background: var(--mh); color: var(--mt); font: 700 8px/1 var(--ui); font-style: normal; }
+  .m-page { position: relative; height: 400px; overflow: hidden; background: var(--mb); }
+  .m-wall, .m-dim, .m-threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .m-wall, .m-dim { display: none !important; }
+  .mock.walled .m-wall, .mock.walled .m-dim { display: block !important; }
+  .m-dim { background: var(--mb); opacity: var(--dim); }
+  .m-wall * { stroke: none; }
+  .m-wall .w0 { fill: color-mix(in srgb, var(--ma) 80%, var(--mb)); }
+  .m-wall .w1 { fill: color-mix(in srgb, var(--mb), var(--mt) 20%); }
+  .m-wall .w2 { fill: color-mix(in srgb, var(--mb), var(--mt) 12%); }
+  .m-wall .w3 { fill: color-mix(in srgb, var(--mb), var(--mt) 6%); }
+  .m-nt { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+  .m-logo { width: 60px; height: 56px; stroke-width: 14 !important; }
+  .m-clock { display: none; margin: 14px 0 0; text-align: center; font: 200 46px/1 var(--mf); letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .mock.timed .m-clock { display: block; }
+  .m-clock small { display: block; margin-top: 8px; font-size: 11px; font-weight: 400; letter-spacing: .2px; color: var(--mm); }
+  .m-search { width: 360px; height: 38px; margin-top: 22px; display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--ml); border-radius: 10px; background: var(--mr); color: var(--mm); font-size: 12.5px; }
+  .m-stats { margin: 14px 0 0; color: var(--mm); font-size: 11px; }
+  .m-stats b { color: var(--mt); font-weight: 600; }
+  .m-tiles { display: flex; gap: 22px; margin-top: 26px; color: var(--mm); font-size: 10.5px; }
+  .m-tiles span { flex-direction: column; gap: 7px; }
+  .m-tiles i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 7px; background: var(--mh); color: var(--mt); font: 700 13px/1 var(--ui); font-style: normal; }
+  .m-site { display: none; position: absolute; inset: 0; background: #f6f4ef; color: #1f2a26; }
+  .mock.onsite .m-site { display: block; }
+  .mock.onsite .m-nt, .mock.onsite .m-wall, .mock.onsite .m-dim, .mock.onsite .m-threads { display: none !important; }
+  .s-head { display: flex; align-items: center; gap: 18px; height: 46px; padding: 0 26px; background: var(--site); color: #e8f0ec; font: 12px var(--ui); }
+  .s-head b { margin-right: auto; color: #fff; font: 700 16px Georgia, serif; }
+  .s-body { display: grid; grid-template-columns: 1fr 260px; gap: 26px; padding: 30px 26px; }
+  .s-txt p { margin: 0 0 6px; color: var(--site); font: 700 10px var(--ui); letter-spacing: 1.5px; text-transform: uppercase; }
+  .s-txt h5 { margin: 0 0 16px; font: 700 24px/1.2 Georgia, serif; }
+  .s-txt i { display: block; height: 7px; margin: 0 0 9px; border-radius: 4px; background: #dcd8cf; }
+  .s-txt i:nth-of-type(2) { width: 92%; } .s-txt i:nth-of-type(4) { width: 96%; } .s-txt i:nth-of-type(5) { width: 62%; }
+  .s-pic { width: 260px; height: 190px; border-radius: 6px; }
+  .s-pic * { stroke: none; }
+  .mock.h-mem .m-mem, .mock.h-shield .m-shield, .mock.h-tor .m-torbtn, .mock.h-logo .m-logo, .mock.h-search .m-search,
+  .mock.h-stats .m-stats, .mock.h-tiles .m-tiles, .mock.h-threads .m-threads { display: none; }
+  .mock.sq *:not(.o) { border-radius: 0 !important; }
+
+  .knobs { display: flex; flex-direction: column; gap: 20px; }
+  .knob h4 { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 9px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .3px; }
+  .knob h4 span { color: var(--text); font-weight: 500; text-align: right; }
+  .sw { display: flex; flex-wrap: wrap; gap: 9px; }
+  .sw button, .sw .pick { all: unset; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; position: relative; overflow: hidden; background: var(--a); box-shadow: inset 0 0 0 8px var(--b), 0 0 0 1px var(--line2); transition: transform .2s var(--ease), box-shadow .2s; }
+  .sw button:hover, .sw .pick:hover { transform: scale(1.12); }
+  .sw button[aria-pressed="true"] { box-shadow: inset 0 0 0 8px var(--b), 0 0 0 2px var(--base), 0 0 0 4px var(--text); }
+  .sw button:focus-visible, .sw .pick:focus-within { outline: 2px solid var(--safe); outline-offset: 4px; }
+  .sw .auto::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 50%; background: #f4f1ea; }
+  .sw .own, .sw .def, .sw .pick { background: transparent; box-shadow: 0 0 0 1px var(--line2); }
+  .sw .own::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--text); font: 400 18px/1 var(--num); }
+  .sw .def::after { content: ""; position: absolute; left: 13px; top: 5px; bottom: 5px; width: 1.5px; background: var(--muted); transform: rotate(45deg); }
+  .sw .own[aria-pressed="true"], .sw .def[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--base), 0 0 0 4px var(--text); }
+  .sw .pick::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 400 18px/1 var(--num); text-shadow: 0 0 4px rgba(0,0,0,.7); pointer-events: none; }
+  .sw .pick input { position: absolute; inset: -10px; width: 48px; height: 48px; border: 0; padding: 0; cursor: pointer; background: none; }
+  .cust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .cust label { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  input[type=color] { cursor: pointer; }
+  .cust input { width: 100%; height: 30px; padding: 2px; border: 1px solid var(--line2); border-radius: 8px; background: var(--base); }
+  input[type=color]::-webkit-color-swatch-wrapper { padding: 0; } input[type=color]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+  .knob.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .knob.two label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .knob.two select { width: 100%; font-size: 14px; font-weight: 400; }
+  .segs { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .seg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--base); justify-self: start; }
+  .seg button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 400; color: var(--muted); transition: background .2s, color .2s; }
+  .seg button:hover { color: var(--text); }
+  .seg button[aria-pressed="true"] { background: var(--text); color: var(--base); }
+  .seg button:focus-visible, .chips button:focus-visible { outline: 2px solid var(--safe); }
+  .togs { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .tog { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 7px 0; font-size: 14px; cursor: pointer; }
+  .tog input[type=checkbox] { appearance: none; margin: 0; width: 36px; height: 20px; flex: none; border-radius: 20px; background: var(--line2); position: relative; cursor: pointer; transition: background .25s; }
+  .tog input[type=checkbox]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform .25s var(--ease); }
+  .tog input[type=checkbox]:checked { background: var(--safe); }
+  .tog input[type=checkbox]:checked::after { transform: translateX(16px); background: var(--base); }
+  .tog input[type=range] { width: 130px; accent-color: var(--safe); cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line2); font-size: 12.5px; transition: background .2s, color .2s; }
+  .chips button:hover { background: var(--hover); }
+  .chips button[aria-pressed="true"] { color: var(--muted); border-style: dashed; text-decoration: line-through; }
+  .pbtns { display: flex; gap: 8px; }
+  .pbtn { all: unset; cursor: pointer; padding: 11px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; background: var(--text); color: var(--base); transition: transform .15s, background .2s; }
+  .pbtn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line2); }
+  .pbtn.ghost:hover { background: var(--hover); }
+  .pbtn:active { transform: scale(.96); }
+  .pbtn:focus-visible { outline: 2px solid var(--safe); outline-offset: 3px; }
+  @media (max-width: 960px) { .play { grid-template-columns: 1fr; } .pcol { position: relative; top: auto; } }
+
+  /* Shortcuts */
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .key { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); color: var(--muted); font-size: 15px; }
+  .key span { white-space: nowrap; color: var(--muted); }
+  kbd { display: inline-block; min-width: 28px; margin-left: 4px; padding: 3px 8px; border: 1px solid var(--line2); border-bottom-width: 3px; border-radius: 7px; background: var(--base); color: var(--text); font: 600 12px/18px var(--num); text-align: center; }
+
+  /* What's new, from the GitHub release notes */
+  .log { max-width: 900px; }
+  .log .empty { color: var(--muted); }
+  .rel { display: grid; grid-template-columns: 170px 1fr; gap: 28px; padding-bottom: 30px; animation: rise .6s var(--ease) both; }
+  .rel:nth-child(2) { animation-delay: .08s; } .rel:nth-child(3) { animation-delay: .16s; } .rel:nth-child(4) { animation-delay: .24s; }
+  .rel .rv b { display: block; font: 600 28px/1 var(--num); margin-bottom: 6px; }
+  .rel .rv span { display: block; color: var(--muted); font-size: 14px; }
+  .rel .rv em { display: inline-block; margin-top: 10px; padding: 3px 8px; border-radius: 6px; background: var(--safe); color: var(--base); font: 600 11px var(--ui); letter-spacing: 1px; text-transform: uppercase; font-style: normal; }
+  .rel .rb { border: 1px solid var(--line); border-radius: 16px; background: var(--raised); padding: 22px 24px; }
+  .rel:first-child .rb { border-color: var(--line2); }
+  .rel .rb p { margin: 0 0 10px; font-weight: 600; }
+  .rel .rb ul { margin: 0 0 14px; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .rel .rb li { margin: 5px 0; }
+  .rel .rb li b { color: var(--text); font-weight: 600; }
+  .rel .rb a { color: var(--safe); font-size: 14px; }
+  @media (max-width: 700px) { .rel { grid-template-columns: 1fr; gap: 10px; } }
+  @media (max-width: 1000px) { nav .links a.opt { display: none; } }
 
   /* Comparison */
   .cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--raised); }
@@ -234,6 +385,7 @@
 
   #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 160%); background: var(--text); color: var(--base); padding: 13px 20px; border-radius: 12px;
     font-size: 15px; font-weight: 600; box-shadow: 0 18px 40px rgba(0,0,0,.45); transition: transform .45s var(--ease); z-index: 95; max-width: calc(100% - 32px); }
+  #toast:not(.show) { transform: translate(-50%, calc(100% + 60px)); }
   #toast.show { transform: translate(-50%, 0); }
 
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -290,7 +442,7 @@
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Veil home"><svg viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" fill="#1b1b1b" stroke="#e9e5dd" stroke-width="14"/></svg>Veil</a>
-  <div class="links"><a href="#tour">Tour</a><a href="#compare">Compare</a><a href="#proof">Proof</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="small" href="#install">Download</a></div>
+  <div class="links"><a href="#tour">Tour</a><a href="#style">Customise</a><a class="opt" href="#compare">Compare</a><a class="opt" href="#proof">Proof</a><a class="opt" href="#new">What's new</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="small" href="#install">Download</a></div>
 </div></nav>
 
 <main id="top">
@@ -319,10 +471,12 @@
   <section id="tour"><div class="wrap">
     <p class="eyebrow reveal">Take the tour</p>
     <h2 class="reveal">See it before you install it.</h2>
-    <p class="sub reveal">Real screenshots of Veil 1.0.2 on Windows. Nothing mocked up.</p>
+    <p class="sub reveal">Real screenshots of Veil on Windows. Nothing mocked up.</p>
     <div class="tour reveal" id="tourBox">
       <div class="tour-list" role="tablist" aria-label="Screenshots">
         <button role="tab" data-i="0"><b>Browsing</b><span>Tabs, a clean address bar, the ad blocker shield and live memory use, all in one row.</span><i></i></button>
+        <button role="tab" data-i="1"><b>Your look</b><span>Your own colours, square corners, compact tabs, a wallpaper and a clock. The memory meter and moving lines are hidden.</span><i></i></button>
+        <button role="tab" data-i="2"><b>Appearance settings</b><span>Nine themes, Match Windows, or four colours of your own. Then the font, corners, tab width and more.</span><i></i></button>
         <button role="tab" data-i="1"><b>Ads blocked, counted</b><span>The shield counts what it blocked on each page. Here: 9 ads and trackers on a news site.</span><i></i></button>
         <button role="tab" data-i="2"><b>Tor tab</b><span>One click opens a tab through Tor. The Tor Project's own checker confirms it.</span><i></i></button>
         <button role="tab" data-i="3"><b>New tab and bookmarks</b><span>Your bookmarks as a bar and as tiles, with a private search box.</span><i></i></button>
@@ -330,6 +484,8 @@
       </div>
       <div class="tour-view">
         <img class="on" src="shot-page.webp" alt="Veil browsing Wikipedia." loading="lazy">
+        <img src="shot-style.webp" alt="Veil with a custom dark blue theme: a mountain wallpaper and a large clock on the new tab page, square corners and compact tabs." loading="lazy">
+        <img src="shot-appearance.webp" alt="Veil's Appearance settings: theme cards for Veil, Midnight, Ember, Forest, Violet, Ocean, Sand, Paper, Pure black, Match Windows and Custom, with the custom colour editor open." loading="lazy">
         <img class="bar" src="shot-toolbar.webp" alt="Veil's toolbar with the shield showing 9 blocked ads and trackers, and 379 MB memory use." loading="lazy">
         <img src="shot-tor.webp" alt="A Veil Tor tab on check.torproject.org: Congratulations. This browser is configured to use Tor." loading="lazy">
         <img src="shot-bookmarks.webp" alt="Veil's new tab page with a bookmarks bar and bookmark tiles." loading="lazy">
@@ -354,8 +510,107 @@
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4m4 3V4m4 3V4M8 20v-3m4 3v-3m4 3v-3"/></svg></div><h3>Light on memory</h3><p>Background tabs sleep. Set a RAM limit and Veil stays under it.</p></div>
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4m0 3h.01"/></svg></div><h3>Stops bad sites</h3><p>Known scam and malware sites are blocked before they load.</p></div>
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>Bring everything, keep it current</h3><p>Import bookmarks, history and passwords from Chrome, Edge, Brave or Opera. New versions show up within minutes, and you can go back a version.</p></div>
-      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 8h6M12 12h8M12 16h6"/></svg></div><h3>Make it yours</h3><p>Seven themes, your own accent colour, animations off, and any toolbar or new tab part hidden.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 8h6M12 12h8M12 16h6"/></svg></div><h3>Make it yours</h3><p>Nine themes, Match Windows or your own colours. Pick the font, corners and tab width, add a wallpaper and a clock, hide what you don't use. <a href="#style">Try it</a>.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><h3>Search your way</h3><p>DuckDuckGo, Brave Search, Startpage, Mojeek and more, or your own. Start with a new tab, your home page or the tabs you had open.</p></div>
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 12 3 3 5-6"/></svg></div><h3>Your default, in one click</h3><p>Settings has a button that makes Veil your default browser. Links from other apps open in the window you have.</p></div>
+    </div>
+  </div></section>
+
+  <section id="style"><div class="wrap">
+    <p class="eyebrow reveal">Make it yours</p>
+    <h2 class="reveal">Your browser, your look.</h2>
+    <p class="sub reveal">Every switch here is a real setting in Veil. Pick a theme or press Surprise me, and click the tabs in the preview.</p>
+    <div class="play reveal">
+      <div class="pcol">
+        <div class="fit" id="fit">
+          <div class="mock" id="mock" role="img" aria-label="A preview of Veil with the options you pick">
+            <div class="m-strip">
+              <svg class="m-brand" viewBox="190 175 420 390"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z"/></svg>
+              <div class="m-tab on" data-tab="0"><i class="m-ic o"></i><span>New Tab</span><svg class="m-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></div>
+              <div class="m-tab" data-tab="1"><i class="m-ic f">F</i><span>Northern lights · Field Notes</span></div>
+              <svg class="m-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
+              <span class="m-torbtn">Tor tab</span>
+              <span class="m-fill"></span>
+              <svg class="m-win" viewBox="0 0 84 24"><path d="M8 12h10M38 7h9v9h-9zM68 7l9 9M77 7l-9 9"/></svg>
+            </div>
+            <div class="m-bar">
+              <svg class="m-i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+              <svg class="m-i dim" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              <svg class="m-i" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9M19 5v4h-4"/></svg>
+              <div class="m-addr"><i></i><span class="m-url" id="mUrl">Search with DuckDuckGo or enter an address</span><svg class="m-i" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg></div>
+              <span class="m-shield"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.4 7 8.5 4-1.1 7-4 7-8.5V6z"/></svg><b id="mBlocked">0</b></span>
+              <span class="m-mem">212 MB</span>
+              <svg class="m-i" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+            </div>
+            <div class="m-marks"><span><i>W</i>Wikipedia</span><span><i>G</i>GitHub</span><span><i>B</i>BBC News</span><span><i>Y</i>Hacker News</span></div>
+            <div class="m-page">
+              <svg class="m-wall" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle class="w0" cx="560" cy="128" r="58"/>
+                <path class="w1" d="M0 250 70 196l80 40 100-90 80 70 90-60 100 70 80-60 90 50 70-30v204H0z"/>
+                <path class="w2" d="M0 300 90 248l90 50 90-70 90 60 90-50 110 60 90-50 110 40v112H0z"/>
+                <path class="w3" d="M0 350 110 298l100 46 110-54 110 60 110-46 100 46 120-30v80H0z"/>
+              </svg>
+              <div class="m-dim"></div>
+              <canvas class="m-threads" id="mThreads" width="1520" height="800"></canvas>
+              <div class="m-nt">
+                <svg class="m-logo" viewBox="190 175 420 390"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z"/></svg>
+                <p class="m-clock"><span id="mTime">9:41</span><small id="mDate">Thursday 3 December</small></p>
+                <div class="m-search" id="mSearch">Search privately with DuckDuckGo</div>
+                <p class="m-stats"><b>9</b> ads and trackers blocked this session. Veil is using <b>212 MB</b> across 2 tabs.</p>
+                <div class="m-tiles"><span><i>W</i>Wikipedia</span><span><i>G</i>GitHub</span><span><i>B</i>BBC News</span><span><i>Y</i>Hacker News</span><span><i>R</i>Reddit</span></div>
+              </div>
+              <div class="m-site">
+                <div class="s-head"><b>Field Notes</b><span>Stories</span><span>Photos</span><span>Maps</span></div>
+                <div class="s-body">
+                  <div class="s-txt"><p>Night sky</p><h5>Where to see the northern lights this winter</h5><i></i><i></i><i></i><i></i><i></i></div>
+                  <svg class="s-pic" viewBox="0 0 260 190" aria-hidden="true">
+                    <rect width="260" height="190" fill="#14262a"/>
+                    <path d="M0 96C50 40 90 92 140 46s80 24 120-10v52C210 120 170 70 130 104S40 96 0 132z" fill="#5fd3a1" opacity=".55"/>
+                    <path d="M0 120c60-40 100 6 150-26s80 6 110-14v40c-40 22-70-4-120 22S50 120 0 150z" fill="#3aa37c" opacity=".5"/>
+                    <circle cx="40" cy="30" r="1.5" fill="#fff"/><circle cx="120" cy="18" r="1.2" fill="#fff"/><circle cx="210" cy="34" r="1.5" fill="#fff"/><circle cx="170" cy="12" r="1" fill="#fff"/>
+                    <path d="M0 190V150l50-28 40 22 50-40 50 34 30-18 40 26v44z" fill="#0b1513"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pnote">A preview drawn by this page with Veil's own colours and options. The tour above shows the real thing.</p>
+      </div>
+      <div class="knobs">
+        <div class="knob"><h4>Theme <span id="themeName">Veil</span></h4><div class="sw" id="sw"></div>
+          <div class="cust" id="cust" hidden><label>Background<input type="color" data-c="base"></label><label>Surfaces<input type="color" data-c="raised"></label><label>Text<input type="color" data-c="text"></label><label>Accent<input type="color" data-c="accent"></label></div></div>
+        <div class="knob"><h4>Accent colour</h4><div class="sw" id="acc"></div></div>
+        <div class="knob two"><label>Font<select id="pFont"></select></label><label>Search engine<select id="pEngine"></select></label></div>
+        <div class="knob segs"><span>Corners</span><div class="seg" data-k="corners"><button type="button" data-v="round">Round</button><button type="button" data-v="square">Square</button></div>
+          <span>Tabs</span><div class="seg" data-k="tabs"><button type="button" data-v="compact">Compact</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="wide">Wide</button></div></div>
+        <div class="knob togs">
+          <label class="tog">Clock on the new tab<input type="checkbox" data-k="clock"></label>
+          <label class="tog">Wallpaper<input type="checkbox" data-k="wall"></label>
+          <label class="tog dimrow">Darken the wallpaper<input type="range" min="0" max="80" data-k="dim"></label>
+          <label class="tog">Use each site's colour<input type="checkbox" data-k="site"></label>
+          <label class="tog">Animations<input type="checkbox" data-k="anim"></label>
+          <label class="tog">Interface sounds<input type="checkbox" data-k="sounds"></label>
+        </div>
+        <div class="knob"><h4>Hide what you don't use</h4><div class="chips" id="chips"></div></div>
+        <div class="pbtns"><button type="button" class="pbtn" id="surprise">Surprise me</button><button type="button" class="pbtn ghost" id="preset">Back to default</button></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="keys"><div class="wrap">
+    <p class="eyebrow reveal">Shortcuts</p>
+    <h2 class="reveal">Quick from the keyboard.</h2>
+    <p class="sub reveal">The ones you'll use most. Settings › Shortcuts lists them all.</p>
+    <div class="keys">
+      <div class="key reveal">New tab<span><kbd>Ctrl</kbd><kbd>T</kbd></span></div>
+      <div class="key reveal">New Tor tab<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></span></div>
+      <div class="key reveal">Reopen a closed tab<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></span></div>
+      <div class="key reveal">Jump to a tab<span><kbd>Ctrl</kbd><kbd>1</kbd> to <kbd>9</kbd></span></div>
+      <div class="key reveal">Address bar<span><kbd>Ctrl</kbd><kbd>L</kbd></span></div>
+      <div class="key reveal">Bookmark the page<span><kbd>Ctrl</kbd><kbd>D</kbd></span></div>
+      <div class="key reveal">Bookmarks bar<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd></span></div>
+      <div class="key reveal">Video in its own window<span><kbd>Alt</kbd><kbd>P</kbd></span></div>
     </div>
   </div></section>
 
@@ -412,6 +667,14 @@
       </div>
     </div>
     <div class="hashes reveal" id="hashes" style="margin-top:16px"><div class="empty">Loading checksums from GitHub…</div></div>
+  </div></section>
+
+  <section id="new"><div class="wrap">
+    <p class="eyebrow reveal">What's new</p>
+    <h2 class="reveal">Better with every update.</h2>
+    <p class="sub reveal">Straight from the release notes on GitHub. Veil tells you when a new version is out.</p>
+    <div class="log" id="log"><div class="empty">Loading release notes from GitHub…</div></div>
+    <p class="fine"><a href="https://github.com/joh71022-cmyk/veil-releases/releases">Every release on GitHub</a></p>
   </div></section>
 
   <section id="install"><div class="wrap">
@@ -501,8 +764,11 @@
       <details class="reveal"><summary>Is Veil free?</summary><p>Yes. No account, no ads, no subscription.</p></details>
       <details class="reveal"><summary>Does Veil collect my data?</summary><p>No. Veil has no analytics and no account. Your history, bookmarks and passwords stay on your device. This page has no trackers either.</p></details>
       <details class="reveal"><summary>Is it safe? My computer warned me.</summary><p>Windows and macOS warn about any program that isn't signed with a paid certificate, and Veil isn't yet. Scan the file on VirusTotal and compare its checksum (see Proof) before you open it.</p></details>
-      <details class="reveal"><summary>How do I install an older version?</summary><p>Pick it in the Version list above the install steps, then download as usual. On Windows, turn off Settings › Updates › Update automatically in Veil so it doesn't update again.</p></details>
+      <details class="reveal"><summary>How do I install an older version?</summary><p>On Windows, open Settings › Updates in Veil and use Go back a version. On any device, you can also pick a version in the Version list above the install steps and download it as usual. Go back a version turns automatic updates off for you. If you install an older file by hand, turn off Settings › Updates › Update automatically so Veil doesn't update again.</p></details>
       <details class="reveal"><summary>Can I move my bookmarks and passwords over?</summary><p>Yes. In Veil open Settings › Import. Chrome, Edge, Brave, Opera and Vivaldi are found automatically; Firefox and Safari can import an exported file.</p></details>
+      <details class="reveal"><summary>Can I change how Veil looks?</summary><p>Yes, on Windows, Mac and Linux. Settings › Appearance has nine themes, Match Windows, and your own colours, plus the font, corners and tab width, a wallpaper and a clock for the new tab, and switches to hide parts or turn animations off. Try it in the preview above.</p></details>
+      <details class="reveal"><summary>Which search engine does Veil use?</summary><p>DuckDuckGo, unless you pick another in Settings › Search and startup: Brave Search, Startpage, Mojeek, Ecosia, Qwant, Google, Bing, or any https address with %s where the search goes.</p></details>
+      <details class="reveal"><summary>Can Veil reopen the tabs I had open?</summary><p>Yes. In Settings › Search and startup, choose Continue where you left off. Tabs come back asleep and load when you click them, so starting stays fast. Tor tabs are never saved. Ctrl+Shift+T also brings back the last tab you closed.</p></details>
       <details class="reveal"><summary>What is a Tor tab?</summary><p>A tab that sends its traffic through the Tor network, so websites can't see your real location. It's slower than a normal tab.</p></details>
       <details class="reveal"><summary>How is this different from Brave?</summary><p>Both block ads and have Tor. Veil adds a memory limit you set, a live RAM and CPU readout, and tab sleeping tuned for older PCs, with no rewards program or crypto wallet.</p></details>
     </div>
@@ -515,7 +781,7 @@
   </div></div>
 </main>
 
-<footer><div class="wrap"><span>Veil · Browse unseen.</span><span><a href="#proof">Checksums</a> · <a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></span></div></footer>
+<footer><div class="wrap"><span>Veil · Browse unseen.</span><span><a href="#new">What's new</a> · <a href="#proof">Checksums</a> · <a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></span></div></footer>
 
 <div id="after" role="dialog" aria-modal="true" aria-labelledby="afterTitle">
   <div class="card2">
@@ -623,9 +889,152 @@ fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
     if (!releases.length) return Promise.reject();
     $('#pick').innerHTML = releases.map((r, i) => `<option value="${i}">${esc(r.tag_name.replace(/^v/, ''))}${i ? '' : ' (latest)'}</option>`).join('');
     apply(releases[0]);
+    notes(releases);
   })
-  .catch(() => { $('#ver').innerHTML = `${NOTE[os]} · <a href="${PAGE}">All downloads on GitHub</a>`; apply(null); });
+  .catch(() => { $('#ver').innerHTML = `${NOTE[os]} · <a href="${PAGE}">All downloads on GitHub</a>`; apply(null); notes([]); });
 $('#pick').onchange = (e) => apply(releases[+e.target.value]);
+
+// ---------- What's new: the release notes on GitHub ----------
+function notes(list) {
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const rels = list.filter((r) => /^\s*[-*] /m.test(r.body || '')).slice(0, 4);
+  $('#log').innerHTML = rels.length ? rels.map((r) => {
+    const lines = (r.body || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const items = lines.filter((l) => /^[-*] /.test(l)), intro = lines.find((l) => !/^[-*#]/.test(l));
+    const date = new Date(r.published_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' });
+    return `<article class="rel"><div class="rv"><b>${esc(r.tag_name.replace(/^v/, ''))}</b><span>${esc(date)}</span>${r === list[0] ? '<em>Latest</em>' : ''}</div>
+      <div class="rb">${intro ? `<p>${md(intro)}</p>` : ''}<ul>${items.map((l) => `<li>${md(l.slice(2))}</li>`).join('')}</ul><a href="${esc(r.html_url)}">Release page and files</a></div></article>`;
+  }).join('') : `<div class="empty">The release notes are <a href="${PAGE}">on GitHub</a>.</div>`;
+}
+
+// ---------- Playground: Veil's own theme colours, fonts and options, drawn live ----------
+// Colours: base, raised, hover, line, text, muted, accent (the same table as Veil's theme.rs).
+const THEMES = {
+  veil: ['Veil', '#15171a', '#1d2024', '#24282d', '#2b2f35', '#e9e5dd', '#8e939a', '#86b8a9'],
+  midnight: ['Midnight', '#0b0d12', '#131722', '#1b2030', '#252b3d', '#dde3f0', '#7d869c', '#7aa2f7'],
+  ember: ['Ember', '#120c0c', '#1c1414', '#271b1b', '#332424', '#f0e2dc', '#9a8580', '#fa1e4e'],
+  forest: ['Forest', '#101512', '#18201b', '#202a23', '#2a362d', '#e2ebe3', '#879489', '#8fc27a'],
+  violet: ['Violet', '#120f18', '#1a1623', '#231e2f', '#2e273d', '#ebe4f5', '#8f87a0', '#b48ef0'],
+  ocean: ['Ocean', '#0a1416', '#112023', '#172b2f', '#1f373c', '#ddeef0', '#7f9a9e', '#3fc1c9'],
+  sand: ['Sand', '#17140f', '#211d16', '#2b261d', '#373026', '#efe6d6', '#9a907f', '#e0a84f'],
+  paper: ['Paper', '#f4f1ea', '#ebe7de', '#e1dccf', '#d3cdbe', '#1f1d1a', '#6b665d', '#2f7d68'],
+  black: ['Pure black', '#000000', '#0d0d0d', '#181818', '#242424', '#f2f2f2', '#8a8a8a', '#ffffff'],
+};
+const FONTS = { system: ['Veil default', 'var(--ui)'], segoe: ['Segoe UI', '"Segoe UI", system-ui, sans-serif'], bahnschrift: ['Bahnschrift', 'Bahnschrift, "Segoe UI", sans-serif'],
+  verdana: ['Verdana', 'Verdana, sans-serif'], trebuchet: ['Trebuchet', '"Trebuchet MS", sans-serif'], georgia: ['Georgia', 'Georgia, serif'], mono: ['Consolas', 'Consolas, "Cascadia Mono", monospace'] };
+const ENGINES = ['DuckDuckGo', 'Brave Search', 'Startpage', 'Mojeek', 'Ecosia', 'Qwant', 'Google', 'Bing'];
+const PARTS = { mem: 'Memory meter', shield: 'Ad counter', tor: 'Tor button', logo: 'Logo', search: 'Search box', stats: 'Stats line', tiles: 'Tiles', threads: 'Moving lines' };
+const ACCENTS = ['#86b8a9', '#7aa2f7', '#fa1e4e', '#8fc27a', '#b48ef0', '#e0a84f'];
+const DEF = { theme: 'veil', accent: '', custom: { base: '#101a24', raised: '#172431', text: '#e6edf3', accent: '#e8c27a' }, font: 'system', engine: 'DuckDuckGo',
+  corners: 'round', tabs: 'normal', clock: false, wall: false, dim: 45, site: false, anim: true, sounds: false, hide: [], tab: 0 };
+let P = structuredClone(DEF);
+const mock = $('#mock'), fit = $('#fit'), cv = $('#mThreads'), cg = cv.getContext('2d');
+let ink = '#e9e5dd', phase = 0, seen = false, loop = 0, audio;
+
+$('#sw').innerHTML = Object.entries(THEMES).map(([id, c]) => `<button type="button" data-t="${id}" style="--b:${c[1]};--a:${c[7]}" title="${c[0]}" aria-label="${c[0]} theme"></button>`).join('')
+  + '<button type="button" data-t="auto" class="auto" style="--b:#15171a;--a:#15171a" title="Match Windows: dark or light, like your computer" aria-label="Match Windows"></button>'
+  + '<button type="button" data-t="custom" class="own" title="Your own colours" aria-label="Your own colours"></button>';
+$('#acc').innerHTML = '<button type="button" data-a="" class="def" title="The theme\'s own accent" aria-label="The theme\'s own accent"></button>'
+  + ACCENTS.map((c) => `<button type="button" data-a="${c}" style="--b:${c};--a:${c}" aria-label="Accent ${c}"></button>`).join('')
+  + '<label class="pick" title="Any colour"><input type="color" id="accPick" aria-label="Any accent colour"></label>';
+$('#pFont').innerHTML = Object.entries(FONTS).map(([id, f]) => `<option value="${id}">${f[0]}</option>`).join('');
+$('#pEngine').innerHTML = ENGINES.map((e) => `<option>${e}</option>`).join('');
+$('#chips').innerHTML = Object.entries(PARTS).map(([id, n]) => `<button type="button" data-p="${id}">${n}</button>`).join('');
+
+// Optional interface sounds, the same soft tones Veil makes.
+function tone(from, to, ms) {
+  if (!P.sounds) return;
+  try {
+    audio = audio || new AudioContext();
+    const o = audio.createOscillator(), v = audio.createGain(), t0 = audio.currentTime, end = t0 + ms / 1000;
+    o.type = 'sine'; o.frequency.setValueAtTime(from, t0); o.frequency.exponentialRampToValueAtTime(to, end);
+    v.gain.setValueAtTime(0.045, t0); v.gain.exponentialRampToValueAtTime(0.0001, end);
+    o.connect(v).connect(audio.destination); o.start(t0); o.stop(end + 0.02);
+  } catch {}
+}
+
+function paint() {
+  const t = P.theme === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'veil') : P.theme;
+  const c = P.custom, mix = (a, b, n) => `color-mix(in srgb, ${a} ${n}%, ${b})`;
+  // Your own theme: four colours picked, the in-between shades mixed from them, as Veil does.
+  let [, b, r, h, l, tx, m, a] = t === 'custom' ? ['', c.base, c.raised, mix(c.raised, c.text, 88), mix(c.raised, c.text, 80), c.text, mix(c.text, c.base, 58), c.accent] : THEMES[t];
+  if (P.accent) a = P.accent;
+  const vars = { mb: b, mr: r, mh: h, ml: l, mt: tx, mm: m, ma: a, mf: FONTS[P.font][1], tw: { compact: '118px', normal: '160px', wide: '210px' }[P.tabs], dim: P.dim / 100 };
+  for (const k in vars) mock.style.setProperty('--' + k, vars[k]);
+  const cls = { sq: P.corners === 'square', walled: P.wall, timed: P.clock, paged: P.site, onsite: P.tab === 1 };
+  for (const k in cls) mock.classList.toggle(k, cls[k]);
+  for (const k in PARTS) mock.classList.toggle('h-' + k, P.hide.includes(k));
+  $$('.m-tab').forEach((x) => x.classList.toggle('on', +x.dataset.tab === P.tab));
+  $('#mUrl').textContent = P.tab ? 'fieldnotes.example/northern-lights' : `Search with ${P.engine} or enter an address`;
+  $('#mUrl').classList.toggle('typed', !!P.tab);
+  $('#mBlocked').textContent = P.tab ? 9 : 0;
+  $('#mSearch').textContent = `Search privately with ${P.engine}`;
+  // The controls show what is picked.
+  $$('#sw button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.t === P.theme));
+  $$('#acc button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.a === P.accent));
+  $('#themeName').textContent = P.theme === 'custom' ? 'Your own colours' : P.theme === 'auto' ? `Match Windows, ${THEMES[t][0]} now` : THEMES[t][0];
+  $('#cust').hidden = P.theme !== 'custom';
+  $$('#cust input').forEach((x) => (x.value = c[x.dataset.c]));
+  $('#accPick').value = a;
+  $('#pFont').value = P.font; $('#pEngine').value = P.engine;
+  $$('.seg[data-k]').forEach((s) => $$('button', s).forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === P[s.dataset.k])));
+  $$('.togs input').forEach((x) => { if (x.type === 'checkbox') x.checked = P[x.dataset.k]; else x.value = P[x.dataset.k]; });
+  $('.dimrow').hidden = !P.wall;
+  $$('#chips button').forEach((x) => x.setAttribute('aria-pressed', P.hide.includes(x.dataset.p)));
+  ink = tx; drawThreads(); run();
+}
+
+// The moving lines of Veil's new tab page.
+function drawThreads() {
+  cg.setTransform(2, 0, 0, 2, 0, 0); cg.clearRect(0, 0, 760, 400);
+  cg.strokeStyle = ink; cg.globalAlpha = 0.09; cg.lineWidth = 0.8;
+  for (let i = 0; i < 26; i++) {
+    cg.beginPath();
+    for (let x = 0; x <= 760; x += 10) {
+      const y = 14 + i * 15 + Math.sin(x * 0.011 + phase + i * 0.32) * 9 + Math.sin(x * 0.004 - phase * 0.7 + i * 0.1) * 16;
+      if (x) cg.lineTo(x, y); else cg.moveTo(x, y);
+    }
+    cg.stroke();
+  }
+}
+function spin() { loop = 0; if (!seen || !P.anim || still || P.tab || P.hide.includes('threads')) return; phase += 0.006; drawThreads(); loop = requestAnimationFrame(spin); }
+function run() { if (!loop) loop = requestAnimationFrame(spin); }
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(fit);
+
+function tick() {
+  const d = new Date();
+  $('#mTime').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  $('#mDate').textContent = d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+}
+tick(); setInterval(tick, 10000);
+
+// The preview is drawn 760 px wide and scaled to fit the column.
+function scaleMock() { const s = Math.min(1, fit.clientWidth / 760); mock.style.transform = `scale(${s})`; fit.style.height = Math.ceil(mock.offsetHeight * s) + 'px'; }
+addEventListener('resize', scaleMock);
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const hsl = (h, s, l) => { s /= 100; l /= 100; const k = (n) => (n + h / 30) % 12, f = (n) => Math.round((l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))) * 255).toString(16).padStart(2, '0'); return `#${f(0)}${f(8)}${f(4)}`; };
+$('#sw').onclick = (e) => { const x = e.target.closest('button'); if (x) { P.theme = x.dataset.t; tone(560, 760, 80); paint(); } };
+$('#acc').onclick = (e) => { const x = e.target.closest('button'); if (x) { P.accent = x.dataset.a; paint(); } };
+$('#accPick').oninput = (e) => { P.accent = e.target.value; paint(); };
+$$('#cust input').forEach((x) => (x.oninput = () => { P.custom[x.dataset.c] = x.value; paint(); }));
+$('#pFont').onchange = (e) => { P.font = e.target.value; paint(); };
+$('#pEngine').onchange = (e) => { P.engine = e.target.value; paint(); };
+$$('.seg[data-k]').forEach((s) => (s.onclick = (e) => { const x = e.target.closest('button'); if (x) { P[s.dataset.k] = x.dataset.v; paint(); } }));
+$$('.togs input').forEach((x) => (x.oninput = () => { P[x.dataset.k] = x.type === 'checkbox' ? x.checked : +x.value; if (x.dataset.k === 'sounds') tone(520, 780, 90); paint(); }));
+$('#chips').onclick = (e) => { const x = e.target.closest('button'); if (!x) return; const p = x.dataset.p; P.hide = P.hide.includes(p) ? P.hide.filter((y) => y !== p) : [...P.hide, p]; paint(); };
+$$('.m-tab').forEach((x) => (x.onclick = () => { P.tab = +x.dataset.tab; tone(520, 780, 90); paint(); }));
+$('#preset').onclick = () => { P = { ...structuredClone(DEF), sounds: P.sounds }; paint(); };
+$('#surprise').onclick = () => {
+  const own = Math.random() < 0.3, h = Math.floor(Math.random() * 360);
+  P = { ...P, theme: own ? 'custom' : pick(Object.keys(THEMES)), accent: Math.random() < 0.3 ? pick(ACCENTS) : '',
+    custom: own ? { base: hsl(h, 28, 9), raised: hsl(h, 24, 14), text: hsl(h, 25, 91), accent: hsl((h + 150) % 360, 70, 64) } : P.custom,
+    font: pick(Object.keys(FONTS)), engine: pick(ENGINES), corners: pick(['round', 'square']), tabs: pick(['compact', 'normal', 'wide']),
+    clock: Math.random() < 0.6, wall: Math.random() < 0.5, dim: 20 + Math.floor(Math.random() * 40), site: Math.random() < 0.5,
+    hide: Object.keys(PARTS).filter(() => Math.random() < 0.12) };
+  tone(440, 660, 120); paint();
+};
+paint(); scaleMock();
 
 // ---------- Click handling: ripple, "Almost there" after a download, copy buttons ----------
 let toastTimer;
@@ -664,7 +1073,7 @@ lb.onclick = () => { lb.classList.remove('show'); lb.setAttribute('aria-hidden',
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAfter(); lb.click(); } });
 
 // ---------- Scroll: progress line, nav, hero tilt, active nav link ----------
-const frame = $('#frame'), sects = ['tour', 'compare', 'proof', 'install', 'faq'].map((id) => $('#' + id));
+const frame = $('#frame'), sects = ['tour', 'style', 'compare', 'proof', 'new', 'install', 'faq'].map((id) => $('#' + id));
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   $('#progress').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
