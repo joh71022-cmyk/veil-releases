@@ -687,13 +687,19 @@ function countUp(el) {
   const step = (now) => { const p = Math.min(1, (now - start) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting && e.boundingClientRect.top > 0) return; // also reveal what a jump scrolled past
-  e.target.classList.add('in'); $$('.count', e.target).forEach(countUp);
-  $$('.reveal-row', e.target).forEach((row, i) => setTimeout(() => row.classList.add('in'), still ? 0 : 150 + i * 110));
-  io.unobserve(e.target);
-}), { threshold: 0.12 });
-$$('.reveal').forEach((el) => { const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal')); el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 70}ms`; io.observe(el); });
+// Checked on every scroll (not IntersectionObserver): content a jump scrolled past must show too.
+const pending = $$('.reveal');
+pending.forEach((el) => { const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal')); el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 70}ms`; });
+function reveal() {
+  for (let k = pending.length - 1; k >= 0; k--) {
+    const el = pending[k];
+    if (el.getBoundingClientRect().top > innerHeight * 0.92) continue;
+    pending.splice(k, 1);
+    el.classList.add('in'); $$('.count', el).forEach(countUp);
+    $$('.reveal-row', el).forEach((row, n) => setTimeout(() => row.classList.add('in'), still ? 0 : 150 + n * 110));
+  }
+}
+addEventListener('scroll', reveal, { passive: true }); addEventListener('load', reveal); reveal();
 </script>
 </body>
 </html>
