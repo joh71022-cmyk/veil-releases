@@ -5,179 +5,467 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veil — Browse unseen</title>
 <meta name="description" content="Veil is a private, lightweight browser. Blocks ads and trackers, uses little memory, opens Tor tabs. Windows, Mac, Linux, Android and iPhone.">
+<meta property="og:title" content="Veil — Browse unseen">
+<meta property="og:image" content="https://joh71022-cmyk.github.io/veil-releases/shot-page.png">
 <link rel="icon" href="icon.png">
 <style>
   :root {
-    --base: #15171a; --raised: #1d2024; --hover: #24282d; --line: #2b2f35;
+    --base: #15171a; --raised: #1d2024; --hover: #24282d; --line: #2b2f35; --line2: #3a4048;
     --text: #e9e5dd; --muted: #8e939a; --safe: #86b8a9; --tor: #d6a24a;
     --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
     --num: Bahnschrift, "Segoe UI Variable Display", system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--base); color: var(--text); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--base); color: var(--text); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--safe); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  code { font: 13px Consolas, ui-monospace, monospace; background: var(--base); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  :focus-visible { outline: 2px solid var(--safe); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--text); color: var(--base); padding: 8px 14px; border-radius: 8px; }
 
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  /* Scroll progress line */
+  #progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--safe); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+
+  /* Navigation: turns solid once you scroll */
+  nav { position: sticky; top: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  nav.solid { background: rgba(21,23,26,.92); border-color: var(--line); backdrop-filter: blur(10px); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
   .brand { display: flex; align-items: center; gap: 10px; font: 600 20px var(--num); letter-spacing: .5px; text-decoration: none; }
-  .brand svg { width: 30px; }
-  nav .links a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; transition: color .2s; }
-  nav .links a:hover { color: var(--text); }
+  .brand svg { width: 28px; transition: transform .4s var(--ease); }
+  .brand:hover svg { transform: rotate(-8deg) scale(1.08); }
+  nav .links { display: flex; align-items: center; gap: 26px; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; position: relative; transition: color .2s; }
+  nav .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--text); transform: scaleX(0); transition: transform .3s var(--ease); }
+  nav .links a:hover { color: var(--text); } nav .links a:hover::after { transform: scaleX(1); }
+  nav .links .small { border: 1px solid var(--line2); color: var(--text); padding: 6px 14px; border-radius: 9px; }
+  nav .links .small::after { display: none; }
+  nav .links .small:hover { background: var(--hover); }
 
-  .hero { text-align: center; padding: 70px 0 90px; position: relative; }
-  .hero::before { content: ""; position: absolute; inset: -40px 0 0; z-index: -1;
-    background: radial-gradient(600px 300px at 50% 30%, rgba(134,184,169,.13), transparent 70%); }
-  .hero .mark { width: 110px; margin-bottom: 26px; animation: drop .9s cubic-bezier(.2,.8,.2,1) both; }
-  h1 { font: 600 clamp(44px, 8vw, 84px)/1.02 var(--num); margin: 0 0 18px; letter-spacing: -1px; animation: rise .8s .1s both; }
-  .lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 20px); max-width: 560px; margin: 0 auto 38px; animation: rise .8s .2s both; }
-  .cta { animation: rise .8s .3s both; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 12px; font-weight: 600; font-size: 17px;
-    text-decoration: none; background: var(--text); color: var(--base); transition: transform .15s, box-shadow .2s; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(233,229,221,.15); }
+  /* Hero */
+  .hero { text-align: center; padding: 64px 0 40px; }
+  .hero .mark { width: 96px; margin-bottom: 26px; }
+  .hero .mark path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 1.6s .1s var(--ease) forwards, fill .6s 1.2s forwards; fill: transparent; }
+  h1 { font: 600 clamp(46px, 8.5vw, 92px)/1.02 var(--num); margin: 0 0 20px; letter-spacing: -1.5px; }
+  h1 .w { display: inline-block; opacity: 0; transform: translateY(40%); animation: word .8s var(--ease) forwards; }
+  h1 .w:nth-child(2) { animation-delay: .12s; }
+  .lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 20px); max-width: 580px; margin: 0 auto 36px; opacity: 0; animation: rise .8s .35s var(--ease) forwards; }
+  .cta { opacity: 0; animation: rise .8s .5s var(--ease) forwards; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 14px; font-weight: 600; font-size: 17px; border: 0; cursor: pointer;
+    text-decoration: none; background: var(--text); color: var(--base); transition: transform .2s var(--ease), box-shadow .3s; position: relative; overflow: hidden; }
+  .btn svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(233,229,221,.14); }
+  .btn:hover svg { transform: translateY(2px); }
   .btn:active { transform: scale(.97); }
-  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
-  .others { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .others a { color: var(--muted); margin: 0 6px; }
-  .others a:hover { color: var(--text); }
+  .btn .ripple { position: absolute; border-radius: 50%; background: rgba(21,23,26,.25); transform: scale(0); animation: ripple .6s ease-out forwards; pointer-events: none; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; min-height: 22px; }
+  .meta a { color: var(--muted); }
 
-  section { padding: 70px 0; border-top: 1px solid var(--line); }
-  h2 { font: 600 34px var(--num); margin: 0 0 10px; }
-  .sub { color: var(--muted); margin: 0 0 40px; }
+  /* Screenshot: tilts back, then lies flat as you scroll; follows the mouse a little */
+  .stage { perspective: 1600px; margin: 56px auto 0; max-width: 1060px; padding: 0 24px; }
+  .frame { position: relative; border-radius: 14px; border: 1px solid var(--line2); background: #0d0e10; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); transform: rotateX(var(--rx, 18deg)) rotateY(var(--ry, 0deg)) scale(var(--s, .94));
+    transition: transform .25s ease-out; opacity: 0; animation: rise 1s .65s var(--ease) forwards; will-change: transform; }
+  .frame img { display: block; width: 100%; height: auto; transition: opacity .8s; }
+  .frame img + img { position: absolute; inset: 0; opacity: 0; }
+  .frame.alt img:first-child { opacity: 0; } .frame.alt img + img { opacity: 1; }
+  .shots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+  .shots button { all: unset; cursor: pointer; font-size: 13px; color: var(--muted); padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); transition: all .25s; }
+  .shots button[aria-pressed="true"] { color: var(--base); background: var(--text); border-color: var(--text); }
+  .shots button:focus-visible { outline: 2px solid var(--safe); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 24px; transition: transform .2s, border-color .2s; }
-  .card:hover { transform: translateY(-3px); border-color: #3a4048; }
-  .card .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--hover); margin-bottom: 16px; font-size: 20px; }
+  /* Trust strip */
+  .strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; color: var(--muted); font-size: 14px; padding: 46px 0 10px; }
+  .strip span { display: flex; align-items: center; gap: 8px; }
+  .strip svg { width: 16px; height: 16px; color: var(--safe); }
+
+  section { padding: 96px 0; }
+  .eyebrow { color: var(--safe); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 10px; font-weight: 600; }
+  h2 { font: 600 clamp(30px, 4.4vw, 44px)/1.1 var(--num); margin: 0 0 14px; letter-spacing: -.5px; }
+  .sub { color: var(--muted); margin: 0 0 46px; max-width: 560px; font-size: 17px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 70px; }
+  .stat { border: 1px solid var(--line); border-radius: 16px; padding: 26px; background: var(--raised); }
+  .stat b { display: block; font: 600 48px/1 var(--num); color: var(--text); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  .stat b small { font-size: 22px; color: var(--muted); margin-left: 4px; }
+  .stat span { color: var(--muted); font-size: 15px; }
+
+  /* Feature cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: transform .35s var(--ease), border-color .3s, background .3s; }
+  .card:hover { transform: translateY(-5px); border-color: var(--line2); background: var(--hover); }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line2); margin-bottom: 18px; color: var(--safe); transition: transform .4s var(--ease); }
+  .card:hover .ic { transform: rotate(-6deg) scale(1.08); }
+  .card .ic svg { width: 22px; height: 22px; }
+  .card.tor .ic { color: var(--tor); }
   .card h3 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .stat { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; margin-top: 46px; text-align: center; }
-  .stat b { display: block; font: 600 40px var(--num); color: var(--safe); }
-  .stat span { color: var(--muted); font-size: 14px; }
+  /* Install */
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); position: relative; flex-wrap: wrap; }
+  .tabs button { all: unset; cursor: pointer; padding: 9px 18px; border-radius: 10px; font-size: 15px; color: var(--muted); position: relative; z-index: 1; transition: color .25s; }
+  .tabs button[aria-selected="true"] { color: var(--base); }
+  .tabs button:focus-visible { outline: 2px solid var(--safe); }
+  .tabs .pill { position: absolute; top: 4px; height: calc(100% - 8px); border-radius: 10px; background: var(--text); transition: left .35s var(--ease), width .35s var(--ease), top .35s var(--ease); }
+  .ver { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+  select { background: var(--raised); color: var(--text); border: 1px solid var(--line2); border-radius: 10px; padding: 9px 12px; font: inherit; cursor: pointer; }
 
-  .plats { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-  .plat { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-  .plat.mine { border-color: var(--safe); box-shadow: 0 0 0 1px var(--safe) inset; }
-  .plat header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
-  .plat h3 { margin: 0; font-size: 19px; }
-  .plat .tag { font-size: 12px; color: var(--safe); border: 1px solid var(--safe); border-radius: 99px; padding: 1px 9px; display: none; }
-  .plat.mine .tag { display: inline; }
-  .plat ol { margin: 0 0 18px; padding-left: 20px; color: var(--muted); font-size: 15px; }
-  .plat li { margin-bottom: 4px; }
-  .plat .dl { display: inline-block; padding: 9px 16px; border-radius: 9px; border: 1px solid var(--line); background: var(--hover);
-    text-decoration: none; font-size: 14px; font-weight: 600; margin: 0 6px 6px 0; transition: background .2s, transform .15s; }
-  .plat .dl:hover { background: #2e3339; }
-  .plat .dl:active { transform: scale(.97); }
+  .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--raised); padding: 34px; display: none; }
+  .panel.on { display: grid; grid-template-columns: 1fr 300px; gap: 40px; animation: panel .45s var(--ease); }
+  .panel h3 { font: 600 26px var(--num); margin: 0 0 6px; }
+  .panel .need { color: var(--muted); margin: 0 0 26px; font-size: 15px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; color: var(--muted); }
+  .steps li b { color: var(--text); font-weight: 600; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2);
+    display: grid; place-items: center; font: 600 14px var(--num); color: var(--text); background: var(--base); }
+  .steps li::after { content: ""; position: absolute; left: 16px; top: 34px; bottom: 4px; width: 1px; background: var(--line2); }
+  .steps li:last-child::after { display: none; }
+  .panel.on .steps li { opacity: 0; animation: rise .5s var(--ease) forwards; }
+  .panel.on .steps li:nth-child(2) { animation-delay: .08s; } .panel.on .steps li:nth-child(3) { animation-delay: .16s; }
+  .panel.on .steps li:nth-child(4) { animation-delay: .24s; } .panel.on .steps li:nth-child(5) { animation-delay: .32s; }
+  .side { border-left: 1px solid var(--line); padding-left: 34px; display: flex; flex-direction: column; gap: 10px; }
+  .side .dl { justify-content: center; font-size: 16px; padding: 14px 20px; }
+  .side .file { color: var(--muted); font-size: 13px; text-align: center; min-height: 20px; }
+  .side .alt { all: unset; cursor: pointer; text-align: center; font-size: 14px; color: var(--text); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 16px; transition: background .2s, transform .2s; }
+  .side .alt:hover { background: var(--hover); } .side .alt:active { transform: scale(.97); }
+  .side .note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .copy { all: unset; cursor: pointer; margin-left: 6px; font-size: 12px; color: var(--safe); border-bottom: 1px dashed var(--safe); }
 
-  details { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--muted); margin: 10px 0 0; }
+  /* FAQ */
+  .faq { max-width: 780px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 24px var(--num); color: var(--muted); transition: transform .3s var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 0 0 20px; animation: rise .35s var(--ease); }
 
-  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  /* Closing call */
+  .final { text-align: center; border: 1px solid var(--line); border-radius: 22px; padding: 70px 24px; background: var(--raised); }
+  .final h2 { margin-bottom: 12px; }
+  .final p { color: var(--muted); margin: 0 0 30px; }
 
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+  footer { border-top: 1px solid var(--line); margin-top: 96px; }
+  footer .wrap { padding: 30px 24px 50px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: var(--muted); }
+
+  /* Toast after a download starts */
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 140%); background: var(--text); color: var(--base); padding: 13px 20px; border-radius: 12px;
+    font-size: 15px; font-weight: 600; box-shadow: 0 18px 40px rgba(0,0,0,.45); transition: transform .45s var(--ease); z-index: 70; max-width: calc(100% - 32px); }
+  #toast.show { transform: translate(-50%, 0); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-  @keyframes drop { from { opacity: 0; transform: translateY(-18px) scale(.9); } }
-  @media (max-width: 600px) { nav .links { display: none; } .hero { padding: 40px 0 60px; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes word { to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fill { to { fill: #1b1b1b; } }
+  @keyframes panel { from { opacity: 0; transform: translateY(10px) scale(.99); } }
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+  @media (max-width: 820px) {
+    .panel.on { grid-template-columns: 1fr; gap: 26px; }
+    .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 26px; }
+    .panel { padding: 24px; }
+  }
+  @media (max-width: 640px) {
+    nav .links a:not(.small) { display: none; }
+    .hero { padding: 36px 0 20px; }
+    .stage { padding: 0 12px; margin-top: 40px; }
+    section { padding: 70px 0; }
+    .bar { flex-direction: column; align-items: stretch; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .frame { --rx: 0deg !important; --s: 1 !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#"><svg viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" fill="#1b1b1b" stroke="#e9e5dd" stroke-width="14"/></svg>Veil</a>
-    <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a></div>
-  </nav>
+<a class="skip" href="#install">Skip to download</a>
+<div id="progress" aria-hidden="true"></div>
 
-  <header class="hero">
-    <svg class="mark" viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" fill="#1b1b1b" stroke="#e9e5dd" stroke-width="9"/></svg>
-    <h1>Browse unseen.</h1>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Veil home"><svg viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" fill="#1b1b1b" stroke="#e9e5dd" stroke-width="14"/></svg>Veil</a>
+  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="small" href="#install">Download</a></div>
+</div></nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <svg class="mark" viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" stroke="#e9e5dd" stroke-width="9"/></svg>
+    <h1><span class="w">Browse</span> <span class="w">unseen.</span></h1>
     <p class="lead">Veil is a private browser that blocks ads and trackers, opens Tor tabs in one click, and stays light on memory.</p>
     <div class="cta">
-      <a class="btn" id="main" href="https://github.com/joh71022-cmyk/veil-releases/releases/latest">Download Veil</a>
+      <a class="btn dl" id="main" data-os="" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span>Download Veil</span></a>
       <div class="meta" id="ver">Free · Windows, Mac, Linux, Android, iPhone</div>
-      <div class="others"><a href="#install">Other platforms</a></div>
     </div>
   </header>
-</div>
 
-<section id="features"><div class="wrap">
-  <h2 class="reveal">Private by default. Fast on any PC.</h2>
-  <p class="sub reveal">Everything you need, nothing that watches you.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="ic" aria-hidden="true">🛡</div><h3>Blocks ads and trackers</h3><p>Built-in blocking on every page. No extension to install, nothing to set up.</p></div>
-    <div class="card reveal"><div class="ic" aria-hidden="true">🧅</div><h3>Tor tabs</h3><p>Open a tab through Tor when you need to hide where you're browsing from.</p></div>
-    <div class="card reveal"><div class="ic" aria-hidden="true">🪶</div><h3>Low memory</h3><p>Background tabs sleep so Veil stays light, even with YouTube and many tabs open.</p></div>
-    <div class="card reveal"><div class="ic" aria-hidden="true">⚠</div><h3>Warns about bad sites</h3><p>Known scam and malware sites are stopped before they load.</p></div>
-    <div class="card reveal"><div class="ic" aria-hidden="true">★</div><h3>Bookmarks and import</h3><p>Bring bookmarks and passwords over from Chrome, Edge, Brave, Opera or Firefox.</p></div>
-    <div class="card reveal"><div class="ic" aria-hidden="true">↻</div><h3>Updates itself</h3><p>On Windows, Veil updates in seconds and keeps your tabs and data.</p></div>
+  <div class="stage">
+    <div class="frame" id="frame">
+      <img src="shot-page.png" width="1360" height="860" alt="Veil showing a Wikipedia article, with tabs, the address bar, the ad blocker shield and memory use in the toolbar.">
+      <img src="shot-newtab.png" width="1360" height="860" alt="Veil's new tab page: the V logo, a private search box, and how many trackers were blocked.">
+    </div>
+    <div class="shots" role="group" aria-label="Screenshots">
+      <button type="button" aria-pressed="true" data-i="0">Browsing</button>
+      <button type="button" aria-pressed="false" data-i="1">New tab</button>
+    </div>
   </div>
-</div></section>
 
-<section id="install"><div class="wrap">
-  <h2 class="reveal">Install</h2>
-  <p class="sub reveal">Pick your device. Your device is highlighted.</p>
-  <div class="plats">
-    <div class="plat reveal" data-os="win"><header><h3>Windows</h3><span class="tag">Your device</span></header>
-      <ol><li>Download <b>Veil-Setup.exe</b> and open it.</li><li>If SmartScreen appears: <b>More info</b> › <b>Run anyway</b>.</li><li>Click <b>Install</b>. Veil opens when done.</li></ol>
-      <a class="dl" data-file="Veil-Setup.exe">Download for Windows</a></div>
-    <div class="plat reveal" data-os="mac"><header><h3>Mac</h3><span class="tag">Your device</span></header>
-      <ol><li>Download the <b>.dmg</b> and open it.</li><li>Drag Veil into Applications.</li><li>First launch: right-click Veil › <b>Open</b> › <b>Open</b>.</li></ol>
-      <a class="dl" data-ext=".dmg">Download for Mac</a></div>
-    <div class="plat reveal" data-os="linux"><header><h3>Linux</h3><span class="tag">Your device</span></header>
-      <ol><li>Ubuntu / Debian: download the <b>.deb</b> and open it, or run <code>sudo apt install ./veil_*.deb</code>.</li><li>Other distros: download the <b>AppImage</b>, make it executable, run it.</li></ol>
-      <a class="dl" data-ext=".deb">.deb</a><a class="dl" data-ext=".AppImage">AppImage</a></div>
-    <div class="plat reveal" data-os="android"><header><h3>Android</h3><span class="tag">Your device</span></header>
-      <ol><li>Download <b>Veil.apk</b> on your phone.</li><li>Open it. If asked, allow your browser to install unknown apps.</li><li>Tap <b>Install</b>.</li></ol>
-      <a class="dl" data-file="Veil.apk">Download for Android</a></div>
-    <div class="plat reveal" data-os="ios"><header><h3>iPhone &amp; iPad</h3><span class="tag">Your device</span></header>
-      <ol><li>On a computer, install <a href="https://sideloadly.io">Sideloadly</a>.</li><li>Download <b>Veil.ipa</b>, plug in your iPhone, drag the file into Sideloadly and sign in with an Apple ID.</li><li>On the iPhone: Settings › General › VPN &amp; Device Management › trust the profile.</li></ol>
-      <a class="dl" data-file="Veil.ipa">Download Veil.ipa</a></div>
+  <div class="wrap strip">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No account</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No analytics</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Free</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>5 platforms</span>
   </div>
-</div></section>
 
-<section id="faq"><div class="wrap">
-  <h2 class="reveal">Questions</h2>
-  <details class="reveal"><summary>Is Veil free?</summary><p>Yes. No account, no ads, no subscription.</p></details>
-  <details class="reveal"><summary>Does Veil collect my data?</summary><p>No. Veil has no analytics and no account. Your history, bookmarks and passwords stay on your device.</p></details>
-  <details class="reveal"><summary>Why does Windows warn me when I install it?</summary><p>Veil isn't signed with a paid certificate yet, so SmartScreen doesn't know it. Click More info, then Run anyway.</p></details>
-  <details class="reveal"><summary>Why does iPhone need Sideloadly?</summary><p>Veil isn't on the App Store. Sideloadly installs it with your own Apple ID. With a free Apple ID, reinstall it every 7 days.</p></details>
-  <details class="reveal"><summary>How do I update?</summary><p>Windows updates itself. Other devices tell you when a new version is out; download it here and install over the old one. Your data is kept.</p></details>
-</div></section>
+  <section id="features"><div class="wrap">
+    <p class="eyebrow reveal">Why Veil</p>
+    <h2 class="reveal">Private by default.<br>Fast on any PC.</h2>
+    <p class="sub reveal">Everything you need from a browser, and nothing that watches you.</p>
 
-<div class="wrap"><footer><span>Veil · Browse unseen.</span><a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></footer></div>
+    <div class="stats">
+      <div class="stat reveal"><b><span class="count" data-to="380">0</span><small>MB</small></b><span>for three busy tabs, measured in the screenshot above</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="0">0</span></b><span>trackers, accounts or analytics built in</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="5">0</span></b><span>platforms: Windows, Mac, Linux, Android, iPhone</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Blocks ads and trackers</h3><p>Built-in blocking on every page. Nothing to install, nothing to set up.</p></div>
+      <div class="card reveal tor"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="4.5"/><circle cx="12" cy="13" r="1.2"/><path d="M12 5V2"/></svg></div><h3>Tor tabs</h3><p>Open a tab through Tor in one click when you need to hide where you are browsing from.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4m4 3V4m4 3V4M8 20v-3m4 3v-3m4 3v-3"/></svg></div><h3>Light on memory</h3><p>Background tabs sleep, so Veil stays fast next to YouTube and a dozen tabs.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4m0 3h.01"/></svg></div><h3>Stops bad sites</h3><p>Known scam and malware sites are blocked before they load.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h3>Bookmarks and import</h3><p>Bring bookmarks and passwords from Chrome, Edge, Brave, Opera or Firefox.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>Updates itself</h3><p>On Windows, Veil updates in seconds and keeps your tabs, passwords and bookmarks.</p></div>
+    </div>
+  </div></section>
+
+  <section id="install"><div class="wrap">
+    <p class="eyebrow reveal">Install</p>
+    <h2 class="reveal">Get Veil on every device.</h2>
+    <p class="sub reveal">Pick your device and follow the steps. Your device is selected for you.</p>
+
+    <div class="bar reveal">
+      <div class="tabs" role="tablist" aria-label="Device">
+        <span class="pill" aria-hidden="true"></span>
+        <button role="tab" id="t-win" aria-controls="p-win" data-os="win">Windows</button>
+        <button role="tab" id="t-mac" aria-controls="p-mac" data-os="mac">Mac</button>
+        <button role="tab" id="t-linux" aria-controls="p-linux" data-os="linux">Linux</button>
+        <button role="tab" id="t-android" aria-controls="p-android" data-os="android">Android</button>
+        <button role="tab" id="t-ios" aria-controls="p-ios" data-os="ios">iPhone &amp; iPad</button>
+      </div>
+      <label class="ver">Version <select id="pick" aria-label="Version to download"><option value="latest">Latest</option></select></label>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-win" aria-labelledby="t-win">
+      <div><h3>Windows</h3><p class="need">Windows 10 or 11, 64-bit.</p>
+        <ol class="steps">
+          <li>Download <b>Veil-Setup.exe</b> with the button.</li>
+          <li>Open it from your Downloads. If Windows shows <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>. Veil isn't signed with a paid certificate yet.</li>
+          <li>Click <b>Install</b>. Tick <b>Desktop shortcut</b> if you want one.</li>
+          <li>Veil opens by itself. Pick how it should use memory, and you're done.</li>
+          <li>Later versions install themselves: Veil asks, then updates in seconds.</li>
+        </ol></div>
+      <div class="side"><a class="btn dl" data-file="Veil-Setup.exe">Download for Windows</a><div class="file" data-for="Veil-Setup.exe"></div>
+        <p class="note">To remove Veil: Settings › Apps › Installed apps › Veil › Uninstall.</p></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac">
+      <div><h3>Mac</h3><p class="need">macOS 12 Monterey or newer. Works on Apple silicon and Intel.</p>
+        <ol class="steps">
+          <li>Download the <b>.dmg</b> file with the button.</li>
+          <li>Open it and drag <b>Veil</b> onto the <b>Applications</b> folder.</li>
+          <li>The first time only: open Applications, <b>right-click Veil</b>, choose <b>Open</b>, then <b>Open</b> again. macOS asks because Veil isn't from the App Store.</li>
+          <li>If macOS still refuses: System Settings › Privacy &amp; Security, scroll down, click <b>Open Anyway</b>.</li>
+          <li>Veil tells you when a new version is out. Install it the same way; your data is kept.</li>
+        </ol></div>
+      <div class="side"><a class="btn dl" data-ext=".dmg">Download for Mac</a><div class="file" data-for=".dmg"></div></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-linux" aria-labelledby="t-linux">
+      <div><h3>Linux</h3><p class="need">64-bit Ubuntu, Debian, Mint, Fedora, Arch and most others.</p>
+        <ol class="steps">
+          <li><b>Ubuntu, Debian, Mint:</b> download the <b>.deb</b> and double-click it, or run <code id="aptcmd">sudo apt install ./veil_*_amd64.deb</code><button class="copy" data-copy="aptcmd">Copy</button> in the folder you saved it to.</li>
+          <li><b>Any other distro:</b> download the <b>AppImage</b>.</li>
+          <li>Make it runnable: right-click › Properties › Permissions › <b>Allow executing</b>, or run <code id="chmodcmd">chmod +x veil_*.AppImage</code><button class="copy" data-copy="chmodcmd">Copy</button>.</li>
+          <li>Double-click the AppImage to start Veil.</li>
+        </ol></div>
+      <div class="side"><a class="btn dl" data-ext=".deb">Download .deb</a><div class="file" data-for=".deb"></div>
+        <a class="alt dl" data-ext=".AppImage">Download AppImage</a><div class="file" data-for=".AppImage"></div></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-android" aria-labelledby="t-android">
+      <div><h3>Android</h3><p class="need">Android 10 or newer.</p>
+        <ol class="steps">
+          <li>On your phone, open this page and tap <b>Download for Android</b>.</li>
+          <li>When it finishes, tap the download notification, or open <b>Files › Downloads › Veil.apk</b>.</li>
+          <li>If Android says it can't install unknown apps: tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+          <li>Tap <b>Install</b>. If Play Protect asks, tap <b>Install anyway</b>.</li>
+          <li>Veil tells you when an update is out. Install it over the old one; your bookmarks and settings stay.</li>
+        </ol></div>
+      <div class="side"><a class="btn dl" data-file="Veil.apk">Download for Android</a><div class="file" data-for="Veil.apk"></div>
+        <button class="alt" type="button" data-share>Send link to my phone</button></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-ios" aria-labelledby="t-ios">
+      <div><h3>iPhone &amp; iPad</h3><p class="need">iOS 15 or newer, a Windows PC or Mac, a USB cable and an Apple ID.</p>
+        <ol class="steps">
+          <li>On your computer, install <a href="https://sideloadly.io">Sideloadly</a> (and iTunes from Apple, on Windows).</li>
+          <li>Download <b>Veil.ipa</b> with the button.</li>
+          <li>Plug in your iPhone, tap <b>Trust</b> on it, then drag <b>Veil.ipa</b> into Sideloadly and click <b>Start</b>. Sign in with your Apple ID; a spare one works too.</li>
+          <li>On the iPhone: Settings › General › <b>VPN &amp; Device Management</b> › your Apple ID › <b>Trust</b>. On iOS 16 and newer, also turn on Settings › Privacy &amp; Security › <b>Developer Mode</b>.</li>
+          <li>With a free Apple ID, open Sideloadly every 7 days to refresh Veil. Veil tells you when a new version is out.</li>
+        </ol></div>
+      <div class="side"><a class="btn dl" data-file="Veil.ipa">Download Veil.ipa</a><div class="file" data-for="Veil.ipa"></div>
+        <p class="note">Veil isn't on the App Store, so Apple needs a computer to install it.</p></div>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <p class="eyebrow reveal">Questions</p>
+    <h2 class="reveal">Good to know.</h2>
+    <div class="faq">
+      <details class="reveal"><summary>Is Veil free?</summary><p>Yes. No account, no ads, no subscription.</p></details>
+      <details class="reveal"><summary>Does Veil collect my data?</summary><p>No. Veil has no analytics and no account. Your history, bookmarks and passwords stay on your device. This page has no trackers either.</p></details>
+      <details class="reveal"><summary>Why does my computer warn me when I install it?</summary><p>Veil isn't signed with a paid certificate yet, so Windows and macOS don't recognise it. The steps above show how to open it anyway.</p></details>
+      <details class="reveal"><summary>How do I install an older version?</summary><p>Pick it in the Version list above the install steps, then download as usual. On Windows, turn off Settings › Updates › Update automatically in Veil so it doesn't update again.</p></details>
+      <details class="reveal"><summary>Can I move my bookmarks and passwords over?</summary><p>Yes. In Veil open Settings › Import. Chrome, Edge, Brave, Opera and Vivaldi are found automatically; Firefox and Safari can import an exported file.</p></details>
+      <details class="reveal"><summary>What is a Tor tab?</summary><p>A tab that sends its traffic through the Tor network, so websites can't see your real location. It is slower than a normal tab.</p></details>
+    </div>
+  </div></section>
+
+  <div class="wrap"><div class="final reveal">
+    <h2>Ready to disappear?</h2>
+    <p>Takes under a minute on Windows.</p>
+    <a class="btn dl" id="main2" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span>Download Veil</span></a>
+  </div></div>
+</main>
+
+<footer><div class="wrap"><span>Veil · Browse unseen.</span><a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Detect the visitor's device: highlight its install card and point the main button at its file.
+const REPO = 'joh71022-cmyk/veil-releases';
+const PAGE = `https://github.com/${REPO}/releases`;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Device ----------
 const ua = navigator.userAgent;
 const os = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
-  : /mac/i.test(ua) ? 'mac' : /linux|cros/i.test(ua) ? 'linux' : /win/i.test(ua) ? 'win' : '';
-const names = { win: 'Windows', mac: 'Mac', linux: 'Linux', android: 'Android', ios: 'iPhone' };
-const mine = document.querySelector(`.plat[data-os="${os}"]`);
-if (mine) mine.classList.add('mine');
+  : /mac/i.test(ua) ? 'mac' : /linux|cros/i.test(ua) ? 'linux' : 'win';
+const NAMES = { win: 'Windows', mac: 'Mac', linux: 'Linux', android: 'Android', ios: 'iPhone' };
+const NEXT = { win: 'Open Veil-Setup.exe from your Downloads.', mac: 'Open the .dmg and drag Veil to Applications.', linux: 'Open the file, or follow step 1 below.',
+  android: 'Tap the finished download to install.', ios: 'Drag Veil.ipa into Sideloadly on your computer.' };
 
-const page = 'https://github.com/joh71022-cmyk/veil-releases/releases/latest';
-document.querySelectorAll('.dl').forEach((a) => (a.href = page)); // fallback if the API can't be reached
-fetch('https://api.github.com/repos/joh71022-cmyk/veil-releases/releases/latest')
+// ---------- Install tabs with sliding pill ----------
+const tabs = $$('[role=tab]'), pill = $('.tabs .pill');
+function show(name, focus) {
+  tabs.forEach((t) => { const on = t.dataset.os === name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+  $$('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
+  const t = $(`[role=tab][data-os="${name}"]`);
+  pill.style.left = t.offsetLeft + 'px'; pill.style.top = t.offsetTop + 'px'; pill.style.width = t.offsetWidth + 'px';
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => show(t.dataset.os);
+  t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(tabs[(i + d + tabs.length) % tabs.length].dataset.os, true); };
+});
+show(os);
+addEventListener('resize', () => show($('[role=tab][aria-selected=true]').dataset.os));
+
+// ---------- Downloads: real file URLs from the GitHub releases API ----------
+let releases = [];
+const fmt = (b) => (b >= 1 << 20 ? (b / (1 << 20)).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
+function apply(rel) {
+  const find = (el) => rel && rel.assets.find((x) => (el.dataset.file ? x.name === el.dataset.file : x.name.endsWith(el.dataset.ext)));
+  $$('.panel .dl').forEach((a) => { const f = find(a); a.href = f ? f.browser_download_url : PAGE; a.toggleAttribute('download', !!f); a.dataset.ready = f ? '1' : ''; });
+  $$('.file').forEach((d) => { const f = find({ dataset: d.dataset.for.startsWith('.') ? { ext: d.dataset.for } : { file: d.dataset.for } });
+    d.textContent = f ? `${f.name} · ${fmt(f.size)}` : rel ? 'Not in this version. Pick a newer one.' : ''; });
+  const v = rel ? rel.tag_name.replace(/^v/, '') : '';
+  $('#ver').innerHTML = v ? `Version ${v} · Free · <a href="#install">Other devices</a>` : 'Free · Windows, Mac, Linux, Android, iPhone';
+  // Main buttons: straight to this device's file (iPhone needs the steps, so it scrolls there instead).
+  const mine = $(`#p-${os} .dl`);
+  ['#main', '#main2'].forEach((id) => {
+    const b = $(id);
+    if (os !== 'ios' && mine && mine.dataset.ready) { b.href = mine.href; b.dataset.ready = '1'; } else { b.href = '#install'; b.dataset.ready = ''; }
+    $('span', b).textContent = os === 'ios' ? 'Install on iPhone' : `Download for ${NAMES[os]}`;
+  });
+}
+$$('.panel .dl').forEach((a) => (a.href = PAGE));
+fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
   .then((r) => (r.ok ? r.json() : Promise.reject()))
-  .then((rel) => {
-    const find = (a) => rel.assets.find((x) => (a.dataset.file ? x.name === a.dataset.file : x.name.endsWith(a.dataset.ext)));
-    document.querySelectorAll('.dl').forEach((a) => { const f = find(a); if (f) a.href = f.browser_download_url; });
-    document.getElementById('ver').textContent = `Version ${rel.tag_name.replace(/^v/, '')} · Free · Windows, Mac, Linux, Android, iPhone`;
-    const link = mine && mine.querySelector('.dl');
-    if (link && link.href !== page) {
-      const main = document.getElementById('main');
-      main.href = os === 'ios' ? '#install' : link.href; // iPhone needs the Sideloadly steps, not a bare file
-      main.textContent = os === 'ios' ? 'Install on iPhone' : `Download for ${names[os]}`;
-    }
+  .then((list) => {
+    releases = list.filter((r) => !r.draft && !r.prerelease);
+    if (!releases.length) return;
+    $('#pick').innerHTML = releases.map((r, i) => `<option value="${i}">${r.tag_name.replace(/^v/, '')}${i ? '' : ' (latest)'}</option>`).join('');
+    apply(releases[0]);
   })
-  .catch(() => {});
+  .catch(() => { $('#ver').innerHTML = `Free · <a href="${PAGE}">All downloads on GitHub</a>`; });
+$('#pick').onchange = (e) => apply(releases[+e.target.value]);
 
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 6) * 60}ms`; io.observe(el); });
+// Toast with the next step once a download starts.
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 5000); }
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.dl');
+  if (!a) return;
+  if (a.classList.contains('btn') && !still) { // ripple
+    const r = a.getBoundingClientRect(), s = Math.max(r.width, r.height), x = document.createElement('span');
+    x.className = 'ripple'; x.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+    a.appendChild(x); setTimeout(() => x.remove(), 650);
+  }
+  if (a.dataset.ready) {
+    const which = a.closest('.panel') ? a.closest('.panel').id.slice(2) : os;
+    toast(`Downloading. Next: ${NEXT[which]}`);
+    if (!a.closest('.panel')) setTimeout(() => $('#install').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }), 700);
+  }
+});
+$$('.copy').forEach((b) => (b.onclick = () => navigator.clipboard.writeText($('#' + b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500); })));
+const share = $('[data-share]');
+if (share) share.onclick = () => (navigator.share ? navigator.share({ title: 'Veil', url: location.href.split('#')[0] + '#install' }).catch(() => {})
+  : navigator.clipboard.writeText(location.href.split('#')[0] + '#install').then(() => toast('Link copied. Open it on your phone.')));
+
+// ---------- Screenshot: swap, tilt on scroll, follow the mouse ----------
+const frame = $('#frame'), shotBtns = $$('.shots button');
+let shot = 0, auto = setInterval(() => pick(1 - shot), 5000);
+function pick(i) { shot = i; frame.classList.toggle('alt', i === 1); shotBtns.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i)); }
+shotBtns.forEach((b) => (b.onclick = () => { clearInterval(auto); pick(+b.dataset.i); }));
+if (still) clearInterval(auto);
+
+let ry = 0;
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  $('#nav').classList.toggle('solid', y > 10);
+  if (still) return;
+  const r = frame.getBoundingClientRect(), t = Math.min(1, Math.max(0, 1 - (r.top - 80) / (innerHeight * 0.7)));
+  frame.style.setProperty('--rx', (18 * (1 - t)).toFixed(2) + 'deg');
+  frame.style.setProperty('--s', (0.94 + 0.06 * t).toFixed(3));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+if (!still && matchMedia('(hover: hover)').matches) {
+  frame.addEventListener('mousemove', (e) => { const r = frame.getBoundingClientRect(); ry = ((e.clientX - r.left) / r.width - 0.5) * 6; frame.style.setProperty('--ry', ry.toFixed(2) + 'deg'); });
+  frame.addEventListener('mouseleave', () => frame.style.setProperty('--ry', '0deg'));
+}
+
+// ---------- Reveal on scroll, count-up numbers ----------
+function countUp(el) {
+  const to = +el.dataset.to, start = performance.now(), dur = 1200;
+  if (still || !to) { el.textContent = to; return; }
+  const step = (now) => { const p = Math.min(1, (now - start) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); $$('.count', e.target).forEach(countUp); io.unobserve(e.target);
+}), { threshold: 0.15 });
+$$('.reveal').forEach((el) => { const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal')); el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 70}ms`; io.observe(el); });
 </script>
 </body>
 </html>
