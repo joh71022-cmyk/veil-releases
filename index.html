@@ -688,7 +688,7 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting) return;
+  if (!e.isIntersecting && e.boundingClientRect.top > 0) return; // also reveal what a jump scrolled past
   e.target.classList.add('in'); $$('.count', e.target).forEach(countUp);
   $$('.reveal-row', e.target).forEach((row, i) => setTimeout(() => row.classList.add('in'), still ? 0 : 150 + i * 110));
   io.unobserve(e.target);
