@@ -24,7 +24,7 @@ Every file has a SHA-256 checksum on its release page. The website lists them wi
 - Tor tabs
 - Fingerprint protection
 - A memory limit you set, and tabs that sleep in the background
-- Nine themes, Match Windows or your own colours, fonts, a wallpaper and a clock
+- Thirteen themes, Match Windows or your own colours, fonts, a wallpaper and a clock
 - Your choice of search engine, and your tabs back where you left them
 - Updates that install themselves on Windows, and a way back to an earlier version
 
