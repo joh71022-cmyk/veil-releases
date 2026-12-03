@@ -800,7 +800,7 @@
     </div>
   </div></section>
 
-  <div class="wrap"><div class="final reveal">
+  <div class="wrap" id="cta"><div class="final reveal">
     <h2>Ready to disappear?</h2>
     <p>Takes under a minute on Windows.</p>
     <a class="btn dl" id="main2" href="#install"><svg class="i"><use href="#i-dl"/></svg><span>Download Veil</span></a>
@@ -1151,6 +1151,7 @@ function route() {
   const id = decodeURIComponent(location.hash.slice(1)) || 'top', v = VIEW[id] || 'home';
   const changed = v !== curView; curView = v;
   views.forEach((el) => { el.hidden = el.dataset.view !== v; });
+  $('#cta').hidden = v === 'download';
   if (changed) { mainEl.classList.remove('view-in'); void mainEl.offsetWidth; mainEl.classList.add('view-in'); }
   document.title = v === 'home' ? 'Veil: Browse unseen' : 'Veil: ' + TITLE[v];
   $$('nav .links a:not(.small)').forEach((a) => a.classList.toggle('here', VIEW[a.getAttribute('href').slice(1)] === v));
