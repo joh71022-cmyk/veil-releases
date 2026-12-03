@@ -162,6 +162,9 @@
   .m-marks i { width: 12px; height: 12px; display: grid; place-items: center; border-radius: 3px; background: var(--mh); color: var(--mt); font: 700 8px/1 var(--ui); font-style: normal; }
   .m-page { position: relative; height: 400px; overflow: hidden; background: var(--mb); }
   .m-wall, .m-dim, .m-threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .m-pat { position: absolute; inset: 0; display: none; }
+  .mock.patted .m-pat { display: block; }
+  .seg.wrap { display: flex; flex-wrap: wrap; }
   .m-wall, .m-dim { display: none !important; }
   .mock.walled .m-wall, .mock.walled .m-dim { display: block !important; }
   .m-dim { background: var(--mb); opacity: var(--dim); }
@@ -183,7 +186,7 @@
   .m-tiles i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 7px; background: var(--mh); color: var(--mt); font: 700 13px/1 var(--ui); font-style: normal; }
   .m-site { display: none; position: absolute; inset: 0; background: #f6f4ef; color: #1f2a26; }
   .mock.onsite .m-site { display: block; }
-  .mock.onsite .m-nt, .mock.onsite .m-wall, .mock.onsite .m-dim, .mock.onsite .m-threads { display: none !important; }
+  .mock.onsite .m-nt, .mock.onsite .m-pat, .mock.onsite .m-wall, .mock.onsite .m-dim, .mock.onsite .m-threads { display: none !important; }
   .s-head { display: flex; align-items: center; gap: 18px; height: 46px; padding: 0 26px; background: var(--site); color: #e8f0ec; font: 12px var(--ui); }
   .s-head b { margin-right: auto; color: #fff; font: 700 16px Georgia, serif; }
   .s-body { display: grid; grid-template-columns: 1fr 260px; gap: 26px; padding: 30px 26px; }
@@ -490,7 +493,7 @@
     <div class="tour reveal" id="tourBox">
       <div class="tour-list" role="tablist" aria-label="Screenshots">
         <button role="tab" data-i="0"><b>Browsing</b><span>Tabs, a clean address bar, the ad blocker shield and live memory use, all in one row.</span><i></i></button>
-        <button role="tab" data-i="1"><b>Your look</b><span>Your own colours, square corners, compact tabs, a wallpaper and a clock. The memory meter and moving lines are hidden.</span><i></i></button>
+        <button role="tab" data-i="1"><b>Your look</b><span>Your own colours, square corners, compact tabs, a wallpaper or pattern and a clock. The memory meter and moving lines are hidden.</span><i></i></button>
         <button role="tab" data-i="2"><b>Appearance settings</b><span>Thirteen themes, Match Windows, or four colours of your own. Then the font, corners, tab width and more.</span><i></i></button>
         <button role="tab" data-i="1"><b>Ads blocked, counted</b><span>The shield counts what it blocked on each page. Here: 9 ads and trackers on a news site.</span><i></i></button>
         <button role="tab" data-i="2"><b>Tor tab</b><span>One click opens a tab through Tor. The Tor Project's own checker confirms it.</span><i></i></button>
@@ -570,6 +573,7 @@
             </div>
             <div class="m-marks"><span><i>W</i>Wikipedia</span><span><i>G</i>GitHub</span><span><i>B</i>BBC News</span><span><i>Y</i>Hacker News</span></div>
             <div class="m-page">
+              <div class="m-pat" aria-hidden="true"></div>
               <svg class="m-wall" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <circle class="w0" cx="560" cy="128" r="58"/>
                 <path class="w1" d="M0 250 70 196l80 40 100-90 80 70 90-60 100 70 80-60 90 50 70-30v204H0z"/>
@@ -610,6 +614,7 @@
         <div class="knob two"><label>Font<select id="pFont"></select></label><label>Search engine<select id="pEngine"></select></label></div>
         <div class="knob segs"><span>Corners</span><div class="seg" data-k="corners"><button type="button" data-v="round">Round</button><button type="button" data-v="square">Square</button></div>
           <span>Tabs</span><div class="seg" data-k="tabs"><button type="button" data-v="compact">Compact</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="wide">Wide</button></div></div>
+        <div class="knob"><h4>Pattern background</h4><div class="seg wrap" data-k="pat"><button type="button" data-v="">None</button><button type="button" data-v="aurora">Aurora</button><button type="button" data-v="spotlight">Spotlight</button><button type="button" data-v="horizon">Horizon</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="dots">Dots</button><button type="button" data-v="stripes">Stripes</button><button type="button" data-v="tint">Tint</button></div></div>
         <div class="knob togs">
           <label class="tog">Clock on the new tab<input type="checkbox" data-k="clock"></label>
           <label class="tog">Wallpaper<input type="checkbox" data-k="wall"></label>
@@ -955,13 +960,23 @@ const THEMES = {
   daylight: ['Daylight', '#eef3f8', '#e3eaf2', '#d8e1ec', '#c7d3e1', '#16202a', '#5a6877', '#2563b0'],
   black: ['Pure black', '#000000', '#0d0d0d', '#181818', '#242424', '#f2f2f2', '#8a8a8a', '#ffffff'],
 };
+// Same patterns as Veil's Settings, in this preview's own colour names.
+const PATTERNS = {
+  aurora: 'radial-gradient(60% 50% at 18% 8%,color-mix(in srgb,var(--ma) 30%,transparent),transparent),radial-gradient(55% 60% at 88% 85%,color-mix(in srgb,var(--mt) 10%,transparent),transparent)',
+  spotlight: 'radial-gradient(75% 60% at 50% 0%,color-mix(in srgb,var(--ma) 26%,transparent),transparent)',
+  horizon: 'linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--ma) 20%,transparent))',
+  grid: 'linear-gradient(color-mix(in srgb,var(--ml) 70%,transparent) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,color-mix(in srgb,var(--ml) 70%,transparent) 1px,transparent 1px) 0 0/44px 44px',
+  dots: 'radial-gradient(color-mix(in srgb,var(--mt) 22%,transparent) 1px,transparent 1.6px) 0 0/24px 24px',
+  stripes: 'repeating-linear-gradient(135deg,color-mix(in srgb,var(--mt) 6%,transparent) 0 2px,transparent 2px 16px)',
+  tint: 'linear-gradient(color-mix(in srgb,var(--ma) 14%,transparent),color-mix(in srgb,var(--ma) 14%,transparent))',
+};
 const FONTS = { system: ['Veil default', 'var(--ui)'], segoe: ['Segoe UI', '"Segoe UI", system-ui, sans-serif'], bahnschrift: ['Bahnschrift', 'Bahnschrift, "Segoe UI", sans-serif'],
   verdana: ['Verdana', 'Verdana, sans-serif'], trebuchet: ['Trebuchet', '"Trebuchet MS", sans-serif'], georgia: ['Georgia', 'Georgia, serif'], mono: ['Consolas', 'Consolas, "Cascadia Mono", monospace'] };
 const ENGINES = ['DuckDuckGo', 'Brave Search', 'Startpage', 'Mojeek', 'Ecosia', 'Qwant', 'Google', 'Bing'];
 const PARTS = { mem: 'Memory meter', shield: 'Ad counter', tor: 'Tor button', logo: 'Logo', search: 'Search box', stats: 'Stats line', tiles: 'Tiles', threads: 'Moving lines' };
 const ACCENTS = ['#86b8a9', '#7aa2f7', '#fa1e4e', '#8fc27a', '#b48ef0', '#e0a84f'];
 const DEF = { theme: 'veil', accent: '', custom: { base: '#101a24', raised: '#172431', text: '#e6edf3', accent: '#e8c27a' }, font: 'system', engine: 'DuckDuckGo',
-  corners: 'round', tabs: 'normal', clock: false, wall: false, dim: 45, site: false, anim: true, sounds: false, hide: [], tab: 0 };
+  corners: 'round', tabs: 'normal', clock: false, wall: false, pat: '', dim: 45, site: false, anim: true, sounds: false, hide: [], tab: 0 };
 let P = structuredClone(DEF);
 const mock = $('#mock'), fit = $('#fit'), cv = $('#mThreads'), cg = cv.getContext('2d');
 let ink = '#e9e5dd', phase = 0, seen = false, loop = 0, audio;
@@ -996,8 +1011,9 @@ function paint() {
   if (P.accent) a = P.accent;
   const vars = { mb: b, mr: r, mh: h, ml: l, mt: tx, mm: m, ma: a, mf: FONTS[P.font][1], tw: { compact: '118px', normal: '160px', wide: '210px' }[P.tabs], dim: P.dim / 100 };
   for (const k in vars) mock.style.setProperty('--' + k, vars[k]);
-  const cls = { sq: P.corners === 'square', walled: P.wall, timed: P.clock, paged: P.site, onsite: P.tab === 1 };
+  const cls = { sq: P.corners === 'square', walled: P.wall, timed: P.clock, patted: !!P.pat, paged: P.site, onsite: P.tab === 1 };
   for (const k in cls) mock.classList.toggle(k, cls[k]);
+  const pat = $('.m-pat'); pat.style.background = P.pat ? PATTERNS[P.pat] : 'none'; pat.style.backgroundColor = 'var(--mb)';
   for (const k in PARTS) mock.classList.toggle('h-' + k, P.hide.includes(k));
   $$('.m-tab').forEach((x) => x.classList.toggle('on', +x.dataset.tab === P.tab));
   $('#mUrl').textContent = P.tab ? 'fieldnotes.example/northern-lights' : `Search with ${P.engine} or enter an address`;
@@ -1065,7 +1081,7 @@ $('#surprise').onclick = () => {
   P = { ...P, theme: own ? 'custom' : pick(Object.keys(THEMES)), accent: Math.random() < 0.3 ? pick(ACCENTS) : '',
     custom: own ? { base: hsl(h, 28, 9), raised: hsl(h, 24, 14), text: hsl(h, 25, 91), accent: hsl((h + 150) % 360, 70, 64) } : P.custom,
     font: pick(Object.keys(FONTS)), engine: pick(ENGINES), corners: pick(['round', 'square']), tabs: pick(['compact', 'normal', 'wide']),
-    clock: Math.random() < 0.6, wall: Math.random() < 0.5, dim: 20 + Math.floor(Math.random() * 40), site: Math.random() < 0.5,
+    clock: Math.random() < 0.6, wall: Math.random() < 0.5, pat: pick(['', '', ...Object.keys(PATTERNS)]), dim: 20 + Math.floor(Math.random() * 40), site: Math.random() < 0.5,
     hide: Object.keys(PARTS).filter(() => Math.random() < 0.12) };
   tone(440, 660, 120); paint();
 };
