@@ -12,8 +12,15 @@
 <link rel="icon" href="icon.png">
 <style>
   :root {
-    --base: #15171a; --raised: #1d2024; --hover: #24282d; --line: #2b2f35; --line2: #3a4048;
-    --text: #e9e5dd; --muted: #8e939a; --safe: #86b8a9; --tor: #d6a24a; --bad: #c4584a;
+    --color-background: #0B0B0D; --color-surface: #202326; --color-accent: #35D6C3;
+    --color-text-primary: #FFFFFF; --color-text-secondary: #A1A1AA;
+    --color-surface-2: #292d31; --color-border: #2f3338; --color-border-strong: #43484e; --color-accent-hover: #5fe3d4; --color-danger: #e0614f;
+    --radius-s: 8px; --radius-m: 12px; --radius-l: 18px;
+    --shadow-s: 0 1px 2px rgba(0,0,0,.4); --shadow-m: 0 24px 60px rgba(0,0,0,.5);
+    --focus-ring: 2px solid var(--color-accent);
+    --base: var(--color-background); --raised: var(--color-surface); --hover: var(--color-surface-2); --line: var(--color-border); --line2: var(--color-border-strong);
+    --text: var(--color-text-primary); --muted: var(--color-text-secondary); --safe: var(--color-accent); --tor: var(--color-accent); --bad: var(--color-danger);
+    --go: var(--color-accent); --go-ink: #0B0B0D;
     --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
     --num: Bahnschrift, "Segoe UI Variable Display", system-ui, sans-serif;
     --mono: Consolas, ui-monospace, "SF Mono", monospace;
@@ -33,54 +40,69 @@
   #progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--safe); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
 
   nav { position: sticky; top: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-  nav.solid { background: rgba(21,23,26,.92); border-color: var(--line); backdrop-filter: blur(10px); }
+  nav.solid { background: rgba(11,11,13,.92); border-color: var(--line); backdrop-filter: blur(10px); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
   .brand { display: flex; align-items: center; gap: 10px; font: 600 20px var(--num); letter-spacing: .5px; text-decoration: none; }
   .brand svg { width: 28px; transition: transform .4s var(--ease); }
   .brand:hover svg { transform: rotate(-8deg) scale(1.08); }
   nav .links { display: flex; align-items: center; gap: 26px; }
   nav .links a { white-space: nowrap; color: var(--muted); text-decoration: none; font-size: 15px; position: relative; transition: color .2s; }
-  nav .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--text); transform: scaleX(0); transition: transform .3s var(--ease); }
+  nav .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--color-accent); transform: scaleX(0); transition: transform .3s var(--ease); }
   nav .links a:hover, nav .links a.here { color: var(--text); } nav .links a:hover::after, nav .links a.here::after { transform: scaleX(1); }
-  nav .links .small { border: 1px solid var(--line2); color: var(--text); padding: 6px 14px; border-radius: 9px; }
+  nav .links .small { background: var(--go); color: var(--go-ink); font-weight: 600; padding: 7px 16px; border-radius: 9px; }
   nav .links .small::after { display: none; }
-  nav .links .small:hover { background: var(--hover); }
+  nav .links .small:hover { color: var(--go-ink); background: var(--color-accent-hover); }
+
+  @media (max-width: 760px) {
+    nav .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    nav .links { order: 3; width: 100%; gap: 20px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 6px; }
+    nav .links::-webkit-scrollbar { display: none; }
+    nav .links .small { position: fixed; top: 10px; right: 16px; z-index: 2; }
+    .brand { margin-right: auto; }
+  }
 
   /* Hero */
-  .hero { text-align: center; padding: 60px 0 36px; }
-  .hero .mark { width: 92px; margin-bottom: 24px; }
+  .hero { text-align: left; padding: 72px 0 36px; max-width: 980px; }
+  .hero .mark { width: 64px; margin-bottom: 26px; }
   .hero .mark path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 1.6s .1s var(--ease) forwards, fill .6s 1.2s forwards; fill: transparent; }
-  h1 { font: 600 clamp(46px, 8.5vw, 92px)/1.02 var(--num); margin: 0 0 18px; letter-spacing: -1.5px; }
+  h1 { font: 700 clamp(48px, 9vw, 104px)/.98 var(--num); margin: 0 0 22px; letter-spacing: -2.5px; }
   h1 .w { display: inline-block; opacity: 0; transform: translateY(40%); animation: word .8s var(--ease) forwards; }
   h1 .w:nth-child(2) { animation-delay: .12s; }
   .rot { font: 500 clamp(20px, 2.6vw, 26px) var(--num); color: var(--muted); margin: 0 0 14px; opacity: 0; animation: rise .8s .3s var(--ease) forwards; }
-  .rot .word { display: inline-block; color: var(--text); border-bottom: 2px solid var(--safe); min-width: 4ch; text-align: left; transition: opacity .3s, transform .3s var(--ease); }
+  .rot .word { display: inline-block; color: var(--text); min-width: 4ch; text-align: left; transition: opacity .3s, transform .3s var(--ease); }
   .rot .word.out { opacity: 0; transform: translateY(-40%); }
-  .lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 580px; margin: 0 auto 34px; opacity: 0; animation: rise .8s .4s var(--ease) forwards; }
+  .lead { color: var(--muted); font-size: clamp(17px, 2vw, 21px); max-width: 600px; margin: 0 0 34px; opacity: 0; animation: rise .8s .4s var(--ease) forwards; }
   .cta { opacity: 0; animation: rise .8s .55s var(--ease) forwards; }
   .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 14px; font-weight: 600; font-size: 17px; border: 0; cursor: pointer;
-    text-decoration: none; background: var(--text); color: var(--base); transition: transform .2s var(--ease), box-shadow .3s; position: relative; overflow: hidden; }
+    text-decoration: none; background: var(--go); color: var(--go-ink); transition: transform .2s var(--ease), box-shadow .3s; position: relative; overflow: hidden; }
   .btn svg.i { transition: transform .3s var(--ease); }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(233,229,221,.14); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(53,214,195,.22); background: var(--color-accent-hover); }
   .btn:hover svg.i { transform: translateY(2px); }
   .btn:active { transform: scale(.97); }
-  .btn .ripple { position: absolute; border-radius: 50%; background: rgba(21,23,26,.25); transform: scale(0); animation: ripple .6s ease-out forwards; pointer-events: none; }
+  .btn .ripple { position: absolute; border-radius: 50%; background: rgba(11,11,13,.2); transform: scale(0); animation: ripple .6s ease-out forwards; pointer-events: none; }
   .meta { color: var(--muted); font-size: 14px; margin-top: 14px; min-height: 22px; }
   .meta a { color: var(--muted); }
 
   /* Hero screenshot */
   .stage { perspective: 1600px; margin: 52px auto 0; max-width: 1080px; padding: 0 24px; }
-  .frame { position: relative; border-radius: 14px; border: 1px solid var(--line2); background: #0d0e10; overflow: hidden;
-    box-shadow: 0 40px 90px rgba(0,0,0,.55); transform: rotateX(var(--rx, 18deg)) rotateY(var(--ry, 0deg)) scale(var(--s, .94));
+  .frame { position: relative; border-radius: 14px; border: 1px solid var(--line2); background: #000; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0,0,0,.5); transform: rotateX(var(--rx, 18deg)) rotateY(var(--ry, 0deg)) scale(var(--s, .94));
     transition: transform .25s ease-out; opacity: 0; animation: rise 1s .7s var(--ease) forwards; will-change: transform; }
   .frame img { display: block; width: 100%; height: auto; }
 
+  .cap { max-width: 1080px; margin: 38px auto 0; padding: 0 24px; color: var(--muted); font-size: 16px; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .callouts { max-width: 1080px; margin: 18px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .callouts div { border-top: 1px solid var(--line2); padding: 16px 22px 0 0; }
+  .callouts b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .callouts span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 700px) { .callouts { grid-template-columns: 1fr; gap: 18px; } }
   .strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; color: var(--muted); font-size: 14px; padding: 44px 0 0; }
   .strip span { display: flex; align-items: center; gap: 8px; }
   .strip svg.i { width: 16px; height: 16px; color: var(--safe); stroke-width: 2.4; }
 
   section { padding: 100px 0 0; }
-  .eyebrow { color: var(--safe); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 10px; font-weight: 600; }
+  .eyebrow { color: var(--muted); font-size: 15px; margin: 0 0 10px; font-weight: 500; }
   h2 { font: 600 clamp(30px, 4.4vw, 46px)/1.1 var(--num); margin: 0 0 14px; letter-spacing: -.5px; }
   .sub { color: var(--muted); margin: 0 0 44px; max-width: 600px; font-size: 17px; }
 
@@ -97,7 +119,7 @@
   .tour-list button[aria-selected="true"] i { animation: timer var(--dur, 6s) linear forwards; }
   .tour.paused .tour-list button i { animation-play-state: paused; }
   .tour-list button:focus-visible { outline: 2px solid var(--safe); }
-  .tour-view { position: relative; border-radius: 14px; border: 1px solid var(--line2); overflow: hidden; background: #0d0e10; aspect-ratio: 1360 / 860; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .tour-view { position: relative; border-radius: 14px; border: 1px solid var(--line2); overflow: hidden; background: #000; aspect-ratio: 1360 / 860; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
   .tour-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity .6s, transform .9s var(--ease); }
   .tour-view img.on { opacity: 1; transform: none; }
   .tour-view img.bar { object-fit: contain; object-position: center; background: var(--base); padding: 0 4%; }
@@ -111,7 +133,7 @@
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .card { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: transform .35s var(--ease), border-color .3s, background .3s; }
-  .card:hover { transform: translateY(-5px); border-color: var(--line2); background: var(--hover); }
+  .card:hover { border-color: var(--line2); background: var(--hover); }
   .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line2); margin-bottom: 18px; color: var(--safe); transition: transform .4s var(--ease); }
   .card:hover .ic { transform: rotate(-6deg) scale(1.08); }
   .card.tor .ic { color: var(--tor); }
@@ -161,18 +183,7 @@
   .m-marks span, .m-tiles span { display: flex; align-items: center; gap: 6px; }
   .m-marks i { width: 12px; height: 12px; display: grid; place-items: center; border-radius: 3px; background: var(--mh); color: var(--mt); font: 700 8px/1 var(--ui); font-style: normal; }
   .m-page { position: relative; height: 400px; overflow: hidden; background: var(--mb); }
-  .m-wall, .m-dim, .m-threads { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .m-pat { position: absolute; inset: 0; display: none; }
-  .mock.patted .m-pat { display: block; }
-  .seg.wrap { display: flex; flex-wrap: wrap; }
-  .m-wall, .m-dim { display: none !important; }
-  .mock.walled .m-wall, .mock.walled .m-dim { display: block !important; }
-  .m-dim { background: var(--mb); opacity: var(--dim); }
-  .m-wall * { stroke: none; }
-  .m-wall .w0 { fill: color-mix(in srgb, var(--ma) 80%, var(--mb)); }
-  .m-wall .w1 { fill: color-mix(in srgb, var(--mb), var(--mt) 20%); }
-  .m-wall .w2 { fill: color-mix(in srgb, var(--mb), var(--mt) 12%); }
-  .m-wall .w3 { fill: color-mix(in srgb, var(--mb), var(--mt) 6%); }
+  .m-threads { position: absolute; inset: 0; width: 100%; height: 100%; }
   .m-nt { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
   .m-logo { width: 60px; height: 56px; stroke-width: 14 !important; }
   .m-clock { display: none; margin: 14px 0 0; text-align: center; font: 200 46px/1 var(--mf); letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
@@ -186,7 +197,7 @@
   .m-tiles i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 7px; background: var(--mh); color: var(--mt); font: 700 13px/1 var(--ui); font-style: normal; }
   .m-site { display: none; position: absolute; inset: 0; background: #f6f4ef; color: #1f2a26; }
   .mock.onsite .m-site { display: block; }
-  .mock.onsite .m-nt, .mock.onsite .m-pat, .mock.onsite .m-wall, .mock.onsite .m-dim, .mock.onsite .m-threads { display: none !important; }
+  .mock.onsite .m-nt, .mock.onsite .m-threads { display: none !important; }
   .s-head { display: flex; align-items: center; gap: 18px; height: 46px; padding: 0 26px; background: var(--site); color: #e8f0ec; font: 12px var(--ui); }
   .s-head b { margin-right: auto; color: #fff; font: 700 16px Georgia, serif; }
   .s-body { display: grid; grid-template-columns: 1fr 260px; gap: 26px; padding: 30px 26px; }
@@ -295,7 +306,7 @@
   .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
   .pcard { border: 1px solid var(--line); border-radius: 16px; background: var(--raised); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s var(--ease), border-color .3s; }
   .pcard:hover { transform: translateY(-4px); border-color: var(--line2); }
-  .pcard .pic { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #0d0e10; }
+  .pcard .pic { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #000; }
   .pcard .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); cursor: zoom-in; }
   .pcard:hover .pic img { transform: scale(1.04); }
   .pcard .pic.bar img { object-fit: contain; object-position: center; }
@@ -445,6 +456,43 @@
     .reveal { opacity: 1; transform: none; }
     .frame { --rx: 0deg !important; --s: 1 !important; }
   }
+
+  /* ---- Refinement layer: one set of tokens, teal as the accent ---- */
+  a:not(.btn):not(.chip):not(.small):not(.brand):not(.card):hover { color: var(--color-accent-hover); }
+  .sub a, .card p a, details a, .meta a, .rb a, .empty a { color: var(--color-accent); text-underline-offset: 3px; }
+  :focus-visible { outline: var(--focus-ring); }
+  /* Selected controls: teal fill, dark text, bold, so it is never colour alone */
+  .seg button[aria-pressed="true"] { background: var(--color-accent); color: var(--base); font-weight: 600; }
+  .seg button:hover:not([aria-pressed="true"]) { background: var(--hover); }
+  .sw button[aria-pressed="true"] { box-shadow: inset 0 0 0 8px var(--b), 0 0 0 2px var(--base), 0 0 0 4px var(--color-accent); }
+  .sw .own[aria-pressed="true"], .sw .def[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--base), 0 0 0 4px var(--color-accent); }
+  .chip:hover { border-color: var(--color-accent); background: transparent; color: var(--color-accent); }
+  .tour-list button[aria-selected="true"] { border-color: var(--line2); }
+  .tour-list button[aria-selected="true"] b { color: var(--text); }
+  /* Keycaps */
+  kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-width: 3px; background: var(--base); color: var(--text); border-radius: var(--radius-s); padding: 3px 8px; }
+  .key { border-radius: var(--radius-m); flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; color: var(--text); }
+  .key span { display: flex; gap: 4px; align-items: center; }
+  /* Comparison: the Veil column stands out without turning teal */
+  .cmp .us { background: var(--color-surface-2); box-shadow: inset 2px 0 0 var(--line2), inset -2px 0 0 var(--line2); }
+  .cmp thead .us { color: var(--color-accent); border-top: 2px solid var(--color-accent); }
+  .cmp th { color: var(--text); }
+  .cmp tbody tr:hover td { background: rgba(255,255,255,.025); }
+  .cmp tbody tr:hover td.us { background: var(--color-surface-2); }
+  .cmp th:first-child, .cmp td:first-child { position: sticky; left: 0; background: var(--raised); z-index: 1; }
+  /* FAQ */
+  summary { padding: 18px 0; transition: color .2s; }
+  summary:hover { color: var(--color-accent-hover); }
+  summary:focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-s); }
+  details[open] summary::after { color: var(--color-accent); }
+  /* Cards: calm, same radius everywhere */
+  .card, .stat, .final, .frame, .tour-view, .cmp-wrap { border-radius: var(--radius-l); }
+  .card .ic { border-radius: var(--radius-m); background: rgba(53,214,195,.06); border-color: rgba(53,214,195,.28); }
+  .card:hover .ic { transform: none; }
+  .stat { background: transparent; }
+  .final { background: var(--raised); }
+  .strip svg.i { color: var(--color-accent); }
+  @media (max-width: 560px) { .key { flex-direction: column; align-items: flex-start; } }
 </style>
 </head>
 <body>
@@ -467,8 +515,8 @@
   <header class="hero wrap" data-view="home">
     <svg class="mark" viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" stroke="#e9e5dd" stroke-width="9"/></svg>
     <h1><span class="w">Browse</span> <span class="w">unseen.</span></h1>
-    <p class="rot">A browser built to be <span class="word" id="word" aria-live="off">private</span></p>
-    <p class="lead">Veil blocks ads and trackers, opens Tor tabs in one click, and stays light on memory. No account. No analytics. Free.</p>
+    <p class="rot">A private browser that also runs well on <span class="word" id="word" aria-live="off">older PCs</span></p>
+    <p class="lead">Veil blocks ads and trackers, opens Tor tabs in one click and uses little memory. There's no account and no analytics, and it's free.</p>
     <div class="cta">
       <a class="btn dl" id="main" href="#install"><svg class="i"><use href="#i-dl"/></svg><span>Download Veil</span></a>
       <div class="meta" id="ver">Free · Windows, Mac, Linux, Android, iPhone</div>
@@ -477,6 +525,13 @@
 
   <div class="stage" data-view="home">
     <div class="frame" id="frame"><img src="shot-page.webp" width="1360" height="860" alt="Veil showing a Wikipedia article, with tabs, the address bar, the ad blocker shield and memory use in the toolbar." fetchpriority="high"></div>
+  </div>
+
+  <p class="cap" data-view="home"><b>This is Veil on Windows.</b> Three things in the toolbar do most of the work:</p>
+  <div class="callouts" data-view="home">
+    <div><b>The shield</b><span>Counts the ads and trackers it blocked on this page. Click it to allow a site you trust.</span></div>
+    <div><b>The memory number</b><span>Shows how much RAM Veil is using right now. You can set a limit in Settings.</span></div>
+    <div><b>Tor tab</b><span>Opens a new tab through Tor, so the site can't see where you are.</span></div>
   </div>
 
   <div class="wrap strip" data-view="home">
@@ -488,37 +543,41 @@
 
   <section id="tour" data-view="tour" class="first"><div class="wrap">
     <p class="eyebrow reveal">Take the tour</p>
-    <h2 class="reveal">See it before you install it.</h2>
-    <p class="sub reveal">Real screenshots of Veil on Windows. Nothing mocked up.</p>
+    <h2 class="reveal">Take a look first.</h2>
+    <p class="sub reveal">These are real screenshots of Veil on Windows.</p>
     <div class="tour reveal" id="tourBox">
       <div class="tour-list" role="tablist" aria-label="Screenshots">
         <button role="tab" data-i="0"><b>Browsing</b><span>Tabs, a clean address bar, the ad blocker shield and live memory use, all in one row.</span><i></i></button>
-        <button role="tab" data-i="1"><b>Your look</b><span>Your own colours, square corners, compact tabs, a wallpaper or pattern and a clock. The memory meter and moving lines are hidden.</span><i></i></button>
+        <button role="tab" data-i="1"><b>Your look</b><span>Your own colours, square corners, compact tabs, the Bahnschrift font and a clock. The memory meter and moving lines are hidden.</span><i></i></button>
         <button role="tab" data-i="2"><b>Appearance settings</b><span>Thirteen themes, Match Windows, or four colours of your own. Then the font, corners, tab width and more.</span><i></i></button>
-        <button role="tab" data-i="1"><b>Ads blocked, counted</b><span>The shield counts what it blocked on each page. Here: 9 ads and trackers on a news site.</span><i></i></button>
-        <button role="tab" data-i="2"><b>Tor tab</b><span>One click opens a tab through Tor. The Tor Project's own checker confirms it.</span><i></i></button>
-        <button role="tab" data-i="3"><b>New tab and bookmarks</b><span>Your bookmarks as a bar and as tiles, with a private search box.</span><i></i></button>
-        <button role="tab" data-i="4"><b>You're in control</b><span>Choose how much memory Veil may use, what it blocks, and when tabs sleep.</span><i></i></button>
+        <button role="tab" data-i="3"><b>Ads blocked, counted</b><span>The shield counts what it blocked on each page. Here: 9 ads and trackers on a news site.</span><i></i></button>
+        <button role="tab" data-i="4"><b>Tor tab</b><span>One click opens a tab through Tor. The Tor Project's own checker confirms it.</span><i></i></button>
+        <button role="tab" data-i="5"><b>New tab and bookmarks</b><span>Your bookmarks as a bar and as tiles, with a private search box.</span><i></i></button>
+        <button role="tab" data-i="6"><b>Settings</b><span>Set a memory limit, pick what gets blocked and decide when tabs go to sleep.</span><i></i></button>
+        <button role="tab" data-i="7"><b>Two tabs at once</b><span>Split view puts two tabs side by side. Click either half to work in it.</span><i></i></button>
+        <button role="tab" data-i="8"><b>Everything in one menu</b><span>Zoom, find, translate, reader view, hide an element, save the page as a picture, and more.</span><i></i></button>
       </div>
       <div class="tour-view">
         <img class="on" src="shot-page.webp" alt="Veil browsing Wikipedia." loading="lazy">
-        <img src="shot-style.webp" alt="Veil with a custom dark blue theme: a mountain wallpaper and a large clock on the new tab page, square corners and compact tabs." loading="lazy">
+        <img src="shot-style.webp" alt="Veil with a custom dark blue theme: a large clock on the new tab page, square corners and compact tabs." loading="lazy">
         <img src="shot-appearance.webp" alt="Veil's Appearance settings: theme cards for Veil, Midnight, Ember, Forest, Violet, Ocean, Sand, Rose, Graphite, Nord, Paper, Daylight, Pure black, Match Windows and Custom, with the custom colour editor open." loading="lazy">
         <img class="bar" src="shot-toolbar.webp" alt="Veil's toolbar with the shield showing 9 blocked ads and trackers, and 379 MB memory use." loading="lazy">
         <img src="shot-tor.webp" alt="A Veil Tor tab on check.torproject.org: Congratulations. This browser is configured to use Tor." loading="lazy">
         <img src="shot-bookmarks.webp" alt="Veil's new tab page with a bookmarks bar and bookmark tiles." loading="lazy">
         <img src="shot-settings.webp" alt="Veil's settings: memory saver, balanced and instant load modes, and privacy switches." loading="lazy">
+        <img src="shot-split.webp" alt="Veil in split view: two Wikipedia articles side by side in one window." loading="lazy">
+        <img src="shot-menu.webp" alt="Veil's main menu: new tab, zoom, find, translate, reader view, hide an element, save page as picture, history, downloads and settings." loading="lazy">
       </div>
     </div>
   </div></section>
 
   <section id="features" data-view="home"><div class="wrap">
     <p class="eyebrow reveal">Why Veil</p>
-    <h2 class="reveal">Private by default.<br>Fast on any PC.</h2>
-    <p class="sub reveal">Everything you need from a browser, and nothing that watches you.</p>
+    <h2 class="reveal">Private, and light enough for an old PC.</h2>
+    <p class="sub reveal">It works like any other browser, but there's no account and nothing reports back about you.</p>
     <div class="stats">
-      <div class="stat reveal"><b><span class="count" data-to="379">0</span><small>MB</small></b><span>with BBC News and The Verge open, from the toolbar in the tour</span></div>
-      <div class="stat reveal"><b><span class="count" data-to="9">0</span></b><span>ads and trackers blocked on a single news page</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="379">379</span><small>MB</small></b><span>with BBC News and The Verge open, from the toolbar in the tour</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="9">9</span></b><span>ads and trackers blocked on a single news page</span></div>
       <div class="stat reveal"><b><span class="count" data-to="0">0</span></b><span>analytics, accounts or telemetry built in</span></div>
     </div>
     <div class="grid">
@@ -527,16 +586,24 @@
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></div><h3>Fingerprint protection</h3><p>Sites see a fake but consistent device, so they can't single you out by your hardware.</p></div>
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4m4 3V4m4 3V4M8 20v-3m4 3v-3m4 3v-3"/></svg></div><h3>Light on memory</h3><p>Background tabs sleep. Set a RAM limit and Veil stays under it.</p></div>
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4m0 3h.01"/></svg></div><h3>Stops bad sites</h3><p>Known scam and malware sites are blocked before they load.</p></div>
-      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>Bring everything, keep it current</h3><p>Import bookmarks, history and passwords from Chrome, Edge, Brave or Opera. New versions show up within minutes, and you can go back a version.</p></div>
-      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 8h6M12 12h8M12 16h6"/></svg></div><h3>Make it yours</h3><p>Thirteen themes, Match Windows or your own colours. Pick the font, corners and tab width, add a wallpaper and a clock, hide what you don't use. <a href="#style">Try it</a>.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>Move over from your old browser</h3><p>Pick your old browser and press Import all. Your bookmarks, history and passwords come over from Chrome, Edge, Firefox, Brave, Opera or Vivaldi. New versions of Veil show up within minutes, and you can go back to an older one.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 8h6M12 12h8M12 16h6"/></svg></div><h3>Change how it looks</h3><p>Pick one of thirteen themes, follow Windows, or set your own colours. You can also change the font, corners and tab width, use your own picture as the background, add a clock and hide parts of the toolbar. <a href="#style">Try it</a>.</p></div>
       <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><h3>Search your way</h3><p>DuckDuckGo, Brave Search, Startpage, Mojeek and more, or your own. Start with a new tab, your home page or the tabs you had open.</p></div>
-      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 12 3 3 5-6"/></svg></div><h3>Your default, in one click</h3><p>Settings has a button that makes Veil your default browser. Links from other apps open in the window you have.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 12 3 3 5-6"/></svg></div><h3>Make it your default browser</h3><p>One button in Settings makes Veil your default browser. Links from other apps open in the window you already have.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 9h6"/></svg></div><h3>Tabs the way you work</h3><p>Pin the ones you always need, mute a noisy one, drag to reorder, right-click for the rest. Put the tabs on top or down the left side.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></div><h3>Dark mode on any site</h3><p>It's built in, so you don't need an extension. Light pages turn dark and dark pages are left alone. You can switch it off for one site.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></div><h3>Translate, find, read</h3><p>Translate a page when it's in another language, find words in it with Ctrl+F, or open it in a calm reader view. Translating sends that page's text to Google Translate, and only when you ask.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg></div><h3>Two tabs side by side</h3><p>Right-click a tab and choose Open in split view. Click either side to work in it; switch tabs to go back to one.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20 20 4"/></svg></div><h3>Hide banners and boxes</h3><p>Menu, Hide an element, then click a banner or box. It stays hidden on that site. Right-click the tab to bring it all back.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="13" rx="2"/><path d="M8 3h13v13"/></svg></div><h3>Pop-ups and zoom</h3><p>Pop-ups you didn't click for are blocked, with one click to open or allow them. Each site keeps its own zoom, and Ctrl plus the mouse wheel works too.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="17" cy="16" r="3"/><path d="m19.2 18.2 2 2"/></svg></div><h3>Find any tab</h3><p>The address bar suggests your open tabs, bookmarks and history as you type. Ctrl+Shift+A searches just your tabs.</p></div>
+      <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12h6"/></svg></div><h3>Less tracking</h3><p>Tracking tags are cut from links you open, and sites are told not to sell or share your data (Global Privacy Control).</p></div>
     </div>
   </div></section>
 
   <section id="explore" data-view="home"><div class="wrap">
     <p class="eyebrow reveal">Explore</p>
-    <h2 class="reveal">Everything in its place.</h2>
+    <h2 class="reveal">Where to go next</h2>
     <div class="go-grid">
       <a class="card go reveal" href="#tour"><h3>Tour</h3><p>Real screenshots of Veil, one feature at a time.</p><span>Take the tour</span></a>
       <a class="card go reveal" href="#style"><h3>Customise</h3><p>Try the themes, fonts and layouts live, and learn the shortcuts.</p><span>Make it yours</span></a>
@@ -547,8 +614,8 @@
 
   <section id="style" data-view="customise" class="first"><div class="wrap">
     <p class="eyebrow reveal">Make it yours</p>
-    <h2 class="reveal">Your browser, your look.</h2>
-    <p class="sub reveal">Every switch here is a real setting in Veil. Pick a theme or press Surprise me, and click the tabs in the preview.</p>
+    <h2 class="reveal">Make it look like yours.</h2>
+    <p class="sub reveal">Every switch here is a real Veil setting. Pick a theme or press Surprise me, then click the tabs in the preview.</p>
     <div class="play reveal">
       <div class="pcol">
         <div class="fit" id="fit">
@@ -573,14 +640,6 @@
             </div>
             <div class="m-marks"><span><i>W</i>Wikipedia</span><span><i>G</i>GitHub</span><span><i>B</i>BBC News</span><span><i>Y</i>Hacker News</span></div>
             <div class="m-page">
-              <div class="m-pat" aria-hidden="true"></div>
-              <svg class="m-wall" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <circle class="w0" cx="560" cy="128" r="58"/>
-                <path class="w1" d="M0 250 70 196l80 40 100-90 80 70 90-60 100 70 80-60 90 50 70-30v204H0z"/>
-                <path class="w2" d="M0 300 90 248l90 50 90-70 90 60 90-50 110 60 90-50 110 40v112H0z"/>
-                <path class="w3" d="M0 350 110 298l100 46 110-54 110 60 110-46 100 46 120-30v80H0z"/>
-              </svg>
-              <div class="m-dim"></div>
               <canvas class="m-threads" id="mThreads" width="1520" height="800"></canvas>
               <div class="m-nt">
                 <svg class="m-logo" viewBox="190 175 420 390"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z"/></svg>
@@ -614,11 +673,8 @@
         <div class="knob two"><label>Font<select id="pFont"></select></label><label>Search engine<select id="pEngine"></select></label></div>
         <div class="knob segs"><span>Corners</span><div class="seg" data-k="corners"><button type="button" data-v="round">Round</button><button type="button" data-v="square">Square</button></div>
           <span>Tabs</span><div class="seg" data-k="tabs"><button type="button" data-v="compact">Compact</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="wide">Wide</button></div></div>
-        <div class="knob"><h4>Pattern background</h4><div class="seg wrap" data-k="pat"><button type="button" data-v="">None</button><button type="button" data-v="aurora">Aurora</button><button type="button" data-v="spotlight">Spotlight</button><button type="button" data-v="horizon">Horizon</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="dots">Dots</button><button type="button" data-v="stripes">Stripes</button><button type="button" data-v="tint">Tint</button></div></div>
         <div class="knob togs">
           <label class="tog">Clock on the new tab<input type="checkbox" data-k="clock"></label>
-          <label class="tog">Wallpaper<input type="checkbox" data-k="wall"></label>
-          <label class="tog dimrow">Darken the wallpaper<input type="range" min="0" max="80" data-k="dim"></label>
           <label class="tog">Use each site's colour<input type="checkbox" data-k="site"></label>
           <label class="tog">Animations<input type="checkbox" data-k="anim"></label>
           <label class="tog">Interface sounds<input type="checkbox" data-k="sounds"></label>
@@ -631,8 +687,8 @@
 
   <section id="keys" data-view="customise"><div class="wrap">
     <p class="eyebrow reveal">Shortcuts</p>
-    <h2 class="reveal">Quick from the keyboard.</h2>
-    <p class="sub reveal">The ones you'll use most. Settings › Shortcuts lists them all.</p>
+    <h2 class="reveal">Keyboard shortcuts</h2>
+    <p class="sub reveal">These are the ones most people use. Settings › Shortcuts has the full list.</p>
     <div class="keys">
       <div class="key reveal">New tab<span><kbd>Ctrl</kbd><kbd>T</kbd></span></div>
       <div class="key reveal">New Tor tab<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></span></div>
@@ -641,13 +697,18 @@
       <div class="key reveal">Address bar<span><kbd>Ctrl</kbd><kbd>L</kbd></span></div>
       <div class="key reveal">Bookmark the page<span><kbd>Ctrl</kbd><kbd>D</kbd></span></div>
       <div class="key reveal">Bookmarks bar<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd></span></div>
+      <div class="key reveal">Find in the page<span><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
       <div class="key reveal">Video in its own window<span><kbd>Alt</kbd><kbd>P</kbd></span></div>
+      <div class="key reveal">Search your open tabs<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></span></div>
+      <div class="key reveal">Save the page as a picture<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div>
+      <div class="key reveal">Downloads<span><kbd>Ctrl</kbd><kbd>J</kbd></span></div>
+      <div class="key reveal">Zoom in or out<span><kbd>Ctrl</kbd><kbd>+</kbd> / <kbd>-</kbd> or wheel</span></div>
     </div>
   </div></section>
 
   <section id="compare" data-view="compare" class="first"><div class="wrap">
     <p class="eyebrow reveal">Compare</p>
-    <h2 class="reveal">How Veil stacks up.</h2>
+    <h2 class="reveal">Veil next to the others</h2>
     <p class="sub reveal">Out of the box, on a desktop, with default settings. No add-ons.</p>
     <div class="cmp-wrap reveal">
       <table class="cmp">
@@ -669,16 +730,16 @@
 
   <section id="new" data-view="news" class="first"><div class="wrap">
     <p class="eyebrow reveal">What's new</p>
-    <h2 class="reveal">Better with every update.</h2>
-    <p class="sub reveal">Straight from the release notes on GitHub. Veil tells you when a new version is out.</p>
+    <h2 class="reveal">What's new</h2>
+    <p class="sub reveal">Copied from the release notes on GitHub. Veil tells you when a new version is out.</p>
     <div class="log" id="log"><div class="empty">Loading release notes from GitHub…</div></div>
     <p class="fine"><a href="https://github.com/joh71022-cmyk/veil-releases/releases">Every release on GitHub</a></p>
   </div></section>
 
   <section id="install" data-view="download" class="first"><div class="wrap">
     <p class="eyebrow reveal">Install</p>
-    <h2 class="reveal">Get Veil on every device.</h2>
-    <p class="sub reveal">Pick your device and follow the steps. Your device is selected for you.</p>
+    <h2 class="reveal">Download Veil</h2>
+    <p class="sub reveal">Pick your device and follow the steps. We've already picked yours.</p>
     <div class="bar reveal">
       <div class="tabs" role="tablist" aria-label="Device">
         <span class="pill" aria-hidden="true"></span>
@@ -757,8 +818,8 @@
 
   <section id="proof" data-view="download"><div class="wrap">
     <p class="eyebrow reveal">Proof</p>
-    <h2 class="reveal">Don't take our word for it.</h2>
-    <p class="sub reveal">Every claim above comes from a screenshot or a check you can repeat yourself. Click a picture to see it full size.</p>
+    <h2 class="reveal">Check it yourself</h2>
+    <p class="sub reveal">Everything above comes from a screenshot or a test you can repeat. Click a picture to see it full size.</p>
     <div class="proof">
       <div class="pcard reveal"><div class="pic"><img src="shot-tor.webp" alt="The Tor Project's checker inside a Veil Tor tab says: Congratulations. This browser is configured to use Tor." loading="lazy"></div>
         <div class="txt"><h3>Tor, confirmed by Tor</h3><p>Open a Tor tab and visit check.torproject.org. The Tor Project's own page says you're on Tor, with an IP address that isn't yours.</p></div></div>
@@ -790,16 +851,22 @@
 
   <section id="faq" data-view="faq" class="first"><div class="wrap">
     <p class="eyebrow reveal">Questions</p>
-    <h2 class="reveal">Good to know.</h2>
+    <h2 class="reveal">Questions people ask</h2>
     <div class="faq">
       <details class="reveal"><summary>Is Veil free?</summary><p>Yes. No account, no ads, no subscription.</p></details>
       <details class="reveal"><summary>Does Veil collect my data?</summary><p>No. Veil has no analytics and no account. Your history, bookmarks and passwords stay on your device. This page has no trackers either.</p></details>
       <details class="reveal"><summary>Is it safe? My computer warned me.</summary><p>Windows and macOS warn about any program that isn't signed with a paid certificate, and Veil isn't yet. Scan the file on VirusTotal and compare its checksum (see Proof) before you open it.</p></details>
       <details class="reveal"><summary>How do I install an older version?</summary><p>On Windows, open Settings › Updates in Veil and use Go back a version. On any device, you can also pick a version in the Version list above the install steps and download it as usual. Go back a version turns automatic updates off for you. If you install an older file by hand, turn off Settings › Updates › Update automatically so Veil doesn't update again.</p></details>
-      <details class="reveal"><summary>Can I move my bookmarks and passwords over?</summary><p>Yes. In Veil open Settings › Import. Chrome, Edge, Brave, Opera and Vivaldi are found automatically; Firefox and Safari can import an exported file.</p></details>
-      <details class="reveal"><summary>Can I change how Veil looks?</summary><p>Yes, on Windows, Mac and Linux. Settings › Appearance has thirteen themes, Match Windows, and your own colours, plus the font, corners and tab width, a wallpaper and a clock for the new tab, and switches to hide parts or turn animations off. Try it in the preview above.</p></details>
+      <details class="reveal"><summary>Can I move my bookmarks and passwords over?</summary><p>Yes. In Veil open Settings › Import, pick your old browser and press Import all. Bookmarks, history and saved passwords come over in one go from Chrome, Edge, Firefox, Brave, Opera, Vivaldi and their other profiles. Passwords Chrome locks to itself take two more clicks: Veil opens Chrome's export and then reads the file. Safari and others can import an exported file.</p></details>
+      <details class="reveal"><summary>Can I change how Veil looks?</summary><p>Yes, on Windows, Mac and Linux. Settings › Appearance has thirteen themes, Match Windows, and your own colours, plus the font, corners and tab width, your own picture and a clock for the new tab, and switches to hide parts or turn animations off. Try it in the preview above.</p></details>
       <details class="reveal"><summary>Which search engine does Veil use?</summary><p>DuckDuckGo, unless you pick another in Settings › Search and startup: Brave Search, Startpage, Mojeek, Ecosia, Qwant, Google, Bing, or any https address with %s where the search goes.</p></details>
       <details class="reveal"><summary>Can Veil reopen the tabs I had open?</summary><p>Yes. In Settings › Search and startup, choose Continue where you left off. Tabs come back asleep and load when you click them, so starting stays fast. Tor tabs are never saved. Ctrl+Shift+T also brings back the last tab you closed.</p></details>
+      <details class="reveal"><summary>Can I pin, mute and move tabs?</summary><p>Yes. Right-click a tab to pin it, mute it, duplicate it, copy its address or close the others. Drag a tab to move it. Pinned tabs stay first, come back after a restart, and have no close button. In Settings › Appearance you can put the tabs down the left side instead of along the top.</p></details>
+      <details class="reveal"><summary>Does Veil translate pages?</summary><p>Yes. When a page is in another language, a globe button appears in the toolbar; click it to translate and click again to see the original. In Settings › Pages you can set it to ask, translate by itself, or stay off, and pick the language. Translating sends the page's text to Google Translate, and nothing is sent unless you ask or choose Always. Tor tabs never translate.</p></details>
+      <details class="reveal"><summary>How does dark mode work?</summary><p>Veil darkens light pages itself, with no extension. Settings › Pages has Off, Automatic (leaves pages that are already dark alone) and Always. Right-click a tab to turn it off for one site.</p></details>
+      <details class="reveal"><summary>Can I see two tabs at once?</summary><p>Yes. Right-click a tab and choose Open in split view: it opens beside the tab you're on. Click either half to work in it. Switch to another tab, or close one of the two, to go back to one.</p></details>
+      <details class="reveal"><summary>A banner keeps getting in my way. Can I remove it?</summary><p>Open the menu, choose Hide an element, then click the banner. Veil remembers it for that site. To bring hidden things back, right-click the tab, or use Settings › Pages.</p></details>
+      <details class="reveal"><summary>Does Veil block pop-ups?</summary><p>Pop-ups a site opens without you clicking are blocked, and a button appears in the address bar so you can open that one or always allow the site. Sign-in windows you open with a click always work.</p></details>
       <details class="reveal"><summary>What is a Tor tab?</summary><p>A tab that sends its traffic through the Tor network, so websites can't see your real location. It's slower than a normal tab.</p></details>
       <details class="reveal"><summary>How is this different from Brave?</summary><p>Both block ads and have Tor. Veil adds a memory limit you set, a live RAM and CPU readout, and tab sleeping tuned for older PCs, with no rewards program or crypto wallet.</p></details>
     </div>
@@ -813,7 +880,7 @@
 </main>
 
 <footer><div class="wrap">
-  <div class="fcol fbrand"><b>Veil</b><span>Browse unseen. Private, light, yours.</span></div>
+  <div class="fcol fbrand"><b>Veil</b><span>A free, private browser.</span></div>
   <div class="fcol"><h4>Veil</h4><a href="#top">Home</a><a href="#tour">Tour</a><a href="#style">Customise</a><a href="#compare">Compare</a></div>
   <div class="fcol"><h4>Get it</h4><a href="#install">Download</a><a href="#proof">Checksums</a><a href="#new">What's new</a><a href="https://github.com/joh71022-cmyk/veil-releases/releases">All releases</a></div>
   <div class="fcol"><h4>Help</h4><a href="#faq">FAQ</a><a href="#keys">Shortcuts</a><a href="https://github.com/joh71022-cmyk/veil-releases">GitHub</a></div>
@@ -854,9 +921,9 @@ const AFTER = {
 };
 
 // ---------- Rotating word in the hero ----------
-const WORDS = ['private', 'fast', 'light', 'yours', 'quiet'];
+const WORDS = ['older PCs'];
 let wi = 0;
-if (!still) setInterval(() => { const w = $('#word'); w.classList.add('out'); setTimeout(() => { wi = (wi + 1) % WORDS.length; w.textContent = WORDS[wi]; w.classList.remove('out'); }, 300); }, 2400);
+if (!still && WORDS.length > 1) setInterval(() => { const w = $('#word'); w.classList.add('out'); setTimeout(() => { wi = (wi + 1) % WORDS.length; w.textContent = WORDS[wi]; w.classList.remove('out'); }, 300); }, 2400);
 
 // ---------- Tour ----------
 const tour = $('#tourBox'), tBtns = $$('.tour-list button'), tImgs = $$('.tour-view img');
@@ -960,23 +1027,13 @@ const THEMES = {
   daylight: ['Daylight', '#eef3f8', '#e3eaf2', '#d8e1ec', '#c7d3e1', '#16202a', '#5a6877', '#2563b0'],
   black: ['Pure black', '#000000', '#0d0d0d', '#181818', '#242424', '#f2f2f2', '#8a8a8a', '#ffffff'],
 };
-// Same patterns as Veil's Settings, in this preview's own colour names.
-const PATTERNS = {
-  aurora: 'radial-gradient(60% 50% at 18% 8%,color-mix(in srgb,var(--ma) 30%,transparent),transparent),radial-gradient(55% 60% at 88% 85%,color-mix(in srgb,var(--mt) 10%,transparent),transparent)',
-  spotlight: 'radial-gradient(75% 60% at 50% 0%,color-mix(in srgb,var(--ma) 26%,transparent),transparent)',
-  horizon: 'linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--ma) 20%,transparent))',
-  grid: 'linear-gradient(color-mix(in srgb,var(--ml) 70%,transparent) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,color-mix(in srgb,var(--ml) 70%,transparent) 1px,transparent 1px) 0 0/44px 44px',
-  dots: 'radial-gradient(color-mix(in srgb,var(--mt) 22%,transparent) 1px,transparent 1.6px) 0 0/24px 24px',
-  stripes: 'repeating-linear-gradient(135deg,color-mix(in srgb,var(--mt) 6%,transparent) 0 2px,transparent 2px 16px)',
-  tint: 'linear-gradient(color-mix(in srgb,var(--ma) 14%,transparent),color-mix(in srgb,var(--ma) 14%,transparent))',
-};
 const FONTS = { system: ['Veil default', 'var(--ui)'], segoe: ['Segoe UI', '"Segoe UI", system-ui, sans-serif'], bahnschrift: ['Bahnschrift', 'Bahnschrift, "Segoe UI", sans-serif'],
   verdana: ['Verdana', 'Verdana, sans-serif'], trebuchet: ['Trebuchet', '"Trebuchet MS", sans-serif'], georgia: ['Georgia', 'Georgia, serif'], mono: ['Consolas', 'Consolas, "Cascadia Mono", monospace'] };
 const ENGINES = ['DuckDuckGo', 'Brave Search', 'Startpage', 'Mojeek', 'Ecosia', 'Qwant', 'Google', 'Bing'];
 const PARTS = { mem: 'Memory meter', shield: 'Ad counter', tor: 'Tor button', logo: 'Logo', search: 'Search box', stats: 'Stats line', tiles: 'Tiles', threads: 'Moving lines' };
 const ACCENTS = ['#86b8a9', '#7aa2f7', '#fa1e4e', '#8fc27a', '#b48ef0', '#e0a84f'];
 const DEF = { theme: 'veil', accent: '', custom: { base: '#101a24', raised: '#172431', text: '#e6edf3', accent: '#e8c27a' }, font: 'system', engine: 'DuckDuckGo',
-  corners: 'round', tabs: 'normal', clock: false, wall: false, pat: '', dim: 45, site: false, anim: true, sounds: false, hide: [], tab: 0 };
+  corners: 'round', tabs: 'normal', clock: false, site: false, anim: true, sounds: false, hide: [], tab: 0 };
 let P = structuredClone(DEF);
 const mock = $('#mock'), fit = $('#fit'), cv = $('#mThreads'), cg = cv.getContext('2d');
 let ink = '#e9e5dd', phase = 0, seen = false, loop = 0, audio;
@@ -1009,11 +1066,10 @@ function paint() {
   // Your own theme: four colours picked, the in-between shades mixed from them, as Veil does.
   let [, b, r, h, l, tx, m, a] = t === 'custom' ? ['', c.base, c.raised, mix(c.raised, c.text, 88), mix(c.raised, c.text, 80), c.text, mix(c.text, c.base, 58), c.accent] : THEMES[t];
   if (P.accent) a = P.accent;
-  const vars = { mb: b, mr: r, mh: h, ml: l, mt: tx, mm: m, ma: a, mf: FONTS[P.font][1], tw: { compact: '118px', normal: '160px', wide: '210px' }[P.tabs], dim: P.dim / 100 };
+  const vars = { mb: b, mr: r, mh: h, ml: l, mt: tx, mm: m, ma: a, mf: FONTS[P.font][1], tw: { compact: '118px', normal: '160px', wide: '210px' }[P.tabs] };
   for (const k in vars) mock.style.setProperty('--' + k, vars[k]);
-  const cls = { sq: P.corners === 'square', walled: P.wall, timed: P.clock, patted: !!P.pat, paged: P.site, onsite: P.tab === 1 };
+  const cls = { sq: P.corners === 'square', timed: P.clock, paged: P.site, onsite: P.tab === 1 };
   for (const k in cls) mock.classList.toggle(k, cls[k]);
-  const pat = $('.m-pat'); pat.style.background = P.pat ? PATTERNS[P.pat] : 'none'; pat.style.backgroundColor = 'var(--mb)';
   for (const k in PARTS) mock.classList.toggle('h-' + k, P.hide.includes(k));
   $$('.m-tab').forEach((x) => x.classList.toggle('on', +x.dataset.tab === P.tab));
   $('#mUrl').textContent = P.tab ? 'fieldnotes.example/northern-lights' : `Search with ${P.engine} or enter an address`;
@@ -1030,7 +1086,6 @@ function paint() {
   $('#pFont').value = P.font; $('#pEngine').value = P.engine;
   $$('.seg[data-k]').forEach((s) => $$('button', s).forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === P[s.dataset.k])));
   $$('.togs input').forEach((x) => { if (x.type === 'checkbox') x.checked = P[x.dataset.k]; else x.value = P[x.dataset.k]; });
-  $('.dimrow').hidden = !P.wall;
   $$('#chips button').forEach((x) => x.setAttribute('aria-pressed', P.hide.includes(x.dataset.p)));
   ink = tx; drawThreads(); run();
 }
@@ -1081,7 +1136,7 @@ $('#surprise').onclick = () => {
   P = { ...P, theme: own ? 'custom' : pick(Object.keys(THEMES)), accent: Math.random() < 0.3 ? pick(ACCENTS) : '',
     custom: own ? { base: hsl(h, 28, 9), raised: hsl(h, 24, 14), text: hsl(h, 25, 91), accent: hsl((h + 150) % 360, 70, 64) } : P.custom,
     font: pick(Object.keys(FONTS)), engine: pick(ENGINES), corners: pick(['round', 'square']), tabs: pick(['compact', 'normal', 'wide']),
-    clock: Math.random() < 0.6, wall: Math.random() < 0.5, pat: pick(['', '', ...Object.keys(PATTERNS)]), dim: 20 + Math.floor(Math.random() * 40), site: Math.random() < 0.5,
+    clock: Math.random() < 0.6, site: Math.random() < 0.5,
     hide: Object.keys(PARTS).filter(() => Math.random() < 0.12) };
   tone(440, 660, 120); paint();
 };
