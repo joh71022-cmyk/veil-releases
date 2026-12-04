@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Veil — Browse unseen</title>
+<title>Veil: a free private browser that blocks ads and trackers</title>
 <meta name="description" content="Veil is a free private browser for Windows, Mac, Linux, Android and iPhone. It blocks ads and trackers, opens Tor tabs in one click, sleeps background tabs to save memory, and imports your bookmarks, history and passwords. No account needed.">
 <link rel="canonical" href="https://joh71022-cmyk.github.io/veil-releases/">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:title" content="Veil — Browse unseen">
+<meta property="og:title" content="Veil: a free private browser that blocks ads and trackers">
 <meta property="og:description" content="A private browser that blocks ads and trackers, opens Tor tabs in one click, and stays light on memory.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veil">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Veil: Browse unseen. A private browser with a built-in ad blocker, Tor tabs and a memory limit.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Veil: Browse unseen">
+<meta name="twitter:title" content="Veil: a free private browser that blocks ads and trackers">
 <meta name="twitter:description" content="A free private browser that blocks ads and trackers, opens Tor tabs in one click, and stays light on memory.">
 <meta name="twitter:image" content="https://joh71022-cmyk.github.io/veil-releases/og.jpg">
 <link rel="icon" href="icon.png" type="image/png">
@@ -558,7 +558,10 @@
   .sw-track i { position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--text); transition: transform .25s var(--ease), background .25s; }
   .demo[data-on="1"] .sw-track { background: var(--color-accent); }
   .demo[data-on="1"] .sw-track i { transform: translateX(18px); background: var(--base); }
-  .demo-page { padding: 20px 20px 8px; display: grid; gap: 14px; }
+  /* A fixed window onto a longer page, like a real browser: when the ads fold away, more of the article shows and nothing outside the demo moves. */
+  .demo-page { padding: 20px 20px 8px; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; height: 500px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+  .d-pic { aspect-ratio: 16 / 7; border-radius: var(--radius-s); background: var(--color-surface-2); }
+  .d-sh { font: 700 18px/1.25 var(--num); margin: 6px 0 0; }
   .d-h { font: 700 24px/1.2 var(--num); margin: 0; letter-spacing: -.01em; }
   .d-lines i { display: block; height: 10px; border-radius: 5px; background: var(--color-surface-2); margin: 0 0 10px; }
   .d-lines i:nth-child(2) { width: 92%; } .d-lines i:nth-child(3) { width: 64%; }
@@ -566,12 +569,13 @@
   .d-ad.wide { height: 64px; }
   .d-ad em { font-style: normal; font-size: 15px; }
   .demo[data-on="1"] .d-ad { height: 0; opacity: 0; border-width: 0; margin: -7px 0; }
-  .d-trk { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+  .d-trk { list-style: none; margin: 0; padding: 14px 20px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
   .d-trk li { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--radius-s); background: var(--base); font: 15px/1.4 var(--mono); }
   .d-trk u { text-decoration: none; color: var(--bad); }
   .demo[data-on="1"] .d-trk li span { text-decoration: line-through; color: var(--muted); }
   .demo[data-on="1"] .d-trk u { color: var(--color-accent); }
   .demo-foot { margin: 0; padding: 14px 20px 18px; color: var(--muted); font-size: 16px; min-height: 64px; }
+  @media (max-width: 560px) { .demo-foot { min-height: calc(2lh + 32px); } } /* the "on" sentence wraps to two lines here; room for both stops the page jumping */
   .demo[data-on="1"] .demo-foot { color: var(--text); }
   .demo-note { font-size: 15px; color: var(--muted); margin-top: 18px; }
 
@@ -598,6 +602,7 @@
   .also > div { border-top: 1px solid var(--line); padding: 20px 0 26px; }
   .also h4 { margin: 0 0 6px; font-size: 18px; }
   .also p { margin: 0; color: var(--muted); font-size: 16.5px; }
+  .new { display: inline-block; vertical-align: .2em; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--color-accent); border-radius: var(--radius-s); color: var(--color-accent); font: 600 15px/1.3 var(--ui); letter-spacing: 0; white-space: nowrap; }
 
   #warn { padding-top: 40px; }
   .warn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 48px; align-items: center; border: 1px solid var(--line2); border-radius: var(--radius-l); background: var(--raised); padding: 48px; }
@@ -665,6 +670,8 @@
   .chap-pic { aspect-ratio: 1360 / 700; }
   .chap-pic.strip { aspect-ratio: auto; background: var(--base); padding: 20px; }
   .chap-pic.strip img { height: auto; }
+  /* On a phone the whole toolbar is too small to read: show its right end, where the shield count and memory are. */
+  @media (max-width: 700px) { .chap-pic.strip { padding: 10px 0; overflow: hidden; } .chap-pic.strip img { width: 400%; max-width: none; margin-left: -300%; } }
   .chap h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; }
   .reveal, .cmp tbody tr.reveal-row td .mk { opacity: 1 !important; transform: none !important; transition: none !important; }
   #progress { display: none; }
@@ -709,18 +716,44 @@
     --shadow-s: none; --shadow-m: none;
   }
   .d-trk li { background: var(--base); border: 1px solid var(--line); }
-  .d-ad.real { height: auto; border: 0; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left; position: relative; border-radius: 3px; color: #1a1a1a; font-family: Arial, Helvetica, sans-serif; }
-  .demo[data-on="1"] .d-ad.real { height: 0; padding-top: 0; padding-bottom: 0; }
-  .ad1 { background: linear-gradient(100deg, #ffd23f, #ff8a3d); }
-  .ad2 { background: #f1f1ee; }
-  .ad-copy { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
-  .ad-copy b { display: block; font-size: 15px; margin-bottom: 2px; }
-  .ad-btn { flex: none; background: #1a1a1a; color: #fff; font: 700 13px Arial, sans-serif; padding: 8px 14px; border-radius: 3px; }
-  .ad2 .ad-btn { background: #2563eb; }
-  .ad-tag { position: absolute; top: 3px; right: 5px; font: 10px Arial, sans-serif; color: rgba(0,0,0,.55); }
-  .ad-phone { flex: none; width: 26px; height: 46px; border-radius: 6px; background: #1a1a1a; border: 3px solid #fff; transform: rotate(12deg); }
-  .ad-img { flex: none; width: 54px; height: 54px; border-radius: 3px; background: linear-gradient(135deg, #2563eb 50%, #93c5fd 50%); }
-  .d-ad, .d-ad.real { transition: height .45s var(--ease), opacity .35s, margin .45s var(--ease), padding .45s var(--ease), border-width .2s; }
+  /* The demo's made-up ads, drawn the way real ones look, each marked Advertisement, Sponsored or Promoted.
+     They fold away (grid rows 1fr to 0fr) when the shield is on. */
+  .d-ad.x { height: auto; border: 0; display: grid; grid-template-rows: 1fr; place-items: stretch; color: #111; transition: grid-template-rows .45s var(--ease), opacity .3s, margin .45s var(--ease); }
+  .d-ad.x > .ad-in { min-height: 0; overflow: hidden; }
+  .demo[data-on="1"] .d-ad.x { height: auto; grid-template-rows: 0fr; opacity: 0; margin: -7px 0; }
+  .ad-cap { display: block; margin-bottom: 5px; text-align: center; font: 10px/1 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8b9096; }
+  .ad-box { position: relative; display: flex; align-items: center; gap: 14px; border-radius: 2px; overflow: hidden; text-align: left; font: 13px/1.35 Arial, Helvetica, sans-serif; }
+  .ad-box svg { flex: none; display: block; }
+  .ad-copy { flex: 1; min-width: 0; }
+  .ad-chrome { position: absolute; top: 0; right: 0; display: flex; }
+  .ad-chrome i { width: 15px; height: 15px; display: grid; place-items: center; background: rgba(255,255,255,.9); color: #2f7fc1; font: 700 10px/1 Arial, sans-serif; font-style: normal; }
+  .ad-chrome i + i { color: #555; font-size: 12px; }
+  .ad-lb { min-height: 86px; padding: 11px 20px 11px 10px; color: #fff; background: radial-gradient(120% 150% at 18% 50%, #24468f 0%, #0e1d42 52%, #08122b 100%); }
+  .ad-lb svg { width: 92px; height: 64px; }
+  .ad-brand { display: block; margin-bottom: 4px; font: 800 11px/1 Arial, sans-serif; letter-spacing: .22em; color: #a9bfff; }
+  .ad-lb strong { display: block; font: 700 17px/1.18 Arial, sans-serif; letter-spacing: -.01em; }
+  .ad-lb .ad-copy > span { display: block; margin-top: 4px; font-size: 12.5px; color: #cbd6f3; }
+  .ad-lb em { font-style: normal; font-weight: 700; color: #08122b; background: #ffb547; padding: 1px 5px; border-radius: 2px; margin-right: 4px; }
+  .ad-cta { flex: none; padding: 9px 15px; border-radius: 999px; background: #fff; color: #0e1d42; font: 700 13px Arial, sans-serif; }
+  .ad-nat { padding: 10px; background: #fff; border: 1px solid #e2e2e2; }
+  .ad-nat svg { width: 92px; height: 64px; }
+  .ad-nat small { display: block; margin-bottom: 3px; font-size: 11px; color: #737373; }
+  .ad-nat strong { display: block; font: 700 15px/1.25 Georgia, "Times New Roman", serif; }
+  .ad-nat .ad-copy > span { display: block; margin-top: 4px; font-size: 12.5px; color: #1a56db; }
+  .ad-feed { display: block; padding: 10px 10px 12px; background: #fff; border: 1px solid #e2e2e2; }
+  .ad-feed .fh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 13px; }
+  .ad-feed .fh small { font-size: 10.5px; color: #8a8a8a; }
+  .ad-feed .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ad-feed .feed > div { font: 700 13px/1.28 Arial, sans-serif; }
+  .ad-feed .feed svg { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 6px; border-radius: 2px; }
+  .ad-feed .feed small { display: block; margin-top: 3px; font: 11px Arial, sans-serif; color: #8a8a8a; }
+  @media (max-width: 480px) {
+    .ad-lb { padding-right: 12px; }
+    .ad-lb svg { width: 60px; }
+    .ad-cta { display: none; }
+    .ad-nat svg { width: 72px; height: 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .d-ad.x { transition: none; } }
   .also-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; margin-top: 48px; }
   .also-links a { display: block; text-decoration: none; border-top: 2px solid #fff; padding: 16px 0 6px; }
   .also-links b { display: block; font: 700 22px var(--num); letter-spacing: -.02em; margin-bottom: 6px; }
@@ -811,18 +844,44 @@
         <button type="button" class="shield" id="shield" aria-pressed="false"><span class="sw-track"><i></i></span><b id="shieldTxt">Veil is off</b></button>
       </div>
       <div class="demo-page">
-        <div class="d-ad real ad1" data-ad><i class="ad-phone" aria-hidden="true"></i><span class="ad-copy"><b>BrightPhone X12</b>Half price this week. Free next-day delivery.</span><span class="ad-btn">Shop now</span><small class="ad-tag">Ad</small></div>
+        <div class="d-ad x" data-ad><div class="ad-in">
+          <span class="ad-cap">Advertisement</span>
+          <div class="ad-box ad-lb">
+            <svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="adBud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e8ef"/><stop offset="1" stop-color="#a7b1c0"/></linearGradient><radialGradient id="adGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b8cff" stop-opacity=".6"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="46" cy="36" rx="44" ry="27" fill="url(#adGlow)"/><g transform="rotate(-20 30 30)"><rect x="25.5" y="26" width="9" height="30" rx="4.5" fill="url(#adBud)"/><circle cx="30" cy="22" r="12" fill="url(#adBud)"/><ellipse cx="25.5" cy="20" rx="5" ry="4.5" fill="#1b2433"/></g><g transform="rotate(18 62 32)"><rect x="57.5" y="28" width="9" height="30" rx="4.5" fill="url(#adBud)"/><circle cx="62" cy="24" r="12" fill="url(#adBud)"/><ellipse cx="66.5" cy="22" rx="5" ry="4.5" fill="#1b2433"/></g></svg>
+            <span class="ad-copy"><b class="ad-brand">ORVO</b><strong>The bus can stay loud. You don't have to hear it.</strong><span><em>30% off</em> Orvo Buds 2 with noise cancelling, until Sunday.</span></span>
+            <span class="ad-cta">Shop now</span>
+            <span class="ad-chrome" aria-hidden="true"><i>i</i><i>&times;</i></span>
+          </div>
+        </div></div>
         <h3 class="d-h">City council votes on new bus lanes</h3>
         <div class="d-lines"><i></i><i></i><i></i></div>
-        <div class="d-ad real ad2" data-ad><i class="ad-img" aria-hidden="true"></i><span class="ad-copy"><b>Drivers are paying far less for car insurance</b>See what QuoteNest finds in 2 minutes.</span><span class="ad-btn">Get quotes</span><small class="ad-tag">Sponsored</small></div>
+        <div class="d-ad x" data-ad><div class="ad-in">
+          <div class="ad-box ad-nat">
+            <svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="adSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78c1ff"/><stop offset="1" stop-color="#e2f2ff"/></linearGradient><pattern id="adPanel" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#213f8f"/><path d="M0 0H6M0 0V5" stroke="#86a3e6" stroke-width=".7"/></pattern></defs><rect width="92" height="64" fill="url(#adSky)"/><circle cx="76" cy="13" r="7" fill="#ffd34d"/><rect y="50" width="92" height="14" fill="#79bd67"/><rect x="20" y="35" width="52" height="16" fill="#f5f0e7"/><path d="M14 36 46 15 78 36z" fill="url(#adPanel)" stroke="#1a2440" stroke-width="1.6" stroke-linejoin="round"/><rect x="42" y="40" width="9" height="11" fill="#8a5a3c"/><rect x="27" y="39" width="9" height="7" fill="#a9d3f5"/><rect x="57" y="39" width="9" height="7" fill="#a9d3f5"/></svg>
+            <span class="ad-copy"><small>Sponsored &middot; Halden Solar</small><strong>Homeowners nearby are adding solar panels with nothing to pay upfront</strong><span>See if your roof qualifies in 30 seconds</span></span>
+          </div>
+        </div></div>
         <div class="d-lines"><i></i><i></i></div>
-        <ul class="d-trk">
+        <div class="d-ad x" data-ad><div class="ad-in">
+          <div class="ad-box ad-feed">
+            <div class="fh"><b>Promoted stories</b><small>Ads by Feedwell</small></div>
+            <div class="feed">
+              <div><svg viewBox="0 0 160 90" aria-hidden="true"><defs><linearGradient id="adDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset=".55" stop-color="#e86f4f"/><stop offset="1" stop-color="#f7c46c"/></linearGradient></defs><rect width="160" height="90" fill="url(#adDusk)"/><circle cx="112" cy="60" r="14" fill="#ffd98a"/><path d="M0 90V62h10v-8h8v8h6V48h12v14h6V40h4v-6h4v6h4v22h8V54h10v8h6V44h14v18h6V58h10v4h8V50h12v12h10V56h12v34z" fill="#1c1330"/></svg>The 9 cheapest cities to spend the winter in<small>Farbound Travel</small></div>
+              <div><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#efe9e1"/><rect y="66" width="160" height="24" fill="#c9b8a3"/><ellipse cx="80" cy="48" rx="48" ry="32" fill="#ff9a52" opacity=".28"/><rect x="60" y="20" width="40" height="50" rx="8" fill="#fbfbfb" stroke="#d6d6d6"/><path d="M68 32h24M68 40h24M68 48h24" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="60" r="3" fill="#b9b9b9"/></svg>This little heater keeps selling out, and it's easy to see why<small>Gadget Finds Daily</small></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="d-pic"></div>
+        <div class="d-lines"><i></i><i></i><i></i></div>
+        <h4 class="d-sh">Where the new lanes go</h4>
+        <div class="d-lines"><i></i><i></i><i></i></div>
+      </div>
+      <ul class="d-trk">
           <li data-trk><span>ads.example-network.com</span><u>sees what you read</u></li>
           <li data-trk><span>pixel.example-metrics.com</span><u>follows you to other sites</u></li>
           <li data-trk><span>id.example-profiles.com</span><u>builds a profile of you</u></li>
-        </ul>
-      </div>
-      <p class="demo-foot" id="demoFoot" role="status">2 ads and 3 trackers are on this page.</p>
+      </ul>
+      <p class="demo-foot" id="demoFoot" role="status">3 ads and 3 trackers are on this page.</p>
     </div>
   </header>
   <p class="demo-note wrap" data-view="home">The page above is invented for this demo. In Veil, the shield in the toolbar counts what it really blocked on each page.</p>
@@ -862,28 +921,37 @@
 
   <section id="features" data-view="home"><div class="wrap">
     <h2>What it does</h2>
-    <p class="sub">The five things people ask about most, then the smaller ones.</p>
+    <p class="sub">All of it comes with Veil. None of it needs an extension.</p>
     <article class="chap">
       <div class="chap-text"><h3>Ad and tracker blocking</h3><p>Veil ships with the EasyList, EasyPrivacy and uBlock filter lists, YouTube ads included, so it works as soon as it's installed. The shield in the toolbar shows how many requests it stopped on the page you're on, and a click on it lets that one site through.</p><p>Sites also get a made-up but steady device profile, so your hardware can't be used to recognise you, and tracking tags such as utm_source are cut out of links you open.</p></div>
       <figure class="chap-pic strip"><img src="shot-toolbar.webp" alt="Veil's toolbar: the shield shows 9 blocked ads and trackers, and the memory readout shows 379 MB." loading="lazy" width="1360" height="860"></figure>
+    </article>
+    <article class="chap">
+      <div class="chap-text"><h3>Downloads you can pause <span class="new">New in 1.1 for Windows</span></h3><p>Veil asks before it saves a file. While it comes in, a ring around the download button fills up, and the menu shows the speed and how long is left. You can pause it, resume it or cancel it.</p><p>Ctrl+J opens the Downloads page: everything you've downloaded, grouped by day. A cancelled or failed download has a Try again button, so you don't have to find the link again.</p></div>
     </article>
     <article class="chap">
       <div class="chap-text"><h3>Tor tabs</h3><p>The Tor button beside the new-tab button opens a tab that goes through the Tor network. To check it, open check.torproject.org in one; the Tor Project's own page says whether you're on Tor. Pages load more slowly, and Tor tabs aren't saved when you close Veil.</p></div>
       <figure class="chap-pic "><img src="shot-tor.webp" alt="A Veil Tor tab on check.torproject.org: Congratulations. This browser is configured to use Tor." loading="lazy" width="1360" height="860"></figure>
     </article>
     <article class="chap">
+      <div class="chap-text"><h3>Ask about the page you're on <span class="new">New in 1.1 for Windows</span></h3><p>Choose Ask about this page in the menu and a panel opens beside the page. Ask for a summary, what a word means, or anything else about what you're reading.</p><p>The answers come from a free AI service, Groq, Google Gemini or OpenRouter, with a key you make on their site and paste in once. Nothing extra is installed, so Veil stays the same size. It sends the page's text and your question only when you ask, and never from a Tor tab. If you don't want it, one switch in Settings takes it out of the menu.</p></div>
+    </article>
+    <article class="chap">
       <div class="chap-text"><h3>Memory use</h3><p>Tabs you haven't touched for a while go to sleep and reload when you click them. In Settings you can set a memory limit, and Veil stays under it. The same page shows live RAM and CPU use. With BBC News and The Verge open, the toolbar readout showed 379 MB.</p></div>
       <figure class="chap-pic "><img src="shot-settings.webp" alt="Veil's settings: memory saver, balanced and instant modes, and the privacy switches." loading="lazy" width="1360" height="860"></figure>
     </article>
     <article class="chap">
-      <div class="chap-text"><h3>Importing from your old browser</h3><p>In Settings, pick your old browser and press Import all. Bookmarks, history and saved passwords come across from Chrome, Edge, Firefox, Brave, Opera and Vivaldi. Chrome keeps some passwords locked to itself; for those, Veil opens Chrome's export page and reads the file you save, which takes two extra clicks.</p></div>
+      <div class="chap-text"><h3>Pages you can read offline <span class="new">New in 1.1 for Windows</span></h3><p>Press Ctrl+S on any page and Veil keeps a copy on your computer, pictures included. Your copies are under Saved pages in the menu and open without internet. If a page won't load later and you saved it earlier, Veil offers to open your copy.</p></div>
     </article>
     <article class="chap">
       <div class="chap-text"><h3>Themes and layout</h3><p>Thirteen themes, Match Windows, and four colours of your own. You can change the font, the shape of the corners and the tab width, add a clock to the new tab page, use your own picture as the background, or move the tabs to the left side. <a href="#style">The customise page</a> lets you try each one.</p></div>
       <figure class="chap-pic "><img src="shot-style.webp" alt="Veil with a custom dark blue theme: a large clock on the new tab page, square corners and compact tabs." loading="lazy" width="1360" height="860"></figure>
     </article>
+    <article class="chap">
+      <div class="chap-text"><h3>Importing from your old browser</h3><p>In Settings, pick your old browser and press Import all. Bookmarks, history and saved passwords come across from Chrome, Edge, Firefox, Brave, Opera and Vivaldi. Chrome keeps some passwords locked to itself; for those, Veil opens Chrome's export page and reads the file you save, which takes two extra clicks.</p></div>
+    </article>
     <h3 class="also-h">Smaller things</h3>
-    <div class="also"><div><h4>Dark mode on any site</h4><p>Light pages turn dark and dark pages are left alone. You can switch it off for one site.</p></div><div><h4>Split view</h4><p>Right-click a tab and choose Open in split view to work in two tabs side by side.</p></div><div><h4>Hide an element</h4><p>Menu, Hide an element, then click the banner. It stays hidden on that site.</p></div><div><h4>Translate, find, read</h4><p>Translate a page when you ask, search it with Ctrl+F, or open a reader view.</p></div><div><h4>Pop-ups</h4><p>Pop-ups you didn't click for are blocked. One click opens or allows them.</p></div><div><h4>Zoom per site</h4><p>Each site keeps its own zoom. Ctrl plus the mouse wheel works too.</p></div><div><h4>Tab search</h4><p>Ctrl+Shift+A searches your open tabs. The address bar also suggests tabs, bookmarks and history.</p></div><div><h4>Pin, mute, reorder</h4><p>Pin tabs you always need, mute a noisy one, drag to reorder.</p></div><div><h4>Search engine</h4><p>DuckDuckGo to start with. Brave Search, Startpage, Mojeek and others, or your own.</p></div><div><h4>Default browser</h4><p>One button in Settings makes Veil open links from other apps.</p></div><div><h4>Warnings</h4><p>Known scam and malware sites show a warning, and you confirm twice to go in.</p></div><div><h4>Updates</h4><p>New versions install themselves, and you can go back a version if one misbehaves.</p></div></div>
+    <div class="also"><div><h4>Dark mode on any site</h4><p>Light pages turn dark and dark pages are left alone. You can switch it off for one site.</p></div><div><h4>Split view</h4><p>Right-click a tab and choose Open in split view to work in two tabs side by side.</p></div><div><h4>Hide an element</h4><p>Menu, Hide an element, then click the banner. It stays hidden on that site.</p></div><div><h4>Translate, find, read</h4><p>Translate a page when you ask, search it with Ctrl+F, or open a reader view.</p></div><div><h4>Pop-ups</h4><p>Pop-ups you didn't click for are blocked. One click opens or allows them.</p></div><div><h4>Zoom per site</h4><p>Each site keeps its own zoom. Ctrl plus the mouse wheel works too.</p></div><div><h4>Tab search</h4><p>Ctrl+Shift+A searches your open tabs. The address bar also suggests tabs, bookmarks and history.</p></div><div><h4>Pin, mute, reorder</h4><p>Pin tabs you always need, mute a noisy one, drag to reorder.</p></div><div><h4>Search engine</h4><p>DuckDuckGo to start with. Brave Search, Startpage, Mojeek and others, or your own.</p></div><div><h4>Search suggestions <span class="new">New in 1.1 for Windows</span></h4><p>Your search engine suggests searches as you type. It gets only the words you type, never addresses, and nothing from Tor tabs.</p></div><div><h4>Shortcuts on every page <span class="new">New in 1.1 for Windows</span></h4><p>Ctrl+T, Ctrl+L and the rest also work on pages that failed to load and inside PDFs.</p></div><div><h4>Default browser</h4><p>One button in Settings makes Veil open links from other apps.</p></div><div><h4>Warnings</h4><p>Known scam and malware sites show a warning, and you confirm twice to go in.</p></div><div><h4>Updates</h4><p>New versions install themselves, and you can go back a version if one misbehaves.</p></div></div>
   </div></section>
 
   <section id="warn" data-view="home"><div class="wrap"><div class="warn">
@@ -996,7 +1064,7 @@ SHA256     compare with the one on this site</pre>
 
   <section id="keys" data-view="customise"><div class="wrap">
     <h2 class="reveal">Keyboard shortcuts</h2>
-    <p class="sub reveal">These are the ones most people use. Settings › Shortcuts has the full list.</p>
+    <p class="sub reveal">The everyday ones. Settings › Shortcuts has the full list.</p>
     <div class="keys">
       <div class="key reveal">New tab<span><kbd>Ctrl</kbd><kbd>T</kbd></span></div>
       <div class="key reveal">New Tor tab<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></span></div>
@@ -1010,6 +1078,7 @@ SHA256     compare with the one on this site</pre>
       <div class="key reveal">Search your open tabs<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></span></div>
       <div class="key reveal">Save the page as a picture<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div>
       <div class="key reveal">Downloads<span><kbd>Ctrl</kbd><kbd>J</kbd></span></div>
+      <div class="key reveal">Keep a copy to read offline<span><kbd>Ctrl</kbd><kbd>S</kbd></span></div>
       <div class="key reveal">Zoom in or out<span><kbd>Ctrl</kbd><kbd>+</kbd> / <kbd>-</kbd> or wheel</span></div>
     </div>
   </div></section>
@@ -1044,21 +1113,21 @@ SHA256     compare with the one on this site</pre>
 
   <section id="activity" data-view="activity" class="first"><div class="wrap">
     <h2>Activity</h2>
-    <p class="sub">Each person counts once. Repeat downloads, updates and bots don't count, because only a running copy of Veil can be counted, and each install counts once a day.</p>
+    <p class="sub">Each install counts once, however often it updates. Repeat downloads and bots don't count, because only a running copy of Veil can check in.</p>
     <div class="stats act" id="actStats">
       <div class="stat"><b id="aIns">–</b><span>installs counted</span></div>
       <div class="stat"><b id="aAct">–</b><span>active in the last 24 hours</span></div>
       <div class="stat"><b id="aAct7">–</b><span>active in the last 7 days</span></div>
     </div>
     <div class="how" id="aWait">
-      <h3>Counting starts with Veil 1.0.9</h3>
-      <p>Until then these show a dash. The only number that exists today is GitHub's download counter, and it isn't a count of people: it includes the same person downloading twice, every automatic update, and virus scanners. We'd rather show nothing than that.</p>
+      <h3>Counting hasn't started yet</h3>
+      <p>The counter that would receive check-ins isn't running yet, so these show a dash. The only number that exists today is GitHub's download counter, and it isn't a count of people: it includes the same person downloading twice, every automatic update, and virus scanners. We'd rather show nothing than that.</p>
     </div>
     <h3 class="sect">Release history</h3>
     <div class="bars" id="aBars"><div class="empty">Loading from GitHub…</div></div>
     <div class="how">
       <h3>How the count works</h3>
-      <p>From version 1.0.9, once a day, a running copy of Veil sends a random ID it made on your computer, its version number and the system name. That is all. No IP address is stored and nothing is tied to you. You will be able to turn it off in Settings › Privacy › Count this install.</p>
+      <p>When counting starts, a running copy of Veil will send a random ID it made on your computer, its version number and the system name, once a day. That is all. No IP address is stored and nothing is tied to you. You can switch it off now, before it starts, in Settings › Privacy › Count this install.</p>
       <p>The same install is counted once, however often it updates or restarts. A reinstall that keeps your Veil data keeps the same ID. Someone who deletes their data and reinstalls gets a new one, and anyone determined can send fake check-ins, so treat the figure as a close estimate rather than an audit.</p>
     </div>
   </div></section>
@@ -1188,12 +1257,15 @@ SHA256     compare with the one on this site</pre>
     <div class="faq">
       <details class="reveal"><summary>Is Veil free?</summary><p>Yes. No account, no ads, no subscription.</p></details>
       <details class="reveal"><summary>Does Veil collect my data?</summary><p>Not your browsing. Your history, bookmarks and passwords stay on your device, and there is no account. The current version sends nothing about you. A coming version adds one thing: a once-a-day anonymous check-in, so we can count installs for the Activity page. It sends a random ID made on your computer, the version number and the system name (Windows, Mac or Linux). No IP address is stored, nothing is linked to you, and Settings › Privacy has a switch to turn it off. This page has no trackers.</p></details>
-      <details class="reveal"><summary>What does the Activity page count?</summary><p>Installs of Veil that checked in, each one once. From version 1.0.9, a running copy checks in once a day with a random ID, so repeat downloads, automatic updates and bots are not counted. Until the counter is switched on, the page shows dashes instead of a number.</p></details>
+      <details class="reveal"><summary>What does the Activity page count?</summary><p>Installs of Veil that checked in, each one once. Once counting starts, a running copy checks in once a day with a random ID, so repeat downloads, automatic updates and bots are not counted. Until the counter is switched on, the page shows dashes instead of a number.</p></details>
       <details class="reveal"><summary>Is it safe? My computer warned me.</summary><p>Windows and macOS warn about any program that isn't signed with a paid certificate, and Veil isn't yet. Scan the file on VirusTotal and compare its checksum (see Proof) before you open it.</p></details>
       <details class="reveal"><summary>How do I install an older version?</summary><p>On Windows, open Settings › Updates in Veil and use Go back a version. On any device, you can also pick a version in the Version list above the install steps and download it as usual. Go back a version turns automatic updates off for you. If you install an older file by hand, turn off Settings › Updates › Update automatically so Veil doesn't update again.</p></details>
       <details class="reveal"><summary>Can I move my bookmarks and passwords over?</summary><p>Yes. In Veil open Settings › Import, pick your old browser and press Import all. Bookmarks, history and saved passwords come over in one go from Chrome, Edge, Firefox, Brave, Opera, Vivaldi and their other profiles. Passwords Chrome locks to itself take two more clicks: Veil opens Chrome's export and then reads the file. Safari and others can import an exported file.</p></details>
       <details class="reveal"><summary>Can I change how Veil looks?</summary><p>Yes, on Windows, Mac and Linux. Settings › Appearance has thirteen themes, Match Windows, and your own colours, plus the font, corners and tab width, your own picture and a clock for the new tab, and switches to hide parts or turn animations off. Try it in the preview above.</p></details>
-      <details class="reveal"><summary>Which search engine does Veil use?</summary><p>DuckDuckGo, unless you pick another in Settings › Search and startup: Brave Search, Startpage, Mojeek, Ecosia, Qwant, Google, Bing, or any https address with %s where the search goes.</p></details>
+      <details class="reveal"><summary>Which search engine does Veil use?</summary><p>DuckDuckGo, unless you pick another in Settings › Search and startup: Brave Search, Startpage, Mojeek, Ecosia, Qwant, Google, Bing, or any https address with %s where the search goes. On Windows, from version 1.1, it also suggests searches as you type; the same page has a switch to turn that off.</p></details>
+      <details class="reveal"><summary>Does Veil have an AI assistant?</summary><p>Yes, on Windows from version 1.1. Open the menu and choose Ask about this page: it can summarise the page, explain a word, or answer a question about it. It runs on a free service, Groq, Google Gemini or OpenRouter, so you make a free key on their site and paste it into Settings › Assistant once. Veil sends the page's text and your question only when you ask, and never from a Tor tab. The same settings page can hide it from the menu.</p></details>
+      <details class="reveal"><summary>Can I read pages without internet?</summary><p>Yes, on Windows from version 1.1. Press Ctrl+S on a page to keep a copy on your computer. Your copies are under Saved pages in the menu and open without a connection. If a page won't load and you saved it earlier, Veil offers to open your copy.</p></details>
+      <details class="reveal"><summary>Where do my downloads go?</summary><p>To your Downloads folder. Veil asks before each one. On Windows, from version 1.1, Ctrl+J opens the Downloads page, where you can pause, resume or cancel a download, try a failed one again, and see everything you've downloaded.</p></details>
       <details class="reveal"><summary>Can Veil reopen the tabs I had open?</summary><p>Yes. In Settings › Search and startup, choose Continue where you left off. Tabs come back asleep and load when you click them, so starting stays fast. Tor tabs are never saved. Ctrl+Shift+T also brings back the last tab you closed.</p></details>
       <details class="reveal"><summary>Can I pin, mute and move tabs?</summary><p>Yes. Right-click a tab to pin it, mute it, duplicate it, copy its address or close the others. Drag a tab to move it. Pinned tabs stay first, come back after a restart, and have no close button. In Settings › Appearance you can put the tabs down the left side instead of along the top.</p></details>
       <details class="reveal"><summary>Does Veil translate pages?</summary><p>Yes. When a page is in another language, a globe button appears in the toolbar; click it to translate and click again to see the original. In Settings › Pages you can set it to ask, translate by itself, or stay off, and pick the language. Translating sends the page's text to Google Translate, and nothing is sent unless you ask or choose Always. Tor tabs never translate.</p></details>
@@ -1207,8 +1279,8 @@ SHA256     compare with the one on this site</pre>
   </div></section>
 
   <div class="wrap" id="cta"><div class="final reveal">
-    <h2>Ready to disappear?</h2>
-    <p>Takes under a minute on Windows.</p>
+    <h2>Switching takes a minute</h2>
+    <p>Install it, answer three questions, and bring your bookmarks and passwords over from Chrome, Edge or Firefox.</p>
     <a class="btn dl" id="main2" href="#install"><svg class="i"><use href="#i-dl"/></svg><span>Download Veil</span></a>
   </div></div>
 </main>
@@ -1577,7 +1649,7 @@ const TRK = $$('[data-trk] u'); TRK.forEach((u) => (u.dataset.was = u.textConten
 function shieldSet(on) {
   demo.dataset.on = on ? '1' : '0'; shield.setAttribute('aria-pressed', on); $('#shieldTxt').textContent = on ? 'Veil is on' : 'Veil is off';
   TRK.forEach((u) => (u.textContent = on ? 'blocked' : u.dataset.was));
-  $('#demoFoot').textContent = on ? 'Veil blocked 2 ads and 3 trackers before they loaded. Nobody learned what you read.' : '2 ads and 3 trackers are on this page.';
+  $('#demoFoot').textContent = on ? 'Veil blocked 3 ads and 3 trackers before they loaded.' : '3 ads and 3 trackers are on this page.';
 }
 let flick = 0;
 const stopFlick = () => { clearInterval(flick); flick = 0; };
@@ -1605,7 +1677,7 @@ function route() {
   views.forEach((el) => { el.hidden = el.dataset.view !== v; });
   $('#cta').hidden = v === 'download'; menu(false);
   if (changed) { mainEl.classList.remove('view-in'); void mainEl.offsetWidth; mainEl.classList.add('view-in'); }
-  document.title = v === 'home' ? 'Veil: Browse unseen' : 'Veil: ' + TITLE[v];
+  document.title = v === 'home' ? 'Veil: a free private browser that blocks ads and trackers' : 'Veil: ' + TITLE[v];
   $$('nav .links a:not(.small)').forEach((a) => a.classList.toggle('here', VIEW[a.getAttribute('href').slice(1)] === v));
   scaleMock();
   const t = VIEW[id] ? document.getElementById(id) : null, first = views.find((el) => el.dataset.view === v && el.classList.contains('first')) || views.find((el) => el.dataset.view === v);
