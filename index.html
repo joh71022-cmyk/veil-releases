@@ -805,6 +805,33 @@
   .card:hover, .card:hover .ic { transform: none; }
   .cmp tbody tr:hover td, .cmp tbody tr:hover { background: rgba(255,255,255,.03); }
   #stick .btn { box-shadow: none; }
+
+  /* Dotted backdrop; the dots near the pointer light up teal */
+  #dots { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,.09) 1px, transparent 1.6px) 0 0 / 24px 24px; }
+  #dots::before, #dots::after { content: ""; position: absolute; inset: 0; opacity: var(--lit, 0); transition: opacity .5s; }
+  #dots::before { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(53,214,195,.07), transparent 65%); }
+  #dots::after { background: radial-gradient(circle, rgba(53,214,195,.8) 1.2px, transparent 1.9px) 0 0 / 24px 24px;
+    -webkit-mask: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+    mask: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); }
+
+  /* Pointer: a teal dot with a ring that trails it and grows over anything clickable */
+  #cur, #cur-dot { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 200; border-radius: 50%; opacity: 0; transition: opacity .25s; }
+  #cur { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid var(--safe); transition: opacity .25s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s; }
+  #cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--safe); }
+  html.cc #cur.on, html.cc #cur-dot.on { opacity: 1; }
+  #cur.big { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(53,214,195,.1); }
+  #cur.down { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  html.cc, html.cc * { cursor: none !important; }
+  html.cc input, html.cc textarea, html.cc select { cursor: auto !important; }
+
+  /* Back to top */
+  #up { position: fixed; right: 24px; bottom: 24px; z-index: 55; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 8px;
+    border: 1px solid var(--line2); background: var(--base); color: var(--text); cursor: pointer;
+    opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s var(--ease), visibility .3s, border-color .2s, color .2s; }
+  #up.on { opacity: 1; visibility: visible; transform: none; }
+  #up:hover { border-color: var(--safe); color: var(--safe); }
+  @media (max-width: 700px) { #up { right: 16px; bottom: 96px; } }
 </style>
 </head>
 <body>
@@ -817,6 +844,9 @@
 </svg>
 <a class="skip" href="#install">Skip to download</a>
 <div id="progress" aria-hidden="true"></div>
+<div id="dots" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div><div id="cur-dot" aria-hidden="true"></div>
+<button id="up" type="button" aria-label="Back to top"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Veil home"><svg viewBox="190 175 420 390" aria-hidden="true"><path d="M210 195h118l124 352H339z M470 195h118L466 540l-52-157z" fill="#1b1b1b" stroke="#e9e5dd" stroke-width="14"/></svg>Veil</a>
@@ -922,32 +952,32 @@
   <section id="features" data-view="home"><div class="wrap">
     <h2>What it does</h2>
     <p class="sub">All of it comes with Veil. None of it needs an extension.</p>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Ad and tracker blocking</h3><p>Veil ships with the EasyList, EasyPrivacy and uBlock filter lists, YouTube ads included, so it works as soon as it's installed. The shield in the toolbar shows how many requests it stopped on the page you're on, and a click on it lets that one site through.</p><p>Sites also get a made-up but steady device profile, so your hardware can't be used to recognise you, and tracking tags such as utm_source are cut out of links you open.</p></div>
       <figure class="chap-pic strip"><img src="shot-toolbar.webp" alt="Veil's toolbar: the shield shows 9 blocked ads and trackers, and the memory readout shows 379 MB." loading="lazy" width="1360" height="860"></figure>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Downloads you can pause <span class="new">New in 1.1 for Windows</span></h3><p>Veil asks before it saves a file. While it comes in, a ring around the download button fills up, and the menu shows the speed and how long is left. You can pause it, resume it or cancel it.</p><p>Ctrl+J opens the Downloads page: everything you've downloaded, grouped by day. A cancelled or failed download has a Try again button, so you don't have to find the link again.</p></div>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Tor tabs</h3><p>The Tor button beside the new-tab button opens a tab that goes through the Tor network. To check it, open check.torproject.org in one; the Tor Project's own page says whether you're on Tor. Pages load more slowly, and Tor tabs aren't saved when you close Veil.</p></div>
       <figure class="chap-pic "><img src="shot-tor.webp" alt="A Veil Tor tab on check.torproject.org: Congratulations. This browser is configured to use Tor." loading="lazy" width="1360" height="860"></figure>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Ask about the page you're on <span class="new">New in 1.1 for Windows</span></h3><p>Choose Ask about this page in the menu and a panel opens beside the page. Ask for a summary, what a word means, or anything else about what you're reading.</p><p>The answers come from a free AI service, Groq, Google Gemini or OpenRouter, with a key you make on their site and paste in once. Nothing extra is installed, so Veil stays the same size. It sends the page's text and your question only when you ask, and never from a Tor tab. If you don't want it, one switch in Settings takes it out of the menu.</p></div>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Memory use</h3><p>Tabs you haven't touched for a while go to sleep and reload when you click them. In Settings you can set a memory limit, and Veil stays under it. The same page shows live RAM and CPU use. With BBC News and The Verge open, the toolbar readout showed 379 MB.</p></div>
       <figure class="chap-pic "><img src="shot-settings.webp" alt="Veil's settings: memory saver, balanced and instant modes, and the privacy switches." loading="lazy" width="1360" height="860"></figure>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Pages you can read offline <span class="new">New in 1.1 for Windows</span></h3><p>Press Ctrl+S on any page and Veil keeps a copy on your computer, pictures included. Your copies are under Saved pages in the menu and open without internet. If a page won't load later and you saved it earlier, Veil offers to open your copy.</p></div>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Themes and layout</h3><p>Thirteen themes, Match Windows, and four colours of your own. You can change the font, the shape of the corners and the tab width, add a clock to the new tab page, use your own picture as the background, or move the tabs to the left side. <a href="#style">The customise page</a> lets you try each one.</p></div>
       <figure class="chap-pic "><img src="shot-style.webp" alt="Veil with a custom dark blue theme: a large clock on the new tab page, square corners and compact tabs." loading="lazy" width="1360" height="860"></figure>
     </article>
-    <article class="chap">
+    <article class="chap reveal">
       <div class="chap-text"><h3>Importing from your old browser</h3><p>In Settings, pick your old browser and press Import all. Bookmarks, history and saved passwords come across from Chrome, Edge, Firefox, Brave, Opera and Vivaldi. Chrome keeps some passwords locked to itself; for those, Veil opens Chrome's export page and reads the file you save, which takes two extra clicks.</p></div>
     </article>
     <h3 class="also-h">Smaller things</h3>
@@ -1612,8 +1642,37 @@ function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   $('#progress').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
   $('#nav').classList.toggle('solid', y > 10);
+  $('#up').classList.toggle('on', y > innerHeight);
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#up').onclick = () => { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); $('.brand').focus({ preventScroll: true }); };
+
+// ---------- Spotlight on the dots, and the custom pointer (mouse only) ----------
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const dots = $('#dots'), ring = $('#cur'), dot = $('#cur-dot'), fancy = !still;
+  if (fancy) document.documentElement.classList.add('cc');
+  let mx = -999, my = -999, rx = mx, ry = my, queued = false;
+  const frame = () => {
+    queued = false;
+    dots.style.setProperty('--mx', mx + 'px'); dots.style.setProperty('--my', my + 'px');
+    if (!fancy) return;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    rx += (mx - rx) * .22; ry += (my - ry) * .22; // the ring eases after the dot
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    if (Math.abs(mx - rx) + Math.abs(my - ry) > .5) { queued = true; requestAnimationFrame(frame); }
+  };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    if (rx < -900) { rx = e.clientX; ry = e.clientY; }
+    mx = e.clientX; my = e.clientY;
+    dots.style.setProperty('--lit', 1); ring.classList.add('on'); dot.classList.add('on');
+    ring.classList.toggle('big', !!e.target.closest('a, button, summary, label, select, [role=button], .chip, img[style*="zoom"], .chap-pic img'));
+    if (!queued) { queued = true; requestAnimationFrame(frame); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { dots.style.setProperty('--lit', 0); ring.classList.remove('on'); dot.classList.remove('on'); });
+  addEventListener('pointerdown', () => ring.classList.add('down'));
+  addEventListener('pointerup', () => ring.classList.remove('down'));
+}
 
 // ---------- Reveal on scroll, count-up numbers, comparison rows one by one ----------
 function countUp(el) {
