@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joh71022-cmyk.github.io/veil-releases/sitemap.xml
