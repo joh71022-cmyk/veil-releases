@@ -1,6 +1,6 @@
 # Veil
 
-A private, lightweight browser. Veil blocks ads and trackers, opens Tor tabs in one click, stays light on memory, and looks the way you want. No account, no analytics, free.
+A private, lightweight browser. Veil blocks ads and trackers, opens Tor tabs in one click, stays light on memory, and looks the way you want. No account; optional install counting is off by default. Free.
 
 **Website, install steps and checksums:** https://joh71022-cmyk.github.io/veil-releases/
 
@@ -29,3 +29,4 @@ Every file has a SHA-256 checksum on its release page. The website lists them wi
 - Updates that install themselves on Windows, and a way back to an earlier version
 
 This repository holds the installers and the website.
+

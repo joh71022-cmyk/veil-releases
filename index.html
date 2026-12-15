@@ -1283,8 +1283,8 @@ SHA256     compare with the one on this site</pre>
     <h2 class="reveal">Frequently asked questions</h2>
     <div class="faq">
       <details class="reveal"><summary>Is Veil free?</summary><p>Yes. No account, no ads, no subscription.</p></details>
-      <details class="reveal"><summary>Does Veil collect my data?</summary><p>Not your browsing. Your history, bookmarks and passwords stay on your device, and there is no account. The current version sends nothing about you. A coming version adds one thing: a once-a-day anonymous check-in, so we can count installs for the Activity page. It sends a random ID made on your computer, the version number and the system name (Windows, Mac or Linux). No IP address is stored, nothing is linked to you, and Settings › Privacy has a switch to turn it off. This page has no trackers.</p></details>
-      <details class="reveal"><summary>What does the Activity page count?</summary><p>Installs of Veil that checked in, each one once. Once counting starts, a running copy checks in once a day with a random ID, so repeat downloads, automatic updates and bots are not counted. Until the counter is switched on, the page shows dashes instead of a number.</p></details>
+      <details class="reveal"><summary>Does Veil collect my data?</summary><p>Your history, bookmarks and passwords stay on your device, and there is no account. Optional install counting is off by default. If you turn it on, Veil sends a random install ID, version and system name once a day. It sends no browsing data. This page has no trackers.</p></details>
+      <details class="reveal"><summary>What does the Activity page count?</summary><p>Only installs that opted in to the once-a-day check-in. Each opted-in install uses a random ID, so repeat downloads and updates do not count as new installs. If no installs have checked in, the page shows dashes.</p></details>
       <details class="reveal"><summary>Is it safe? My computer warned me.</summary><p>Windows and macOS warn about any program that isn't signed with a paid certificate, and Veil isn't yet. Scan the file on VirusTotal and compare its checksum (see Proof) before you open it.</p></details>
       <details class="reveal"><summary>How do I install an older version?</summary><p>On Windows, open Settings › Updates in Veil and use Go back a version. On any device, you can also pick a version in the Version list above the install steps and download it as usual. Go back a version turns automatic updates off for you. If you install an older file by hand, turn off Settings › Updates › Update automatically so Veil doesn't update again.</p></details>
       <details class="reveal"><summary>Can I move my bookmarks and passwords over?</summary><p>Yes. In Veil open Settings › Import, pick your old browser and press Import all. Bookmarks, history and saved passwords come over in one go from Chrome, Edge, Firefox, Brave, Opera, Vivaldi and their other profiles. Passwords Chrome locks to itself take two more clicks: Veil opens Chrome's export and then reads the file. Safari and others can import an exported file.</p></details>
@@ -1391,6 +1391,10 @@ addEventListener('resize', () => show($('.tabs [aria-selected=true]').dataset.os
 let releases = [];
 const fmt = (b) => (b >= 1 << 20 ? (b / (1 << 20)).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
 const KIND = (n) => (n.endsWith('.exe') ? 'Windows' : n.endsWith('.dmg') ? 'Mac' : n.endsWith('.deb') ? 'Linux (.deb)' : n.endsWith('.AppImage') ? 'Linux (AppImage)' : n.endsWith('.apk') ? 'Android' : n.endsWith('.ipa') ? 'iPhone' : '');
+function timedFetch(url, ms = 12000) {
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), ms);
+  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+}
 function apply(rel) {
   const find = (ds) => rel && rel.assets.find((x) => (ds.file ? x.name === ds.file : x.name.endsWith(ds.ext)));
   $$('.panel .dl').forEach((a) => { const f = find(a.dataset); a.href = f ? f.browser_download_url : PAGE; a.dataset.ready = f ? '1' : ''; });
@@ -1414,7 +1418,7 @@ function apply(rel) {
   }).join('') : `<div class="empty">Couldn't load checksums. <a href="${PAGE}">See them on GitHub</a>.</div>`;
 }
 $$('.panel .dl').forEach((a) => (a.href = PAGE));
-fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
+timedFetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((list) => {
     releases = list.filter((r) => !r.draft && !r.prerelease);
@@ -1448,7 +1452,7 @@ function activity(list) {
     ? list.map((r) => `<div class="rh"><b>Version ${esc(r.tag_name.replace(/^v/, ''))}</b><span>${new Date(r.published_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>`).join('')
     : `<div class="empty">Couldn't reach GitHub. <a href="${PAGE}">The releases are on GitHub</a>.</div>`;
   if (!ACTIVITY_URL) return;
-  fetch(ACTIVITY_URL.replace(/\/$/, '') + '/stats').then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
+  timedFetch(ACTIVITY_URL.replace(/\/$/, '') + '/stats', 8000).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
     if (typeof j.active24h !== 'number') return;
     $('#aIns').textContent = n(j.installs); $('#aAct').textContent = n(j.active24h); $('#aAct7').textContent = n(j.active7d);
     $('#aWait').hidden = true;
@@ -1743,3 +1747,4 @@ addEventListener('hashchange', route); route();
 </script>
 </body>
 </html>
+
