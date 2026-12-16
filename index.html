@@ -1140,15 +1140,11 @@ SHA256     compare with the one on this site</pre>
 
   <section id="activity" data-view="activity" class="first"><div class="wrap">
     <h2>Activity</h2>
-    <p class="sub">Each install counts once, however often it updates. Repeat downloads and bots don't count, because only a running copy of Veil can check in.</p>
+    <p class="sub">Live from GitHub, where every copy of Veil is downloaded. Updates are downloads too, so this is more than the number of people.</p>
     <div class="stats act" id="actStats">
-      <div class="stat"><b id="aIns">–</b><span>installs counted</span></div>
-      <div class="stat"><b id="aAct">–</b><span>active in the last 24 hours</span></div>
-      <div class="stat"><b id="aAct7">–</b><span>active in the last 7 days</span></div>
-    </div>
-    <div class="how" id="aWait">
-      <h3>Counting hasn't started yet</h3>
-      <p>The counter that would receive check-ins isn't running yet, so these show a dash. The only number that exists today is GitHub's download counter, and it isn't a count of people: it includes the same person downloading twice, every automatic update, and virus scanners. We'd rather show nothing than that.</p>
+      <div class="stat"><b id="aIns">…</b><span>downloads, all versions</span></div>
+      <div class="stat"><b id="aAct">…</b><span>downloads of the latest version</span></div>
+      <div class="stat"><b id="aAct7">…</b><span>versions released</span></div>
     </div>
     <h3 class="sect">Release history</h3>
     <div class="bars" id="aBars"><div class="empty">Loading from GitHub…</div></div>
@@ -1446,16 +1442,22 @@ function notes(list) {
 
 
 // ---------- Activity: unique installs only; GitHub's download counter is never shown (it counts repeats, updates and scanners) ----------
+// Installer downloads only (Veil-Setup.exe, .dmg, .deb, …), not checksum or source files.
+const count = (r) => r.assets.filter((a) => KIND(a.name)).reduce((s, a) => s + (a.download_count || 0), 0);
 function activity(list) {
   const n = (v) => v.toLocaleString();
   $('#aBars').innerHTML = list && list.length
-    ? list.map((r) => `<div class="rh"><b>Version ${esc(r.tag_name.replace(/^v/, ''))}</b><span>${new Date(r.published_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>`).join('')
+    ? list.map((r) => `<div class="rh"><b>Version ${esc(r.tag_name.replace(/^v/, ''))}</b><span>${n(count(r))} download${count(r) === 1 ? '' : 's'} · ${new Date(r.published_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>`).join('')
     : `<div class="empty">Couldn't reach GitHub. <a href="${PAGE}">The releases are on GitHub</a>.</div>`;
+  if (list && list.length) {
+    $('#aIns').textContent = n(list.reduce((s, r) => s + count(r), 0));
+    $('#aAct').textContent = n(count(list[0]));
+    $('#aAct7').textContent = n(list.length);
+  } else ['#aIns', '#aAct', '#aAct7'].forEach((id) => { $(id).textContent = '–'; });
   if (!ACTIVITY_URL) return;
   timedFetch(ACTIVITY_URL.replace(/\/$/, '') + '/stats', 8000).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
     if (typeof j.active24h !== 'number') return;
     $('#aIns').textContent = n(j.installs); $('#aAct').textContent = n(j.active24h); $('#aAct7').textContent = n(j.active7d);
-    $('#aWait').hidden = true;
   }).catch(() => {});
 }
 // Sticky download button on phones, once the real one has scrolled away.
