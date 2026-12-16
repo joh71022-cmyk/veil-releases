@@ -728,7 +728,7 @@
   .ad-chrome { position: absolute; top: 0; right: 0; display: flex; }
   .ad-chrome i { width: 15px; height: 15px; display: grid; place-items: center; background: rgba(255,255,255,.9); color: #2f7fc1; font: 700 10px/1 Arial, sans-serif; font-style: normal; }
   .ad-chrome i + i { color: #555; font-size: 12px; }
-  .ad-lb { min-height: 86px; padding: 11px 20px 11px 10px; color: #fff; background: radial-gradient(120% 150% at 18% 50%, #24468f 0%, #0e1d42 52%, #08122b 100%); }
+  .ad-lb { min-height: 86px; padding: 11px 20px 11px 10px; color: #fff; background: #10245c; }
   .ad-lb svg { width: 92px; height: 64px; }
   .ad-brand { display: block; margin-bottom: 4px; font: 800 11px/1 Arial, sans-serif; letter-spacing: .22em; color: #a9bfff; }
   .ad-lb strong { display: block; font: 700 17px/1.18 Arial, sans-serif; letter-spacing: -.01em; }
@@ -832,6 +832,11 @@
   #up.on { opacity: 1; visibility: visible; transform: none; }
   #up:hover { border-color: var(--safe); color: var(--safe); }
   @media (max-width: 700px) { #up { right: 16px; bottom: 96px; } }
+  /* plain page: no dot field, no spotlight, no offset shadow */
+  #dots { display: none; }
+  .btn.dl, .hero .btn.dl, .ctastrip .btn.dl, .hero .btn.dl:hover, .ctastrip .btn.dl:hover { box-shadow: none; transform: none; }
+  .ad-lb s { color: #93a2c9; margin-right: 6px; }
+  .ad-cta { border-radius: 3px; background: #ffb547; color: #14120d; text-transform: uppercase; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -878,7 +883,7 @@
           <span class="ad-cap">Advertisement</span>
           <div class="ad-box ad-lb">
             <svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="adBud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e8ef"/><stop offset="1" stop-color="#a7b1c0"/></linearGradient><radialGradient id="adGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b8cff" stop-opacity=".6"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="46" cy="36" rx="44" ry="27" fill="url(#adGlow)"/><g transform="rotate(-20 30 30)"><rect x="25.5" y="26" width="9" height="30" rx="4.5" fill="url(#adBud)"/><circle cx="30" cy="22" r="12" fill="url(#adBud)"/><ellipse cx="25.5" cy="20" rx="5" ry="4.5" fill="#1b2433"/></g><g transform="rotate(18 62 32)"><rect x="57.5" y="28" width="9" height="30" rx="4.5" fill="url(#adBud)"/><circle cx="62" cy="24" r="12" fill="url(#adBud)"/><ellipse cx="66.5" cy="22" rx="5" ry="4.5" fill="#1b2433"/></g></svg>
-            <span class="ad-copy"><b class="ad-brand">ORVO</b><strong>The bus can stay loud. You don't have to hear it.</strong><span><em>30% off</em> Orvo Buds 2 with noise cancelling, until Sunday.</span></span>
+            <span class="ad-copy"><b class="ad-brand">ORVO</b><strong>Orvo Buds 2 Noise Cancelling Earbuds</strong><span><em>$49.99</em> <s>$71.99</s> Free shipping. Ends Sunday.</span></span>
             <span class="ad-cta">Shop now</span>
             <span class="ad-chrome" aria-hidden="true"><i>i</i><i>&times;</i></span>
           </div>
@@ -888,7 +893,7 @@
         <div class="d-ad x" data-ad><div class="ad-in">
           <div class="ad-box ad-nat">
             <svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="adSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78c1ff"/><stop offset="1" stop-color="#e2f2ff"/></linearGradient><pattern id="adPanel" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#213f8f"/><path d="M0 0H6M0 0V5" stroke="#86a3e6" stroke-width=".7"/></pattern></defs><rect width="92" height="64" fill="url(#adSky)"/><circle cx="76" cy="13" r="7" fill="#ffd34d"/><rect y="50" width="92" height="14" fill="#79bd67"/><rect x="20" y="35" width="52" height="16" fill="#f5f0e7"/><path d="M14 36 46 15 78 36z" fill="url(#adPanel)" stroke="#1a2440" stroke-width="1.6" stroke-linejoin="round"/><rect x="42" y="40" width="9" height="11" fill="#8a5a3c"/><rect x="27" y="39" width="9" height="7" fill="#a9d3f5"/><rect x="57" y="39" width="9" height="7" fill="#a9d3f5"/></svg>
-            <span class="ad-copy"><small>Sponsored &middot; Halden Solar</small><strong>Homeowners nearby are adding solar panels with nothing to pay upfront</strong><span>See if your roof qualifies in 30 seconds</span></span>
+            <span class="ad-copy"><small>Sponsored &middot; Halden Solar</small><strong>Solar Panels, $0 Down for Qualifying Homes</strong><span>haldensolar.example &middot; Get a free quote</span></span>
           </div>
         </div></div>
         <div class="d-lines"><i></i><i></i></div>
