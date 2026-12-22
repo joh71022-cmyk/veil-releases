@@ -1398,7 +1398,7 @@ const fmt = (b) => (b >= 1 << 20 ? (b / (1 << 20)).toFixed(1) + ' MB' : Math.rou
 const KIND = (n) => (n.endsWith('.exe') ? 'Windows' : n.endsWith('.dmg') ? 'Mac' : n.endsWith('.deb') ? 'Linux (.deb)' : n.endsWith('.AppImage') ? 'Linux (AppImage)' : n.endsWith('.apk') ? 'Android' : n.endsWith('.ipa') ? 'iPhone' : '');
 function timedFetch(url, ms = 12000) {
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), ms);
-  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+  return fetch(url, { signal: controller.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
 }
 function apply(rel) {
   const find = (ds) => rel && rel.assets.find((x) => (ds.file ? x.name === ds.file : x.name.endsWith(ds.ext)));
@@ -1426,7 +1426,7 @@ $$('.panel .dl').forEach((a) => (a.href = PAGE));
 timedFetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((list) => {
-    releases = list.filter((r) => !r.draft && !r.prerelease);
+    releases = list.filter((r) => !r.draft && !r.prerelease).sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
     if (!releases.length) return Promise.reject();
     $('#pick').innerHTML = releases.map((r, i) => `<option value="${i}">${esc(r.tag_name.replace(/^v/, ''))}${i ? '' : ' (latest)'}</option>`).join('');
     apply(releases[0]);
