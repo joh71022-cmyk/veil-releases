@@ -579,7 +579,9 @@
   .demo-foot { margin: 0; padding: 14px 20px 18px; color: var(--muted); font-size: 16px; min-height: 64px; }
   @media (max-width: 560px) { .demo-foot { min-height: calc(2lh + 32px); } } /* the "on" sentence wraps to two lines here; room for both stops the page jumping */
   .demo[data-on="1"] .demo-foot { color: var(--text); }
-  .demo-note { font-size: 15px; color: var(--muted); margin-top: 18px; }
+  .hero-shot { margin: 0; align-self: center; }
+  .hero-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--line2); box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+  .hero-shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; padding-top: 72px; }
   .facts > div { border-top: 1px solid var(--line2); padding-top: 22px; }
@@ -870,58 +872,17 @@
       <p class="lead">Veil is a browser that blocks ads and trackers, opens Tor tabs with one click, and puts tabs you aren't using to sleep so an older PC doesn't slow to a crawl. It's free and there's no account.</p>
       <div class="cta">
         <a class="btn dl" id="main" href="#install"><svg class="i"><use href="#i-dl"/></svg><span>Download Veil</span></a>
-        <button class="btn ghost" type="button" id="seeDemo">See what it blocks</button>
+        <a class="btn ghost" href="#tour">Take the tour</a>
       </div>
       <div class="meta" id="ver">Free · Windows, Mac, Linux, Android, iPhone</div>
       <p class="note">Veil never sees what you browse. Your history, bookmarks and passwords stay on your device. <a href="#proof">Check the files first</a>.</p>
     </div>
-    <div class="demo" id="demo" data-on="0">
-      <div class="demo-top">
-        <span>A made-up news page</span>
-        <button type="button" class="shield" id="shield" aria-pressed="false"><span class="sw-track"><i></i></span><b id="shieldTxt">Veil is off</b></button>
-      </div>
-      <div class="demo-page">
-        <div class="d-ad x" data-ad><div class="ad-in">
-          <span class="ad-cap">Advertisement</span>
-          <div class="ad-box ad-lb">
-            <svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="adBud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e8ef"/><stop offset="1" stop-color="#a7b1c0"/></linearGradient><radialGradient id="adGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b8cff" stop-opacity=".6"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="46" cy="36" rx="44" ry="27" fill="url(#adGlow)"/><g transform="rotate(-20 30 30)"><rect x="25.5" y="26" width="9" height="30" rx="4.5" fill="url(#adBud)"/><circle cx="30" cy="22" r="12" fill="url(#adBud)"/><ellipse cx="25.5" cy="20" rx="5" ry="4.5" fill="#1b2433"/></g><g transform="rotate(18 62 32)"><rect x="57.5" y="28" width="9" height="30" rx="4.5" fill="url(#adBud)"/><circle cx="62" cy="24" r="12" fill="url(#adBud)"/><ellipse cx="66.5" cy="22" rx="5" ry="4.5" fill="#1b2433"/></g></svg>
-            <span class="ad-copy"><b class="ad-brand">ORVO</b><strong>Orvo Buds 2 Noise Cancelling Earbuds</strong><span><em>$49.99</em> <s>$71.99</s> Free shipping. Ends Sunday.</span></span>
-            <span class="ad-cta">Shop now</span>
-            <span class="ad-chrome" aria-hidden="true"><i>i</i><i>&times;</i></span>
-          </div>
-        </div></div>
-        <h3 class="d-h">City council votes on new bus lanes</h3>
-        <div class="d-lines"><i></i><i></i><i></i></div>
-        <div class="d-ad x" data-ad><div class="ad-in">
-          <div class="ad-box ad-nat">
-            <svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="adSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78c1ff"/><stop offset="1" stop-color="#e2f2ff"/></linearGradient><pattern id="adPanel" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#213f8f"/><path d="M0 0H6M0 0V5" stroke="#86a3e6" stroke-width=".7"/></pattern></defs><rect width="92" height="64" fill="url(#adSky)"/><circle cx="76" cy="13" r="7" fill="#ffd34d"/><rect y="50" width="92" height="14" fill="#79bd67"/><rect x="20" y="35" width="52" height="16" fill="#f5f0e7"/><path d="M14 36 46 15 78 36z" fill="url(#adPanel)" stroke="#1a2440" stroke-width="1.6" stroke-linejoin="round"/><rect x="42" y="40" width="9" height="11" fill="#8a5a3c"/><rect x="27" y="39" width="9" height="7" fill="#a9d3f5"/><rect x="57" y="39" width="9" height="7" fill="#a9d3f5"/></svg>
-            <span class="ad-copy"><small>Sponsored &middot; Halden Solar</small><strong>Solar Panels, $0 Down for Qualifying Homes</strong><span>haldensolar.example &middot; Get a free quote</span></span>
-          </div>
-        </div></div>
-        <div class="d-lines"><i></i><i></i></div>
-        <div class="d-ad x" data-ad><div class="ad-in">
-          <div class="ad-box ad-feed">
-            <div class="fh"><b>Promoted stories</b><small>Ads by Feedwell</small></div>
-            <div class="feed">
-              <div><svg viewBox="0 0 160 90" aria-hidden="true"><defs><linearGradient id="adDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset=".55" stop-color="#e86f4f"/><stop offset="1" stop-color="#f7c46c"/></linearGradient></defs><rect width="160" height="90" fill="url(#adDusk)"/><circle cx="112" cy="60" r="14" fill="#ffd98a"/><path d="M0 90V62h10v-8h8v8h6V48h12v14h6V40h4v-6h4v6h4v22h8V54h10v8h6V44h14v18h6V58h10v4h8V50h12v12h10V56h12v34z" fill="#1c1330"/></svg>The 9 cheapest cities to spend the winter in<small>Farbound Travel</small></div>
-              <div><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#efe9e1"/><rect y="66" width="160" height="24" fill="#c9b8a3"/><ellipse cx="80" cy="48" rx="48" ry="32" fill="#ff9a52" opacity=".28"/><rect x="60" y="20" width="40" height="50" rx="8" fill="#fbfbfb" stroke="#d6d6d6"/><path d="M68 32h24M68 40h24M68 48h24" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="60" r="3" fill="#b9b9b9"/></svg>This little heater keeps selling out, and it's easy to see why<small>Gadget Finds Daily</small></div>
-            </div>
-          </div>
-        </div></div>
-        <div class="d-pic"></div>
-        <div class="d-lines"><i></i><i></i><i></i></div>
-        <h4 class="d-sh">Where the new lanes go</h4>
-        <div class="d-lines"><i></i><i></i><i></i></div>
-      </div>
-      <ul class="d-trk">
-          <li data-trk><span>ads.example-network.com</span><u>sees what you read</u></li>
-          <li data-trk><span>pixel.example-metrics.com</span><u>follows you to other sites</u></li>
-          <li data-trk><span>id.example-profiles.com</span><u>builds a profile of you</u></li>
-      </ul>
-      <p class="demo-foot" id="demoFoot" role="status">3 ads and 3 trackers are on this page.</p>
-    </div>
+    <figure class="hero-shot">
+      <img src="shot-hero.webp" width="1360" height="860" alt="Veil on Windows showing the Wikipedia article on Internet privacy. The shield in the toolbar shows 1 blocked, and the memory readout shows 283 MB.">
+      <figcaption>A real window: Veil 0.0.5 on Windows, with the Wikipedia article on Internet privacy open.</figcaption>
+    </figure>
   </header>
-  <p class="demo-note wrap" data-view="home">The page above is invented for this demo. In Veil, the shield in the toolbar counts what it really blocked on each page.</p>
+
 
   <div class="wrap facts" data-view="home"><p>What we measured on Windows: the memory readout showed <b>379 MB</b> with BBC News and The Verge both open (the <a href="#tour">tour</a> has the screenshot), the shield counted <b>9</b> blocked ads and trackers on one news page (see the <a href="#proof">proof</a>), and the installer is <b>16 MB</b>.</p></div>
   <div class="wrap ctastrip" data-view="home"><div><p>Try it on your own PC.<small>Free, 16 MB, no account. Windows, Mac, Linux, Android and iPhone.</small></p><a class="btn dl" href="#install"><svg class="i"><use href="#i-dl"/></svg><span>Download Veil</span></a></div>
@@ -964,7 +925,7 @@
       <figure class="chap-pic strip"><img src="shot-toolbar.webp" alt="Veil's toolbar: the shield shows 9 blocked ads and trackers, and the memory readout shows 379 MB." loading="lazy" width="1360" height="860"></figure>
     </article>
     <article class="chap reveal">
-      <div class="chap-text"><h3>Downloads you can pause</h3><p>Veil asks before it saves a file. While it comes in, a ring around the download button fills up, and the menu shows the speed and how long is left. You can pause it, resume it or cancel it.</p><p>Ctrl+J opens the Downloads page: everything you've downloaded, grouped by day. A cancelled or failed download has a Try again button, so you don't have to find the link again.</p></div>
+      <div class="chap-text"><h3>Downloads you can pause</h3><p>Ordinary files start straight away; Veil only asks for programs and for floods of files. While a file comes in, a ring around the download button fills up, and the menu shows the speed and how long is left. You can pause it, resume it or cancel it.</p><p>Ctrl+J opens the Downloads page: everything you've downloaded, grouped by day. A cancelled or failed download has a Try again button, so you don't have to find the link again.</p></div>
     </article>
     <article class="chap reveal">
       <div class="chap-text"><h3>Tor tabs</h3><p>The Tor button beside the new-tab button opens a tab that goes through the Tor network. To check it, open check.torproject.org in one; the Tor Project's own page says whether you're on Tor. Pages load more slowly, and Tor tabs aren't saved when you close Veil.</p></div>
@@ -978,7 +939,7 @@
       <div class="chap-text"><h3>Pages you can read offline</h3><p>Press Ctrl+S on any page and Veil keeps a copy on your computer, pictures included. Your copies are under Saved pages in the menu and open without internet. If a page won't load later and you saved it earlier, Veil offers to open your copy.</p></div>
     </article>
     <article class="chap reveal">
-      <div class="chap-text"><h3>Themes and layout</h3><p>Thirteen themes, Match Windows, and four colours of your own. You can change the font, the shape of the corners and the tab width, add a clock to the new tab page, use your own picture as the background, or move the tabs to the left side. <a href="#style">The customise page</a> lets you try each one.</p></div>
+      <div class="chap-text"><h3>Themes and layout</h3><p>Make Veil feel like Chrome, Firefox, Edge, Opera or Safari with one click, then change anything you like. Thirteen themes, Match Windows, four colours of your own, and a box for your own CSS. You can change the font, the shape of the corners and the tab width, add a clock to the new tab page, use your own picture as the background, or move the tabs to the left side. <a href="#style">The customise page</a> lets you try each one.</p></div>
       <figure class="chap-pic "><img src="shot-style.webp" alt="Veil with a custom dark blue theme: a large clock on the new tab page, square corners and compact tabs." loading="lazy" width="1360" height="860"></figure>
     </article>
     <article class="chap reveal">
@@ -1298,7 +1259,7 @@ SHA256     compare with the one on this site</pre>
       <details class="reveal"><summary>Can I change how Veil looks?</summary><p>Yes, on Windows, Mac and Linux. Settings › Appearance has seventeen themes, Match Windows, and your own colours, plus the font, corners and tab width, your own picture and a clock for the new tab, and switches to hide parts or turn animations off. Try it in the preview above.</p></details>
       <details class="reveal"><summary>Which search engine does Veil use?</summary><p>DuckDuckGo, unless you pick another in Settings › Search and startup: Brave Search, Startpage, Mojeek, Ecosia, Qwant, Google, Bing, or any https address with %s where the search goes. On Windows it also suggests searches as you type; the same page has a switch to turn that off.</p></details>
       <details class="reveal"><summary>Can I read pages without internet?</summary><p>Yes, on Windows from version 1.1. Press Ctrl+S on a page to keep a copy on your computer. Your copies are under Saved pages in the menu and open without a connection. If a page won't load and you saved it earlier, Veil offers to open your copy.</p></details>
-      <details class="reveal"><summary>Where do my downloads go?</summary><p>To your Downloads folder. Veil asks before each one. On Windows, from version 1.1, Ctrl+J opens the Downloads page, where you can pause, resume or cancel a download, try a failed one again, and see everything you've downloaded.</p></details>
+      <details class="reveal"><summary>Where do my downloads go?</summary><p>To your Downloads folder. Veil only asks for programs (.exe, .msi and the like) and when a site sends a lot of files at once; Settings has a switch to ask every time. On Windows, Ctrl+J opens the Downloads page, where you can pause, resume or cancel a download, try a failed one again, and see everything you've downloaded.</p></details>
       <details class="reveal"><summary>Can Veil reopen the tabs I had open?</summary><p>Yes. In Settings › Search and startup, choose Continue where you left off. Tabs come back asleep and load when you click them, so starting stays fast. Tor tabs are never saved. Ctrl+Shift+T also brings back the last tab you closed.</p></details>
       <details class="reveal"><summary>Can I pin, mute and move tabs?</summary><p>Yes. Right-click a tab to pin it, mute it, duplicate it, copy its address or close the others. Drag a tab to move it. Pinned tabs stay first, come back after a restart, and have no close button. In Settings › Appearance you can put the tabs down the left side instead of along the top.</p></details>
       <details class="reveal"><summary>Does Veil translate pages?</summary><p>Yes. When a page is in another language, a globe button appears in the toolbar; click it to translate and click again to see the original. In Settings › Pages you can set it to ask, translate by itself, or stay off, and pick the language. Translating sends the page's text to Google Translate, and nothing is sent unless you ask or choose Always. Tor tabs never translate.</p></details>
@@ -1714,29 +1675,6 @@ const navEl = $('#nav'), menuBtn = $('#menuBtn');
 function menu(open) { navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu'; }
 menuBtn.onclick = () => menu(!navEl.classList.contains('open'));
 $$('#links a, .dlnav, .brand').forEach((a) => a.addEventListener('click', () => menu(false)));
-
-// ---------- Demo: what the shield does (made-up page) ----------
-const demo = $('#demo'), shield = $('#shield');
-const TRK = $$('[data-trk] u'); TRK.forEach((u) => (u.dataset.was = u.textContent));
-function shieldSet(on) {
-  demo.dataset.on = on ? '1' : '0'; shield.setAttribute('aria-pressed', on); $('#shieldTxt').textContent = on ? 'Veil is on' : 'Veil is off';
-  TRK.forEach((u) => (u.textContent = on ? 'blocked' : u.dataset.was));
-  $('#demoFoot').textContent = on ? 'Veil blocked 3 ads and 3 trackers before they loaded.' : '3 ads and 3 trackers are on this page.';
-}
-let flick = 0;
-const stopFlick = () => { clearInterval(flick); flick = 0; };
-const startFlick = () => {
-  if (still || shield.dataset.used || flick) return;
-  flick = setInterval(() => {
-    const r = demo.getBoundingClientRect();
-    if (!document.hidden && r.bottom > 0 && r.top < innerHeight) shieldSet(demo.dataset.on !== '1');
-  }, 2000);
-};
-shield.onclick = () => { shield.dataset.used = '1'; stopFlick(); shieldSet(demo.dataset.on !== '1'); };
-$('#seeDemo').onclick = () => { shield.dataset.used = '1'; stopFlick(); demo.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => shieldSet(true), still ? 0 : 500); };
-demo.addEventListener('pointerenter', stopFlick); demo.addEventListener('pointerleave', startFlick);
-demo.addEventListener('focusin', stopFlick); demo.addEventListener('focusout', startFlick);
-setTimeout(startFlick, 2200);
 
 // ---------- Pages: one view at a time, chosen by the address hash ----------
 const VIEW = { top: 'home', features: 'home', explore: 'home', tour: 'tour', style: 'customise', keys: 'customise', compare: 'compare', install: 'download', proof: 'download', new: 'news', activity: 'activity', faq: 'faq' };
